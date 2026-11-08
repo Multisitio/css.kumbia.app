@@ -1,5 +1,6 @@
 :where(html) {
-	--input-box-shadow: var(--box-shadow-color);
+	--input-shadow-geometry: 1px 1px 5px 0px;
+	--input-box-shadow: var(--input-shadow-geometry) var(--color);
 }
 
 /* Label */
@@ -300,7 +301,7 @@ label:is(input:not([type="button"],
 		[type="range"]),
 	select,
 	textarea)[aria-invalid="false"] {
-	box-shadow: 0 1px 3px 1px var(--valid-color);
+	box-shadow: var(--input-shadow-geometry) var(--valid-color);
 	color: var(--valid-color);
 }
 
@@ -324,7 +325,7 @@ label:is(input:not([type="button"],
 		[type="range"]),
 	select,
 	textarea)[aria-invalid="true"] {
-	box-shadow: 0 1px 3px 1px var(--invalid-color);
+	box-shadow: var(--input-shadow-geometry) var(--invalid-color);
 	color: var(--invalid-color);
 }
 
