@@ -1,3 +1,25 @@
+[data-dialog-example] {
+    inline-size: 100%;
+    min-inline-size: 0;
+    padding: 16px 20px 20px;
+}
+
+[data-dialog-example] > :is(legend, button) {
+    margin: 0;
+}
+
+#important [data-dialog-example] > details[open] > :is(p, pre) {
+    margin-block-start: 16px;
+}
+
+[data-dialog-positions][open] > summary {
+    margin-block-end: 24px;
+}
+
+[data-dialog-positions] > hr {
+    margin-block: 24px;
+}
+
 @media (max-width: 575.98px) {
 	aside {
 		display: none;

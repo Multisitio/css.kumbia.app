@@ -4,16 +4,16 @@
 <p><strong>command</strong> tells the browser what to do when you press the button. Use <strong>show-modal</strong> to open the dialog and <strong>close</strong> to close it. <strong>commandfor</strong> tells the browser which dialog to use by matching its <strong>id</strong>.</p>
 
 <?php foreach ([
-    'dialog-1' => 'Open example dialog',
-    'dialog-bottom-2' => 'Open at the bottom',
-    'dialog-left-3' => 'Open on the left',
-    'dialog-right-4' => 'Open on the right',
-    'dialog-top-5' => 'Open at the top',
-    'dialog-full-6' => 'Open full screen',
-] as $id => $label): ?>
+    'dialog-1' => ['Default', 'Open example dialog'],
+    'dialog-bottom-2' => ['Bottom', 'Open at the bottom'],
+    'dialog-left-3' => ['Left', 'Open on the left'],
+    'dialog-right-4' => ['Right', 'Open on the right'],
+    'dialog-top-5' => ['Top', 'Open at the top'],
+    'dialog-full-6' => ['Full screen', 'Open full screen'],
+] as $id => [$position, $label]): ?>
     <?php if ($id === 'dialog-bottom-2'): ?>
 <hr>
-<details>
+<details data-dialog-positions>
     <summary>Try other positions</summary>
     <?php elseif ($id !== 'dialog-1'): ?>
     <hr>
@@ -39,13 +39,16 @@
     </footer>
 </dialog>
     <?php $example = _code::end($id); ?>
-    <?=$example['result']?>
-    <details>
-        <summary><?=$id === 'dialog-1' ? 'View HTML' : 'View HTML · ' . $label?></summary>
-        <?php if ($id === 'dialog-1'): ?>
-            <p>In this example, both buttons use <strong>commandfor="dialog-1"</strong> to control the same dialog. A browser that supports these attributes runs both actions without JavaScript.</p>
-        <?php endif; ?>
-        <?=$example['code']?>
-    </details>
+    <fieldset data-dialog-example>
+        <legend><?=$position?></legend>
+        <?=$example['result']?>
+        <details>
+            <summary aria-label="View HTML for <?=$position?>">View HTML</summary>
+            <?php if ($id === 'dialog-1'): ?>
+                <p>In this example, both buttons use <strong>commandfor="dialog-1"</strong> to control the same dialog. A browser that supports these attributes runs both actions without JavaScript.</p>
+            <?php endif; ?>
+            <?=$example['code']?>
+        </details>
+    </fieldset>
 <?php endforeach; ?>
 </details>
