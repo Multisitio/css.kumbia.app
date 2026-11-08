@@ -4,8 +4,12 @@
     --tab-padding-inline: 24px;
 }
 
-[name=tab] {
-    display: none;
+:is(label[for*="tab-"] > [name=tab], [data-tabs] > label > input[type=radio]) {
+    block-size: 1px;
+    clip-path: inset(50%);
+    inline-size: 1px;
+    margin: 0;
+    position: absolute;
 }
 
 [name=tab]+* {
@@ -72,4 +76,44 @@ div:has([for="tab-7"]>input:checked)~div:nth-of-type(8) {
 
 div:has([for="tab-8"]>input:checked)~div:nth-of-type(9) {
     display: block;
+}
+
+[data-tabs] {
+    align-items: stretch;
+    display: flex;
+    flex-flow: row wrap;
+    gap: 0;
+}
+
+[data-tabs] > label {
+    display: inline-flex;
+}
+
+[data-tabs] > label > input[type=radio] + span {
+    border: 1px solid transparent;
+    border-block-end-color: var(--color);
+    border-start-start-radius: 20px;
+    border-start-end-radius: 20px;
+    min-block-size: var(--tab-min-height);
+    padding: var(--tab-padding-block) var(--tab-padding-inline);
+}
+
+[data-tabs] > label > input[type=radio]:checked + span {
+    border-color: var(--color);
+    border-block-end-color: transparent;
+}
+
+:is(label[for*="tab-"] > [name=tab], [data-tabs] > label > input[type=radio]):focus-visible + span {
+    outline: 2px solid currentColor;
+    outline-offset: -3px;
+}
+
+[data-tabs] > section {
+    display: none;
+    flex-basis: 100%;
+    order: 1;
+}
+
+[data-tabs] > label:has(> input[type=radio]:checked) + section {
+    display: flex;
 }

@@ -1,32 +1,23 @@
-
 <h1>👉 <?=$title='Tabs'?></h1>
-   
+
+<p>Press Tab to enter a group and use the arrow keys to change the selected panel. Use a different radio <code>name</code> for each group and place each panel immediately after its label.</p>
+
 <?php _code::start(); ?>
-<div>
-    <label for="tab-1">
-        <input type="radio" id="tab-1" name="tab" checked>  
-        <span>Tab <?=Ku::icon('md/looks_1')?></span>
+<section data-tabs aria-label="Example panels">
+    <label>
+        <input type="radio" name="example-panels" checked>
+        <span>First</span>
     </label>
-    <label for="tab-2">
-        <input type="radio" id="tab-2" name="tab">  
-        <span>Tab <?=Ku::icon('md/looks_2')?></span>
+    <section>First panel</section>
+    <label>
+        <input type="radio" name="example-panels">
+        <span>Second</span>
     </label>
-    <label for="tab-3">
-        <input type="radio" id="tab-3" name="tab">  
-        <span>Tab <?=Ku::icon('md/looks_3')?></span>
+    <section>Second panel</section>
+    <label>
+        <input type="radio" name="example-panels">
+        <span>Third</span>
     </label>
-    <label for="tab-4">
-        <input type="radio" id="tab-4" name="tab">  
-        <span>Tab <?=Ku::icon('md/looks_4')?></span>
-    </label>
-    <label for="tab-5">
-        <input type="radio" id="tab-5" name="tab">  
-        <span>Tab <?=Ku::icon('md/looks_5')?></span>
-    </label>
-</div>
-<div>Container 1</div>
-<div>Container 2</div>
-<div>Container 3</div>
-<div>Container 4</div>
-<div>Container 5</div>
+    <section>Third panel</section>
+</section>
 <?=_code::endWithResult('tabs')?>

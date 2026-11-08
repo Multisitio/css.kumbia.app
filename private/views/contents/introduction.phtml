@@ -16,7 +16,7 @@
 <h2>Example template</h2>
 <?php _code::start(); ?>
 <!DOCTYPE html>
-<html id="important" lang="en">
+<html data-color="green" data-theme="light" lang="en">
     <head>
         <meta charset="UTF-8">
         <meta content="width=device-width, initial-scale=1" name="viewport">
@@ -26,6 +26,13 @@
     <body>
         <main>
             <h1>Hello KumbiaCSS!</h1>
+            <form method="get">
+                <label>
+                    Search
+                    <input type="search" name="q" required>
+                </label>
+                <button type="submit">Search</button>
+            </form>
         </main>
     </body>
 </html>

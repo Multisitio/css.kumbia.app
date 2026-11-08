@@ -119,3 +119,26 @@ dialog {
 [id*="dialog-"] header a:last-child {
     margin-left: auto;
 }
+
+dialog[id*="dialog-"]:modal {
+    display: flex;
+    margin: 0;
+    max-block-size: 90dvh;
+    max-inline-size: 100%;
+    min-inline-size: 0;
+    transform: translateX(-50%);
+}
+
+dialog:is([id*="dialog-bottom"], [id*="dialog-left"], [id*="dialog-right"], [id*="dialog-top"], [id*="dialog-full"]):modal {
+    max-block-size: 100dvh;
+    transform: none;
+}
+
+dialog[id*="dialog-"]::backdrop {
+    backdrop-filter: blur(2px);
+    background: rgb(0 0 0 / 40%);
+}
+
+body:has(dialog[id*="dialog-"]:modal) {
+    overflow: hidden;
+}

@@ -24,7 +24,7 @@ class _code
     static function endWithResult($class, $lang='html')
     {
         $array = self::end($class, $lang);
-        return $array['code'] . $array['result'];
+        return $array['result'] . $array['code'];
 	}
 
     #
