@@ -16,7 +16,7 @@ class Contents
             'carousel' => 'Carousel',
             'checkbox' => 'Checkbox',
             'datalist' => 'Datalist',
-            'dialog' => 'Dialog',
+            'dialog' => 'Diálogos',
             'list' => 'List',
             'menu' => 'Menu',
             'navigation_bar' => 'Navigation bar',
