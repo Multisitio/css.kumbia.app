@@ -25,6 +25,31 @@
     margin-block: 24px;
 }
 
+[data-menu-example] {
+    padding: 0;
+}
+
+[data-menu-example] menu {
+    inline-size: fit-content;
+    max-inline-size: 100%;
+}
+
+[data-menu-example] menu[id*="menu-"]:is(:target, :has(menu[id*="menu-"]:target)) {
+    position: static;
+    scroll-margin-block-start: min(12rem, 30dvh);
+}
+
+[data-menu-example] li:has(> menu) {
+    align-items: flex-start;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+[data-menu-example] li > a {
+    inline-size: 220px;
+    max-inline-size: 100%;
+}
+
 @media (max-width: 575.98px) {
 	aside {
 		display: none;
