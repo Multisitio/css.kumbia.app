@@ -1,9 +1,9 @@
 :where(html) {
-    --button-border-radius: 20px;
-    --button-box-shadow: var(--box-shadow-color);
-    --button-font: 14px/20px var(--body-font-family);
-    --button-padding-block: 10px;
-    --button-padding-inline: 24px;
+	--button-border-radius: 20px;
+	--button-box-shadow: var(--box-shadow-color);
+	--button-font: 14px/20px var(--body-font-family);
+	--button-padding-block: 10px;
+	--button-padding-inline: 24px;
 }
 
 button:not([type]),
@@ -13,14 +13,16 @@ button:not([type]),
 [type="submit"] {
 	align-items: center;
 	background-color: transparent;
+	border: 1px solid transparent;
 	border-radius: var(--button-border-radius);
+	box-shadow: var(--button-box-shadow);
 	color: var(--on-background);
 	cursor: pointer;
 	display: inline-flex;
-    font: var(--button-font);
+	font: var(--button-font);
 	justify-content: center;
 	line-height: 18px;
-	margin: 5px;
+	margin: 8px;
 	min-height: 40px;
 	width: fit-content;
 }
@@ -42,15 +44,6 @@ button:not([type]),
 :is(button:not([type]), [role="button"], [type="button"], [type="reset"], [type="submit"])>:is(img, svg) {
 	width: 18px;
 	height: 18px;
-}
-
-button:not([type]),
-[role="button"],
-[type="submit"],
-[type="button"],
-[type="reset"] {
-	border: 1px solid transparent;
-	box-shadow: var(--button-box-shadow);
 }
 
 :is([role="button"], [type="button"], [type="reset"], [type="submit"]):active {
@@ -76,38 +69,55 @@ button:not([type]),
 	cursor: not-allowed;
 }
 
-:is(div, footer):has(> :is(button, label:has(input:not([type="button"], [type="reset"], [type="submit"], [type="checkbox"], [type="file"], [type="radio"], [type="range"])), [role="button"]) + :is(button, label, [role="button"]) ) {
+/* grupos de controles pegados (inputs/selects/botones/labels) */
+:is(div, footer):has(> :is(button, label, select, [role="button"]) + :is(button, label, select, [role="button"])) {
 	gap: 0;
 }
 
-:is(div, footer):has(> :is(button, label:has(input:not([type="button"], [type="reset"], [type="submit"], [type="checkbox"], [type="file"], [type="radio"], [type="range"])), [role="button"]) + :is(button, label, [role="button"]) )> :is(button, [role="button"]) {
-	border-radius: 0;
+/* márgenes horizontales dentro del grupo */
+:is(div, footer):has(> :is(button, label, select, [role="button"]) + :is(button, label, select, [role="button"]))
+	> :is(button, label, select, [role="button"]) {
 	margin-inline: 0;
 }
 
-:is(div, footer):has(> :is(button, label:has(input:not([type="button"], [type="reset"], [type="submit"], [type="checkbox"], [type="file"], [type="radio"], [type="range"])), [role="button"]) + :is(button, label, [role="button"]) )> :is(button, [role="button"]):first-child {
-	border-radius: 20px 0 0 20px;
+:is(div, footer):has(> :is(button, label, select, [role="button"]) + :is(button, label, select, [role="button"]))
+	> :is(button, label, select, [role="button"]):first-child {
 	margin-inline: 4px 0;
 }
 
-:is(div, footer):has(> :is(button, label:has(input:not([type="button"], [type="reset"], [type="submit"], [type="checkbox"], [type="file"], [type="radio"], [type="range"])), [role="button"]) + label )>label>input {
-	border-bottom-left-radius: 0;
-	border-top-left-radius: 0;
-	border-left: 0;
-}
-
-:is(div, footer):has(> label + :is(button, label:has(input:not([type="button"], [type="reset"], [type="submit"], [type="checkbox"], [type="file"], [type="radio"], [type="range"])), [role="button"]) )>label>input {
-	border-bottom-right-radius: 0;
-	border-top-right-radius: 0;
-	border-right: 0;
-}
-
-:is(div, footer):has(> :is(button, label:has(input:not([type="button"], [type="reset"], [type="submit"], [type="checkbox"], [type="file"], [type="radio"], [type="range"])), [role="button"]) + :is(button, label, [role="button"]) )> :is(button, [role="button"]):last-child {
-	border-radius: 0 20px 20px 0;
+:is(div, footer):has(> :is(button, label, select, [role="button"]) + :is(button, label, select, [role="button"]))
+	> :is(button, label, select, [role="button"]):last-child {
 	margin-inline: 0 4px;
+}
+
+/* esquinas internas rectas: lado izquierdo de todo menos el primero */
+:is(div, footer):has(> :is(button, label, select, [role="button"]) + :is(button, label, select, [role="button"]))
+	> :is(button, select, [role="button"]):not(:first-child) {
+	border-top-left-radius: 0;
+	border-bottom-left-radius: 0;
+}
+
+:is(div, footer):has(> :is(button, label, select, [role="button"]) + :is(button, label, select, [role="button"]))
+	> label:not(:first-child) :is(input, select, button, [role="button"]) {
+	border-top-left-radius: 0;
+	border-bottom-left-radius: 0;
+}
+
+/* esquinas internas rectas: lado derecho de todo menos el último */
+:is(div, footer):has(> :is(button, label, select, [role="button"]) + :is(button, label, select, [role="button"]))
+	> :is(button, select, [role="button"]):not(:last-child) {
+	border-top-right-radius: 0;
+	border-bottom-right-radius: 0;
+}
+
+:is(div, footer):has(> :is(button, label, select, [role="button"]) + :is(button, label, select, [role="button"]))
+	> label:not(:last-child) :is(input, select, button, [role="button"]) {
+	border-top-right-radius: 0;
+	border-bottom-right-radius: 0;
 }
 
 footer:has(a, button),
 form div:has(button) {
-    justify-content: end;
+	justify-content: end;
 }
+ 

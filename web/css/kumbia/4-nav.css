@@ -46,14 +46,16 @@ main>nav:not(:has(dialog)) {
 	align-self: stretch;
 	border-radius: var(--nav-child-border-radius);
 	display: flex;
-	flex: 1;
+	flex: 1 0 0;
 	flex-direction: column;
 	gap: 4px;
 	justify-content: center;
 	margin-block: 0;
 	margin-inline: auto;
+	max-width: 100%;
+	min-width: fit-content;
 	padding-block: 10px;
-	padding-inline: 10px;
+	padding-inline: 30px;
 	position: relative;
 }
 

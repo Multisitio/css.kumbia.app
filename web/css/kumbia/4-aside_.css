@@ -29,12 +29,13 @@ aside :is(a[href=""], a[href="#"]) {
         background: var(--background);
         display: none;
         height: 100%;
+        overflow-x: hidden;
         overflow-y: auto;
         padding: 0;
         position: fixed;
         left: 0;
         top: 0;
-        z-index: 4;
+        z-index: 5;
     }
 
     aside:target,
@@ -54,4 +55,8 @@ aside :is(a[href=""], a[href="#"]) {
     [href*="#aside-"] {
         display: none;
     }
+}
+
+[href*="#aside-"] {
+    flex: 0;
 }

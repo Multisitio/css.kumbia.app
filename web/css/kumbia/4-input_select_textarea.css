@@ -1,5 +1,5 @@
 :where(html) {
-    --input-box-shadow: var(--box-shadow-color);
+	--input-box-shadow: var(--box-shadow-color);
 }
 
 /* Label */
@@ -15,8 +15,8 @@ label:has(input:not([type="button"],
 	display: inline-flex;
 	gap: 4px;
 	inline-size: auto;
-	margin-block: 5px;
-    max-width: 100%;
+	margin: 8px 4px;
+	max-width: 100%;
 	min-height: 40px;
 	position: relative;
 }
@@ -31,7 +31,7 @@ label:has(input:not([type="button"],
 	select,
 	textarea)>*:first-child:not(a, button, input, img, small, select, textarea) {
 	color: var(--disabled-on-background);
-    font-style: italic;
+	font-style: italic;
 	inset: 10px auto auto 15px;
 	line-height: normal;
 	position: absolute;
@@ -39,13 +39,13 @@ label:has(input:not([type="button"],
 }
 
 :is(label:has(input:not([type="button"],
-		[type="reset"],
-		[type="submit"],
-		[type="checkbox"],
-		[type="radio"],
-		[type="range"]),
-	select,
-	textarea)>*:first-child:not(a, button, input, img, small, select, textarea))::after {
+			[type="reset"],
+			[type="submit"],
+			[type="checkbox"],
+			[type="radio"],
+			[type="range"]),
+		select,
+		textarea)>*:first-child:not(a, button, input, img, small, select, textarea))::after {
 	content: "...";
 }
 
@@ -66,18 +66,20 @@ label:has(:is(input, select, textarea):focus)>*:first-child:not(a, button, input
 label:has(:is(input, select, textarea):not(:placeholder-shown))>*:first-child:not(a, button, input, img, small, select, textarea) {
 	background-color: var(--background);
 	color: var(--complementary);
+	font-size: small;
 	font-style: normal;
 	inset: -8px auto auto 8px;
-	font-size: small;
 	padding-inline: 4px;
+	text-shadow: 0 0 10px var(--background), 4px 0 4px var(--background), -4px 0 4px var(--background);
 }
 
 :is(label:has(:is(input, select, textarea):focus)>*:first-child:not(a, button, input, img, small, select, textarea),
-label:has(:is(input, select, textarea):not(:placeholder-shown))>*:first-child:not(a, button, input, img, small, select, textarea))::after {
+	label:has(:is(input, select, textarea):not(:placeholder-shown))>*:first-child:not(a, button, input, img, small, select, textarea))::after {
 	content: "";
 }
 
 @media (max-width: 575.98px) {
+
 	label:has(input:not([type="button"],
 			[type="reset"],
 			[type="submit"],
@@ -96,6 +98,7 @@ label:has(:is(input, select, textarea):not(:placeholder-shown))>*:first-child:no
 }
 
 @media (min-width: 576px) and (max-width: 991.98px) {
+
 	label:has(:is(input, select, textarea):focus)>*:first-child:not(a, button, input, img, small, select, textarea),
 	label:has(:is(input, select, textarea):not(:placeholder-shown))>*:first-child:not(a, button, input, img, small, select, textarea) {
 		inset: -10px auto auto 8px;
@@ -225,7 +228,11 @@ textarea {
 	inline-size: 100%;
 	min-height: 40px;
 	outline: none;
-	padding: 10px;
+	padding-inline: 10px;
+}
+
+textarea {
+	padding-block: 10px;
 }
 
 /* Element not search */
@@ -346,7 +353,7 @@ label:has(input:not([type="button"],
 		[type="range"]),
 	select,
 	textarea) :is(input, select, textarea)~*:not(a, button, img) {
-	font-size: smaller;
+	font-size: small;
 	margin-block: 4px 0;
 	padding-inline: 16px;
 }
@@ -361,9 +368,9 @@ label:has(input:not([type="button"],
 }
 
 select {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
 }
 
 option {
@@ -382,10 +389,9 @@ textarea {
 }
 
 [type="file"] {
-    cursor: pointer;
+	cursor: pointer;
 }
 
 [type="file"]::file-selector-button {
-    display: none;
+	display: none;
 }
-

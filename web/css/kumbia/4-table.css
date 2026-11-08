@@ -14,9 +14,11 @@ caption {
 }
 
 /* Sangria de las celdas */
-th, td {
+th,
+td {
     line-height: 40px;
     padding-inline: 5px;
+    text-wrap: pretty;
 }
 
 /* Cebreado */
@@ -34,7 +36,6 @@ tr:last-child th {
 tr:last-child th:first-child,
 tbody td:first-child {
     border-right: 3px solid grey;
-    white-space: nowrap;
 }
 
 /* Linea que separa el columna del pie */

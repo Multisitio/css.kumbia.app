@@ -6,6 +6,11 @@ aside ul {
     padding-inline: 4px 0;
 }
 
+aside>:is(h1,h2,h3,h4,h5,h6)+ul {
+    border-radius: 0 0 8px 8px;
+    padding-top: 0;
+}
+
 aside ul li {
     min-height: 40px;
     padding-block: 0;
@@ -20,7 +25,6 @@ aside ul li a {
     display: inline-flex;
     gap: 5px;
     justify-content: start;
-    line-height: 18px;
     margin-block: 0;
     margin-inline: 4px 0;
     min-height: 40px;
@@ -44,4 +48,10 @@ aside ul li a:hover {
         border-radius: 0;
         margin-inline: 0;
     }
+}
+
+aside ul li span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
