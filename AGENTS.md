@@ -4,4 +4,4 @@
 - En las páginas de componentes, explica los atributos nuevos con un ejemplo breve y usa botones que describan la acción. Pon el ejemplo completo bajo «View HTML» y comprueba la página en móvil y escritorio.
 - Corrección del usuario: conserva la compatibilidad de Dialog con `:target` hasta nuevo aviso. Contrólate y otras webs consumen la hoja publicada. Snackbar usa únicamente `popover`.
 - En Dialog, agrupa cada demostración y su código en un `fieldset` con `legend`. Deja espacio dentro de cada grupo y a ambos lados de los `hr` entre ejemplos.
-- En Menu, muestra el ejemplo antes del código y reserva espacio para los submenús abiertos. Comprueba que todos sus niveles sean visibles y utilizables con el resaltado activo, tanto en móvil como en escritorio.
+- En Menu, muestra el ejemplo antes del código y reserva espacio para los submenús abiertos. Comprueba en móvil y escritorio que todos sus niveles sean utilizables con el resaltado activo y que el fondo de cada menú se limite a sus filas.
