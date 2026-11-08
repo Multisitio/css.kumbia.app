@@ -1,42 +1,41 @@
-[id*=snackbar] {
+[id*="snackbar"][popover] {
     align-items: center;
     background-color: var(--color);
-    block-size: auto;
+    border: 0;
     border-radius: 4px;
     box-shadow: 2px 2px 4px var(--color);
     color: var(--on-color);
-    display: flex;
+    display: none;
     gap: 12px;
     inline-size: 80%;
     inset: auto auto 15% 50%;
     justify-content: space-between;
-    opacity: 0;
+    margin: 0;
     padding-block: 12px;
     padding-inline: 16px 12px;
     position: fixed;
-    visibility: hidden;
-    z-index: 9;
 }
 
-[id*=snackbar] :first-child {
+[id*="snackbar"]:popover-open {
+    display: flex;
+    transform: translateX(-50%);
+}
+
+[id*="snackbar"][popover] > p {
     flex-grow: 1;
-}
-
-[id*=snackbar] p {
     margin-block-end: 0;
 }
 
-[id*=snackbar]:target {
-    opacity: 1;
-    transform: translate(-50%);
-    visibility: visible;
+[id*="snackbar"][popover] > :is(a, button) {
+    color: inherit;
 }
 
-[id*=snackbar] a {
-    display: flex;
-    color: var(--on-color);
+[id*="snackbar"][popover] > button[command="hide-popover"] {
+    box-shadow: none;
+    margin: 0;
+    padding-inline: 12px;
 }
 
-[id*=snackbar] svg {
-    filter: invert(0) !important;
+[id*="snackbar"][popover] > button:focus-visible {
+    outline-color: currentColor;
 }
