@@ -1,19 +1,20 @@
-<h1>👉 <?=$title='Diálogos'?></h1>
+<h1>👉 <?=$title='Dialog'?></h1>
 
-<p>Un diálogo es una ventana que aparece encima de la página. Abre la de ejemplo y ciérrala con el botón «Cerrar» o con la tecla Esc.</p>
+<p>Open the example dialog, then close it with the Close button or the Esc key.</p>
+<p><strong>command</strong> tells the browser what to do when you press the button. Use <strong>show-modal</strong> to open the dialog and <strong>close</strong> to close it. <strong>commandfor</strong> tells the browser which dialog to use by matching its <strong>id</strong>.</p>
 
 <?php foreach ([
-    'dialog-1' => 'Abrir ventana de ejemplo',
-    'dialog-bottom-2' => 'Abrir abajo',
-    'dialog-left-3' => 'Abrir a la izquierda',
-    'dialog-right-4' => 'Abrir a la derecha',
-    'dialog-top-5' => 'Abrir arriba',
-    'dialog-full-6' => 'Abrir a pantalla completa',
+    'dialog-1' => 'Open example dialog',
+    'dialog-bottom-2' => 'Open at the bottom',
+    'dialog-left-3' => 'Open on the left',
+    'dialog-right-4' => 'Open on the right',
+    'dialog-top-5' => 'Open at the top',
+    'dialog-full-6' => 'Open full screen',
 ] as $id => $label): ?>
     <?php if ($id === 'dialog-bottom-2'): ?>
 <hr>
 <details>
-    <summary>Probar otras posiciones</summary>
+    <summary>Try other positions</summary>
     <?php endif; ?>
     <?php _code::start(); ?>
 <button type="button"
@@ -24,23 +25,23 @@
 <dialog id="<?=$id?>"
         aria-labelledby="title-<?=$id?>">
     <header>
-        <h3 id="title-<?=$id?>">Ventana de ejemplo</h3>
+        <h3 id="title-<?=$id?>">Example dialog</h3>
     </header>
     <section>
-        <p>Este texto se ve al abrir la ventana.</p>
+        <p>This text appears when the dialog opens.</p>
     </section>
     <footer>
         <button type="button"
                 command="close"
-                commandfor="<?=$id?>">Cerrar</button>
+                commandfor="<?=$id?>">Close</button>
     </footer>
 </dialog>
     <?php $example = _code::end($id); ?>
     <?=$example['result']?>
     <details>
-        <summary><?=$id === 'dialog-1' ? 'Ver código HTML' : 'Ver código HTML · ' . $label?></summary>
+        <summary><?=$id === 'dialog-1' ? 'View HTML' : 'View HTML · ' . $label?></summary>
         <?php if ($id === 'dialog-1'): ?>
-            <p>El atributo <strong>commandfor</strong> de los botones debe coincidir con el <strong>id</strong> de la ventana. Con un navegador que admite ese atributo, el ejemplo funciona sin JavaScript.</p>
+            <p>In this example, both buttons use <strong>commandfor="dialog-1"</strong> to control the same dialog. A browser that supports these attributes runs both actions without JavaScript.</p>
         <?php endif; ?>
         <?=$example['code']?>
     </details>

@@ -1,3 +1,4 @@
 # KumbiaCSS
 
-- En las páginas de componentes, empieza con una explicación breve en español y una demostración con botones que describan la acción. Pon el código y los detalles técnicos bajo «Ver código HTML», después de la demostración. Comprueba que se entiende qué hacer al abrir la página en móvil y escritorio.
+- Corrección del usuario: todas las páginas públicas de KumbiaCSS y su navegación deben estar en inglés. Declara `lang="en"` en las plantillas y conserva el idioma al corregir una explicación. Si el comentario admite varias interpretaciones, pregunta antes de cambiar el contenido o el diseño.
+- En las páginas de componentes, explica los atributos nuevos con un ejemplo breve y usa botones que describan la acción. Pon el ejemplo completo bajo «View HTML» y comprueba la página en móvil y escritorio.
