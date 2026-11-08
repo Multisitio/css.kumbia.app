@@ -12,6 +12,11 @@
     margin-block-start: 16px;
 }
 
+[data-dialog-positions][open] {
+    /* Leave room for the final fieldset shadow inside the content area. */
+    padding-block-end: 8px;
+}
+
 [data-dialog-positions][open] > summary {
     margin-block-end: 24px;
 }
