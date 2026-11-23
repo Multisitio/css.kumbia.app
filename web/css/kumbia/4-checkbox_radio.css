@@ -1,5 +1,4 @@
 label:not([for*=tab]):has([type=checkbox], [type=radio]) {
-    align-items: baseline;
     display: flex;
 }
 
