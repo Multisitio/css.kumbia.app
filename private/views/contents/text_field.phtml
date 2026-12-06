@@ -55,25 +55,25 @@
 </div>
 <?=_code::endWithResult('text_field')?>
 
-<h2>Text field with an action</h2>
+<h2>Password field with an icon</h2>
 
-<p>Use <code>data-field-group</code> around an input, textarea or select and its button to join them without a gap. Put the label outside the group. Tab through the example: Each control keeps its usual focus style. The eye shows or hides a fixed example password in place. This read-only demo uses native HTML disclosure and CSS, without JavaScript.</p>
+<p>Like the fields above, the label wraps the text, input and icon. The eye switches this read-only example between its masked and visible states without JavaScript.</p>
 
 <?php _code::start(); ?>
-<span id="group-password-label">Example password</span>
-<section data-field-group data-password-example aria-labelledby="group-password-label">
-	<input type="password" value="KumbiaCSS" autocomplete="off" readonly aria-labelledby="group-password-label">
-	<input type="text" value="KumbiaCSS" autocomplete="off" readonly aria-labelledby="group-password-label">
-	<details>
-		<summary role="button" aria-label="Show example password">
-			<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-				<path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Z"/>
-				<circle cx="12" cy="12" r="2.6"/>
-				<path data-eye-slash d="M4 4l16 16"/>
-			</svg>
-		</summary>
-	</details>
-</section>
+<label id="example-password-hidden" data-password-example>
+	<span>Example password</span>
+	<input type="password" value="KumbiaCSS" autocomplete="off" readonly placeholder>
+	<a href="#example-password-visible" aria-label="Show example password">
+		<img alt="" src="/img/icons/md/visibility.svg" width="18" height="18">
+	</a>
+</label>
+<label id="example-password-visible" data-password-example>
+	<span>Example password</span>
+	<input type="text" value="KumbiaCSS" autocomplete="off" readonly placeholder>
+	<a href="#example-password-hidden" aria-label="Hide example password">
+		<img alt="" src="/img/icons/md/visibility_off.svg" width="18" height="18">
+	</a>
+</label>
 <?php $example = _code::end('text_field_with_action'); ?>
 <?=$example['result']?>
 <details>

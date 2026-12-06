@@ -72,25 +72,8 @@
 	}
 }
 
-/* Read-only password demo: reuse the native disclosure state. */
-section[data-password-example] {
-	flex-direction: row;
-}
-
-[data-password-example] > input {
-	border-start-end-radius: 0;
-	border-end-end-radius: 0;
-	min-inline-size: 0;
-}
-
-[data-password-example] summary {
-	border-start-start-radius: 0;
-	border-end-start-radius: 0;
-	margin-inline-start: 0;
-}
-
-[data-password-example]:not(:has(details[open])) > input[type="text"],
-[data-password-example]:has(details[open]) > input[type="password"],
-[data-password-example] details:not([open]) [data-eye-slash] {
+/* Use the page fragment to switch the read-only example in place. */
+[data-password-example] + [data-password-example]:not(:target),
+[data-password-example]:has(+ [data-password-example]:target) {
 	display: none;
 }

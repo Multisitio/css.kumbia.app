@@ -10,3 +10,4 @@
 - En temas oscuros, comprueba los SVG con `currentColor` en la captura, no solo el color calculado: El filtro de inversión general puede volverlos oscuros.
 - KumbiaCSS es classless y JSless. Los ejemplos publicados del marco también deben funcionar sin scripts ni controladores de eventos: usar acciones nativas de HTML y comprobarlas en la página.
 - KumbiaCSS es también divless: antes de crear un componente, revisar y reutilizar el patrón existente más cercano. No añadir contenedores por comodidad ni usar Toast para mostrar claves.
+- En las demos de campos, reutilizar la estructura existente: el label contiene el span, el input y el icono con img. No introducir section ni details para simular el campo.
