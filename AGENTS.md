@@ -9,3 +9,4 @@
 - Para un campo pegado a un botón, usa el grupo optativo `data-field-group`: solo ajusta la unión. Input, textarea y select comparten la base. No dupliques foco, sombra, tamaños ni sangrados; conserva los márgenes exteriores. Comprueba la unión con teclado.
 - En temas oscuros, comprueba los SVG con `currentColor` en la captura, no solo el color calculado: El filtro de inversión general puede volverlos oscuros.
 - KumbiaCSS es classless y JSless. Los ejemplos publicados del marco también deben funcionar sin scripts ni controladores de eventos: usar acciones nativas de HTML y comprobarlas en la página.
+- KumbiaCSS es también divless: antes de crear un componente, revisar y reutilizar el patrón existente más cercano. No añadir contenedores por comodidad ni usar Toast para mostrar claves.
