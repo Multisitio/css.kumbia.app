@@ -396,3 +396,75 @@ textarea {
 [type="file"]::file-selector-button {
 	display: none;
 }
+
+/* A text field and its action share one outer shadow. */
+[data-field-group] {
+	--field-group-accent: var(--color);
+	align-items: stretch;
+	border-radius: var(--button-border-radius);
+	box-shadow: var(--button-box-shadow);
+	display: flex;
+	flex-wrap: nowrap;
+	gap: 0;
+	inline-size: 100%;
+	min-inline-size: 0;
+}
+
+[data-field-group]:has(> input[aria-invalid="true"]) {
+	--field-group-accent: var(--invalid-color);
+	box-shadow: var(--input-shadow-geometry) var(--field-group-accent);
+}
+
+[data-field-group]:has(> input[aria-invalid="false"]) {
+	--field-group-accent: var(--valid-color);
+	box-shadow: var(--input-shadow-geometry) var(--field-group-accent);
+}
+
+[data-field-group] > :is(input, button),
+[data-field-group] > input[aria-invalid] {
+	box-shadow: none;
+	box-sizing: border-box;
+	margin: 0;
+	min-block-size: 44px;
+}
+
+[data-field-group] > input {
+	border-radius: var(--button-border-radius);
+	border-start-end-radius: 0;
+	border-end-end-radius: 0;
+	min-inline-size: 0;
+}
+
+[data-field-group] > button {
+	border-radius: var(--button-border-radius);
+	border-start-start-radius: 0;
+	border-end-start-radius: 0;
+	flex: none;
+	min-inline-size: 44px;
+	padding-inline: 12px;
+}
+
+[data-field-group] > input:not([aria-invalid]):focus,
+[data-field-group] > input[aria-invalid]:focus,
+[data-field-group] > button:focus-visible {
+	background-color: color-mix(in srgb, var(--field-group-accent) 15%, transparent);
+	box-shadow: inset 0 -3px var(--field-group-accent);
+	outline: none;
+}
+
+[data-field-group] > button:hover:not(:disabled) {
+	animation: none;
+}
+
+@media (forced-colors: active) {
+	[data-field-group] {
+		border: 1px solid CanvasText;
+	}
+
+	[data-field-group] > input:not([aria-invalid]):focus,
+	[data-field-group] > input[aria-invalid]:focus,
+	[data-field-group] > button:focus-visible {
+		outline: 2px solid Highlight;
+		outline-offset: -3px;
+	}
+}

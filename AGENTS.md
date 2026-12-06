@@ -5,3 +5,5 @@
 - Corrección del usuario: conserva la compatibilidad de Dialog con `:target` hasta nuevo aviso. Contrólate y otras webs consumen la hoja publicada. Snackbar usa únicamente `popover`.
 - En Dialog, agrupa cada demostración y su código en un `fieldset` con `legend`. Deja espacio dentro de cada grupo y a ambos lados de los `hr` entre ejemplos.
 - En Menu, muestra el ejemplo antes del código y reserva espacio para los submenús abiertos. Comprueba en móvil y escritorio que todos sus niveles sean utilizables con el resaltado activo y que el fondo de cada menú se limite a sus filas.
+
+- Para un campo pegado a un botón, usa el grupo optativo `data-field-group`: un solo halo y foco por control. Comprueba con Tab la unión y el contraste sin tocar los estilos de los demás campos.

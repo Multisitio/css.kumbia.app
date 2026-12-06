@@ -54,3 +54,38 @@
     </label>
 </div>
 <?=_code::endWithResult('text_field')?>
+
+<h2>Text field with an action</h2>
+
+<p>Use <code>data-field-group</code> around an input and its button to join them without a gap. Put the label outside the group. Tab through the example: Only the active control is highlighted, using the current theme colour.</p>
+
+<?php _code::start(); ?>
+<label for="group-password">Password</label>
+<div data-field-group>
+	<input id="group-password" type="password" value="Example password" autocomplete="off">
+	<button type="button" aria-label="Show password" aria-pressed="false">
+		<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+			<path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Z"/>
+			<circle cx="12" cy="12" r="2.6"/>
+			<path d="M4 4l16 16" visibility="hidden"/>
+		</svg>
+	</button>
+</div>
+<script>
+{
+	const input = document.getElementById('group-password');
+	const button = input.nextElementSibling;
+	button.addEventListener('click', function () {
+		const visible = input.type === 'password';
+		input.type = visible ? 'text' : 'password';
+		button.setAttribute('aria-pressed', visible ? 'true' : 'false');
+		button.querySelector('path:last-child').setAttribute('visibility', visible ? 'visible' : 'hidden');
+	});
+}
+</script>
+<?php $example = _code::end('text_field_with_action'); ?>
+<?=$example['result']?>
+<details>
+	<summary>View HTML</summary>
+	<?=$example['code']?>
+</details>
