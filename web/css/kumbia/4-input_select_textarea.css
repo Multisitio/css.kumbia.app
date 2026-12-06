@@ -452,6 +452,10 @@ textarea {
 	outline: none;
 }
 
+[data-field-group] > button > svg[stroke="currentColor"] {
+	filter: none;
+}
+
 [data-field-group] > button:hover:not(:disabled) {
 	animation: none;
 }

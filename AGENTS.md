@@ -7,3 +7,4 @@
 - En Menu, muestra el ejemplo antes del código y reserva espacio para los submenús abiertos. Comprueba en móvil y escritorio que todos sus niveles sean utilizables con el resaltado activo y que el fondo de cada menú se limite a sus filas.
 
 - Para un campo pegado a un botón, usa el grupo optativo `data-field-group`: un solo halo y foco por control. Comprueba con Tab la unión y el contraste sin tocar los estilos de los demás campos.
+- En temas oscuros, comprueba los SVG con `currentColor` en la captura, no solo el color calculado: El filtro de inversión general puede volverlos oscuros.
