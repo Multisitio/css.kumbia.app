@@ -20,7 +20,7 @@ abstract class AppController extends Controller
     final protected function initialize()
     {
         $this->contents = (new Contents)->all();
-        $this->version = '26120602';
+        $this->version = '26120603';
     }
 
     final protected function finalize()

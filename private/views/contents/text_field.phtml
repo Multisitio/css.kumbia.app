@@ -57,14 +57,14 @@
 
 <h2>Text field with an action</h2>
 
-<p>Use <code>data-field-group</code> around an input and its button to join them without a gap. Put the label outside the group. Tab through the example: Only the active control is highlighted, using the current theme colour. The eye reveals a fixed example password in a native popover, without JavaScript.</p>
+<p>Use <code>data-field-group</code> around an input, textarea or select and its button to join them without a gap. Put the label outside the group. Tab through the example: Each control keeps its usual focus style. The eye reveals a fixed example password in a native popover, without JavaScript.</p>
 
 <?php _code::start(); ?>
 <label for="group-password">Example password</label>
 <div data-field-group>
 	<input id="group-password" type="password" value="KumbiaCSS" autocomplete="off" readonly>
 	<button type="button" aria-label="Show example password" popovertarget="field-group-snackbar">
-		<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+		<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
 			<path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Z"/>
 			<circle cx="12" cy="12" r="2.6"/>
 		</svg>

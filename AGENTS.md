@@ -6,6 +6,6 @@
 - En Dialog, agrupa cada demostración y su código en un `fieldset` con `legend`. Deja espacio dentro de cada grupo y a ambos lados de los `hr` entre ejemplos.
 - En Menu, muestra el ejemplo antes del código y reserva espacio para los submenús abiertos. Comprueba en móvil y escritorio que todos sus niveles sean utilizables con el resaltado activo y que el fondo de cada menú se limite a sus filas.
 
-- Para un campo pegado a un botón, usa el grupo optativo `data-field-group`: un solo halo y foco por control. Comprueba con Tab la unión y el contraste sin tocar los estilos de los demás campos.
+- Para un campo pegado a un botón, usa el grupo optativo `data-field-group`: solo ajusta la unión. Input, textarea y select comparten la base. No dupliques foco, sombra, tamaños ni sangrados; conserva los márgenes exteriores. Comprueba la unión con teclado.
 - En temas oscuros, comprueba los SVG con `currentColor` en la captura, no solo el color calculado: El filtro de inversión general puede volverlos oscuros.
 - KumbiaCSS es classless y JSless. Los ejemplos publicados del marco también deben funcionar sin scripts ni controladores de eventos: usar acciones nativas de HTML y comprobarlas en la página.
