@@ -11,3 +11,5 @@
 - KumbiaCSS es classless y JSless. Los ejemplos publicados del marco también deben funcionar sin scripts ni controladores de eventos: usar acciones nativas de HTML y comprobarlas en la página.
 - KumbiaCSS es también divless: antes de crear un componente, revisar y reutilizar el patrón existente más cercano. No añadir contenedores por comodidad ni usar Toast para mostrar claves.
 - En las demos de campos, reutilizar la estructura existente: el label contiene el span, el input y el icono con img. No introducir section ni details para simular el campo.
+
+- Documentation code samples are highlighted with Pygments at build time. Run `python -m pip install -r tools/requirements.txt` once and `python tools/build-docs.py` when snippets or docs CSS/JS change. Colors use data-token in the existing web CSS; never add a browser highlighter, a third stylesheet or inline styles. Verify Color and Theme still update their highlighted strings.

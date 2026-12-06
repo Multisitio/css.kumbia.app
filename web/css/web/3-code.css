@@ -1,0 +1,36 @@
+[data-theme=dark] {
+	--code-keyword: #ffa9d1;
+	--code-name: #9edbff;
+	--code-string: #c4e793;
+	--code-muted: #b7c1ce;
+}
+
+[data-theme=light] {
+	--code-keyword: #a01154;
+	--code-name: #005880;
+	--code-string: #3b640b;
+	--code-muted: #4b5563;
+}
+
+pre code[data-example] {
+	display: block;
+	font: 1em/1.5 Consolas, Monaco, monospace;
+	tab-size: 4;
+	white-space: pre;
+}
+
+[data-token]:is([data-token=tag], [data-token=keyword], [data-token=number]) {
+	color: var(--code-keyword);
+}
+
+:is([data-token=attribute], [data-token=property], [data-token=function]) {
+	color: var(--code-name);
+}
+
+[data-token=string] {
+	color: var(--code-string);
+}
+
+:is([data-token=comment], [data-token=punctuation]) {
+	color: var(--code-muted);
+}

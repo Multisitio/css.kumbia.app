@@ -10,13 +10,19 @@ class _code
 	}
 
     #
-    static function end($class, $lang='html')
+    static function end($example, $lang='html')
     {
         $content['result'] = trim(ob_get_contents());
         ob_end_clean();
-        $content['code'] = "<pre><code class=\"$class language-$lang\">" .
-            htmlspecialchars($content['result'], ENT_QUOTES, 'utf-8') .
-        '</code></pre>';
+		static $snippets;
+		$file = __DIR__ . '/snippets.json';
+		$snippets ??= is_file($file) ? (json_decode(file_get_contents($file), true) ?: []) : [];
+		$text = str_replace("\r\n", "\n", $content['result']);
+		$key = hash('sha256', $lang . "\n" . $text);
+		$source = $snippets[$key] ?? htmlspecialchars($content['result'], ENT_QUOTES, 'UTF-8');
+		$example = htmlspecialchars($example, ENT_QUOTES, 'UTF-8');
+		$lang = htmlspecialchars($lang, ENT_QUOTES, 'UTF-8');
+		$content['code'] = "<pre><code data-example=\"$example\" data-language=\"$lang\">$source</code></pre>";
         return $content;
 	}
 
