@@ -8,3 +8,4 @@
 
 - Para un campo pegado a un botón, usa el grupo optativo `data-field-group`: un solo halo y foco por control. Comprueba con Tab la unión y el contraste sin tocar los estilos de los demás campos.
 - En temas oscuros, comprueba los SVG con `currentColor` en la captura, no solo el color calculado: El filtro de inversión general puede volverlos oscuros.
+- KumbiaCSS es classless y JSless. Los ejemplos publicados del marco también deben funcionar sin scripts ni controladores de eventos: usar acciones nativas de HTML y comprobarlas en la página.
