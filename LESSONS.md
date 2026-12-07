@@ -6,4 +6,4 @@
 
 - En listas ordenadas usa el marcador nativo fuera del texto: al partir una linea, la segunda empieza debajo del texto y no del numero. Separa pasos adyacentes y comprueba la guia estrecha y la numeracion HTML (`start`, `value`, `reversed`).
 
-- Render examples as pre > code, including inside details. Wrapping belongs to the framework; keep indentation and never reintroduce a no-wrap or overflow override in guide CSS.
+- Render examples as a standalone code[data-language], including inside details. Wrapping belongs to the framework; keep indentation and never reintroduce a no-wrap or overflow override in guide CSS.

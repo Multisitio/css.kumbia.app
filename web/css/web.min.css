@@ -12,8 +12,7 @@
 	--code-muted: #4b5563;
 }
 
-pre code[data-example] {
-	display: block;
+code[data-example] {
 	font: 1em/1.5 Consolas, Monaco, monospace;
 	tab-size: 4;
 }

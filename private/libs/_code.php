@@ -22,7 +22,7 @@ class _code
 		$source = $snippets[$key] ?? htmlspecialchars($content['result'], ENT_QUOTES, 'UTF-8');
 		$example = htmlspecialchars($example, ENT_QUOTES, 'UTF-8');
 		$lang = htmlspecialchars($lang, ENT_QUOTES, 'UTF-8');
-		$content['code'] = "<pre><code data-example=\"$example\" data-language=\"$lang\">$source</code></pre>";
+		$content['code'] = "<code data-example=\"$example\" data-language=\"$lang\">$source</code>";
         return $content;
 	}
 
