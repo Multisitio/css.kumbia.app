@@ -11,3 +11,5 @@
 - Keep disclosure behavior native: details > summary, a decorative CSS chevron at inline-end and visible keyboard focus, no classes or scripts. Check the actual screenshot for duplicate markers: Normalize gives summary display:list-item, so the display reset cannot be inside zero-specificity :where(). Use sibling spacing inside accordion groups and verify open and closed states in the guides.
 
 - Align block examples and quotes with one shared inline-start margin. Leave inline code, inside padding and the quote's end margin alone. Check narrow layouts for overflow.
+
+- Align accordion paragraphs with the summary using the same inline-start padding. Keep code and quotation margins independent; do not use quotation tags for layout.
