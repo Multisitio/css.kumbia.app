@@ -1,8 +1,12 @@
+details > summary {
+	display: block;
+	list-style: none;
+}
+
 :where(details > summary) {
 	background-color: var(--surface);
 	border-radius: 8px;
 	cursor: pointer;
-	display: block;
 	position: relative;
 	min-block-size: 40px;
 	padding: 8px 12px;
