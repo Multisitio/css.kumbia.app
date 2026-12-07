@@ -1,0 +1,29 @@
+:where(details > summary) {
+	background-color: var(--surface);
+	border-radius: 8px;
+	cursor: pointer;
+	min-block-size: 40px;
+	padding: 8px 12px;
+	padding-inline-start: 24px;
+}
+
+:where(details > summary)::marker {
+	color: var(--color);
+}
+
+:where(details > summary:hover, details[open] > summary) {
+	color: var(--color);
+}
+
+:where(details > summary:focus-visible) {
+	outline: 2px solid var(--color);
+	outline-offset: -2px;
+}
+
+:where(details[open] > summary) {
+	margin-block-end: 8px;
+}
+
+:where(details + details) {
+	margin-block-start: 8px;
+}

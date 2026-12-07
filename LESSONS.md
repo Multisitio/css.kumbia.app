@@ -7,3 +7,5 @@
 - En listas ordenadas usa el marcador nativo fuera del texto: al partir una linea, la segunda empieza debajo del texto y no del numero. Separa pasos adyacentes y comprueba la guia estrecha y la numeracion HTML (`start`, `value`, `reversed`).
 
 - Render examples as a standalone code[data-language], including inside details. Wrapping belongs to the framework; keep indentation and never reintroduce a no-wrap or overflow override in guide CSS. Put the shared code-block treatment on code[data-language], not behind the documentation root ID.
+
+- Keep disclosure behavior native: details > summary, visible native marker and keyboard focus, no classes or scripts. Use sibling spacing inside accordion groups and verify open and closed states in the guides.
