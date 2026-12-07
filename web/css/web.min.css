@@ -16,7 +16,6 @@ pre code[data-example] {
 	display: block;
 	font: 1em/1.5 Consolas, Monaco, monospace;
 	tab-size: 4;
-	white-space: pre;
 }
 
 [data-token]:is([data-token=tag], [data-token=keyword], [data-token=number]) {

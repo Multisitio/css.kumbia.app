@@ -1,3 +1,8 @@
+code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
 #important pre {
     margin-block: 0;
     max-width: 100%;
@@ -8,7 +13,6 @@
     border-left: 4px solid var(--color);
     box-shadow: none;
     color: var(--on-surface);
-    overflow: auto;
     padding-inline: 20px;
 }
 

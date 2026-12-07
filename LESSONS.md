@@ -5,3 +5,5 @@
 - Al cambiar las guías, regenerar el mapa y la referencia con `python tools/build-reference.py`. Ambos salen del menú público y de las vistas existentes; no requieren cambiar ni recompilar el CSS que consumen otras webs.
 
 - En listas ordenadas usa el marcador nativo fuera del texto: al partir una linea, la segunda empieza debajo del texto y no del numero. Separa pasos adyacentes y comprueba la guia estrecha y la numeracion HTML (`start`, `value`, `reversed`).
+
+- Render examples as pre > code, including inside details. Wrapping belongs to the framework; keep indentation and never reintroduce a no-wrap or overflow override in guide CSS.
