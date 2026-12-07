@@ -1,16 +1,4 @@
-/*
- * Inversión de iconos según tema.
- *
- * data-theme está en <html>, los iconos (svg, img) son
- * descendientes de los contenedores (a, button, label, li…).
- * Por eso se usan selectores descendientes con espacios.
- *
- * ── Fragmento común ──
- *   CONTENEDORES = div:has([type=range])  |  [for*="tab-"]
- *                | label:has(:is(textarea, select, input no-control))
- *                | li
- *   ICONO        = img[src*="icons/md"]  |  svg
- */
+/* Theme filters for external icon images and charts. */
 
 /* ───────── Light — iconos en elementos con data-color ───────── */
 [data-theme="light"] :where(a[data-color],
@@ -20,7 +8,7 @@
     label:has(:is(textarea, select,
             input:not([type="button"], [type="reset"], [type="submit"],
                 [type="checkbox"], [type="radio"], [type="range"]))),
-    li) :is(img[src*="icons/md"], svg) {
+    li) img[src*="icons/md"] {
     filter: invert(1);
 }
 
@@ -32,7 +20,7 @@
     label:has(:is(textarea, select,
             input:not([type="button"], [type="reset"], [type="submit"],
                 [type="checkbox"], [type="radio"], [type="range"]))),
-    li) :is(img[src*="icons/md"], svg) {
+    li) img[src*="icons/md"] {
     filter: invert(1);
 }
 
@@ -44,16 +32,21 @@
 /* ───────── Controles deshabilitados ───────── */
 
 :is(button:not([type]), [role="button"],
-    [type="button"], [type="reset"], [type="submit"])[disabled] :is(img, svg) {
+    [type="button"], [type="reset"], [type="submit"])[disabled] img {
     filter: opacity(0.3);
 }
 
 [data-theme="dark"] :is(button:not([type]), [role="button"],
-    [type="button"], [type="reset"], [type="submit"])[disabled] :is(img, svg) {
+    [type="button"], [type="reset"], [type="submit"])[disabled] img {
     filter: invert(1) opacity(0.3);
 }
 
 /* ───────── Utilidades ───────── */
+
+/* Inline SVG inherits the text color. Explicit SVG paint is preserved. */
+:where(svg:not([fill])) {
+    fill: currentColor;
+}
 
 div>img {
     align-self: start;
