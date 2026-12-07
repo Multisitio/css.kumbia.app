@@ -249,18 +249,6 @@ textarea {
 	border-radius: 4px;
 }
 
-/* Element outline by default */
-:is(input:not([type="button"],
-		[type="reset"],
-		[type="submit"],
-		[type="checkbox"],
-		[type="radio"],
-		[type="range"]),
-	select,
-	textarea):not([aria-invalid]):focus {
-	outline: 1px solid var(--color);
-}
-
 /* Element with a, button or img on the left */
 label:has(:is(a, button, img) + :is(input:not([type="button"],
 			[type="reset"],
@@ -301,19 +289,9 @@ label:is(input:not([type="button"],
 		[type="range"]),
 	select,
 	textarea)[aria-invalid="false"] {
+	--field-focus-color: var(--valid-color);
 	box-shadow: var(--input-shadow-geometry) var(--valid-color);
 	color: var(--valid-color);
-}
-
-:is(input:not([type="button"],
-		[type="reset"],
-		[type="submit"],
-		[type="checkbox"],
-		[type="radio"],
-		[type="range"]),
-	select,
-	textarea)[aria-invalid="false"]:focus {
-	outline: 1px solid var(--valid-color);
 }
 
 /* Element invalid */
@@ -325,10 +303,12 @@ label:is(input:not([type="button"],
 		[type="range"]),
 	select,
 	textarea)[aria-invalid="true"] {
+	--field-focus-color: var(--invalid-color);
 	box-shadow: var(--input-shadow-geometry) var(--invalid-color);
 	color: var(--invalid-color);
 }
 
+/* Use the existing border for focus, not a second ring over the shadow. */
 :is(input:not([type="button"],
 		[type="reset"],
 		[type="submit"],
@@ -336,8 +316,10 @@ label:is(input:not([type="button"],
 		[type="radio"],
 		[type="range"]),
 	select,
-	textarea)[aria-invalid="true"]:focus {
-	outline: 1px solid var(--invalid-color);
+	textarea):focus {
+	border-color: var(--field-focus-color, var(--color));
+	box-shadow: none;
+	outline: none;
 }
 
 /* Element placeholder for label effect with exceptions */

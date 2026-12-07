@@ -13,3 +13,5 @@
 - En las demos de campos, reutilizar la estructura existente: el label contiene el span, el input y el icono con img. No introducir section ni details para simular el campo.
 
 - Documentation code samples are highlighted with Pygments at build time. Run `python -m pip install -r tools/requirements.txt` once and `python tools/build-docs.py` when snippets or docs CSS/JS change. Colors use data-token in the existing web CSS; never add a browser highlighter, a third stylesheet or inline styles. Verify Color and Theme still update their highlighted strings.
+
+- Shared native fields use their existing border as the only focus indicator, with validation colors retained. Verify text inputs, selects and textareas, plus the keyboard focus of adjacent actions. Do not patch this behavior in consumers.
