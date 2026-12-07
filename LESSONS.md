@@ -8,4 +8,4 @@
 
 - Render examples as a standalone code[data-language], including inside details. Wrapping belongs to the framework; keep indentation and never reintroduce a no-wrap or overflow override in guide CSS. Put the shared code-block treatment on code[data-language], not behind the documentation root ID.
 
-- Keep disclosure behavior native: details > summary, visible native marker and keyboard focus, no classes or scripts. Use sibling spacing inside accordion groups and verify open and closed states in the guides.
+- Keep disclosure behavior native: details > summary, a decorative CSS chevron at inline-end and visible keyboard focus, no classes or scripts. Use sibling spacing inside accordion groups and verify open and closed states in the guides.

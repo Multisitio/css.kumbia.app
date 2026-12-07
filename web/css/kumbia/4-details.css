@@ -2,13 +2,36 @@
 	background-color: var(--surface);
 	border-radius: 8px;
 	cursor: pointer;
+	display: block;
+	position: relative;
 	min-block-size: 40px;
 	padding: 8px 12px;
-	padding-inline-start: 24px;
+	padding-inline-end: 40px;
 }
 
-:where(details > summary)::marker {
-	color: var(--color);
+:where(details > summary)::-webkit-details-marker {
+	display: none;
+}
+
+:where(details > summary)::after {
+	content: "";
+	position: absolute;
+	inset-block-start: 50%;
+	inset-inline-end: 16px;
+	inline-size: 8px;
+	block-size: 8px;
+	border: solid var(--color);
+	border-width: 0 2px 2px 0;
+	transform: translateY(-50%) rotate(-45deg);
+	pointer-events: none;
+}
+
+:where(details:dir(rtl):not([open]) > summary)::after {
+	transform: translateY(-50%) rotate(135deg);
+}
+
+:where(details[open] > summary)::after {
+	transform: translateY(-50%) rotate(45deg);
 }
 
 :where(details > summary:hover, details[open] > summary) {
