@@ -1,0 +1,30 @@
+<h1>👉 <?=$title='Start in 2 minutes'?></h1>
+<p>KumbiaCSS gives ordinary HTML forms, buttons, tables, and other native elements a consistent look. You do not need CSS classes or JavaScript.</p>
+<h2>Try it</h2>
+<p>You only need a browser and an HTML file. Save this as <code>index.html</code>, open it, and select <strong>Show a tip</strong>.</p>
+<details>
+	<summary>Show a tip</summary>
+	<p>Native HTML handles the interaction; KumbiaCSS handles the styling.</p>
+</details>
+<?php _code::start(); ?>
+<!doctype html>
+<html lang="en" data-color="green" data-theme="light">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Hello KumbiaCSS</title>
+	<link rel="stylesheet" href="https://css.kumbia.app/css/kumbia.min.css">
+</head>
+<body>
+	<main>
+		<h1>Hello KumbiaCSS</h1>
+		<details>
+			<summary>Show a tip</summary>
+			<p>Native HTML handles the interaction; KumbiaCSS handles the styling.</p>
+		</details>
+	</main>
+</body>
+</html>
+<?=_code::end('quick-start')['code']?>
+<h2>Next steps</h2>
+<p>Want an offline copy? <a href="/css/kumbia.min.css" download>Download the stylesheet</a>, put it next to <code>index.html</code>, and change the stylesheet URL to <code>./kumbia.min.css</code>. Then explore <a href="/contents/theme">Theme</a> and <a href="/contents/button">Button</a>.</p>

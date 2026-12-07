@@ -8,6 +8,7 @@ class Contents
 	{
         return [
             'introduction' => 'Introduction',
+            'quick_start' => 'Start in 2 minutes',
             'theme' => 'Theme',
             'color' => 'Color',
             'typography' => 'Typography',
