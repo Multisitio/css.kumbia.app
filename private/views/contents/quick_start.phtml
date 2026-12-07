@@ -26,5 +26,14 @@
 </body>
 </html>
 <?=_code::end('quick-start')['code']?>
-<h2>Next steps</h2>
-<p>Want an offline copy? <a href="/css/kumbia.min.css" download>Download the stylesheet</a>, put it next to <code>index.html</code>, and change the stylesheet URL to <code>./kumbia.min.css</code>. Then explore <a href="/contents/theme">Theme</a> and <a href="/contents/button">Button</a>.</p>
+<h2>Use KumbiaCSS without an internet connection</h2>
+<p>This is optional. If you already use the online stylesheet, nothing needs to change.</p>
+<ol>
+	<li><a href="/css/kumbia.min.css" download>Download the stylesheet</a> and save it in the same folder as your HTML file.</li>
+	<li>In the head of your HTML file, replace the line that loads the online stylesheet with this one:</li>
+</ol>
+<?php _code::start(); ?>
+<link rel="stylesheet" href="./kumbia.min.css">
+<?=_code::end('quick-start-offline')['code']?>
+<p>Open your HTML file again. It now loads the local stylesheet.</p>
+<p>Next: <a href="/contents/theme">Theme</a> and <a href="/contents/button">Button</a>.</p>

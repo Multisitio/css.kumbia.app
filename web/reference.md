@@ -118,9 +118,21 @@ Native HTML handles the interaction; KumbiaCSS handles the styling.
 </html>
 ```
 
-### Next steps
+### Use KumbiaCSS without an internet connection
 
-Want an offline copy? Download the stylesheet, put it next to `index.html`, and change the stylesheet URL to `./kumbia.min.css`. Then explore Theme and Button.
+This is optional. If you already use the online stylesheet, nothing needs to change.
+
+- Download the stylesheet and save it in the same folder as your HTML file.
+
+- In the head of your HTML file, replace the line that loads the online stylesheet with this one:
+
+```html
+<link rel="stylesheet" href="./kumbia.min.css">
+```
+
+Open your HTML file again. It now loads the local stylesheet.
+
+Next: Theme and Button.
 
 
 ## Theme

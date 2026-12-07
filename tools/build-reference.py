@@ -36,7 +36,8 @@ for slug, label, _ in pages:
 for slug, label, html in pages:
 	lines += ['', f'## {label}', '', url(slug), '']
 	# A view supplies both native examples and the rendered code examples.
-	for match in re.finditer(r'<(h[2-4]|p|pre)(?:\s[^>]*)?>(.*?)</\1>', html, re.S | re.I):
+	tags = 'h[2-4]|p|pre|li' if slug == 'quick_start' else 'h[2-4]|p|pre'
+	for match in re.finditer(rf'<({tags})(?:\s[^>]*)?>(.*?)</\1>', html, re.S | re.I):
 		tag, body = match.groups()
 		if tag.lower() == 'pre':
 			sample = re.fullmatch(r'<code[^>]*data-language="([a-z]+)"[^>]*>(.*?)</code>', body.strip(), re.S)
@@ -49,7 +50,7 @@ for slug, label, html in pages:
 		else:
 			value = prose(body, preserve_code=True)
 			if value:
-				lines += [('### ' if tag.lower().startswith('h') else '') + value, '']
+				lines += [('### ' if tag.lower().startswith('h') else '- ' if tag.lower() == 'li' else '') + value, '']
 ET.indent(sitemap)
 (web / 'sitemap.xml').write_bytes(ET.tostring(sitemap, encoding='utf-8', xml_declaration=True) + b'\n')
 (web / 'reference.md').write_text('\n'.join(lines).rstrip() + '\n', encoding='utf-8', newline='\n')
