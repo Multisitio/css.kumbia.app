@@ -289,7 +289,6 @@ label:is(input:not([type="button"],
 		[type="range"]),
 	select,
 	textarea)[aria-invalid="false"] {
-	--field-focus-color: var(--valid-color);
 	box-shadow: var(--input-shadow-geometry) var(--valid-color);
 	color: var(--valid-color);
 }
@@ -303,12 +302,11 @@ label:is(input:not([type="button"],
 		[type="range"]),
 	select,
 	textarea)[aria-invalid="true"] {
-	--field-focus-color: var(--invalid-color);
 	box-shadow: var(--input-shadow-geometry) var(--invalid-color);
 	color: var(--invalid-color);
 }
 
-/* Use the existing border for focus, not a second ring over the shadow. */
+/* Keep the resting frame when focusing native fields. */
 :is(input:not([type="button"],
 		[type="reset"],
 		[type="submit"],
@@ -317,8 +315,6 @@ label:is(input:not([type="button"],
 		[type="range"]),
 	select,
 	textarea):focus {
-	border-color: var(--field-focus-color, var(--color));
-	box-shadow: none;
 	outline: none;
 }
 
