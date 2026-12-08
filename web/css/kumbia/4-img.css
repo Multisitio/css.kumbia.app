@@ -43,8 +43,21 @@
 
 /* ───────── Utilidades ───────── */
 
-/* Inline SVG inherits the text color. Explicit SVG paint is preserved. */
-:where(svg:not([fill])) {
+/* Unpainted UI icons follow text in light mode and use white in dark mode.
+   Some older icons carry an invalid fill="#"; treat it as unset. */
+[data-theme="dark"] {
+    --icon-color: #fff;
+}
+
+[data-theme="light"] {
+    --icon-color: initial;
+}
+
+:where(svg:is(:not([fill]), [fill="#"], [fill="currentColor" i], [fill="none"]):is(:not([stroke]), [stroke="none"], [stroke="currentColor" i])) {
+    color: var(--icon-color, inherit);
+}
+
+:where(svg:is(:not([fill]), [fill="#"])) {
     fill: currentColor;
 }
 

@@ -1,6 +1,6 @@
 # Lecciones del proyecto
 
-- Los SVG de interfaz siguen el color del texto, no el historial de enlaces ni la inversión por tema. No sobrescribir colores explícitos ni fill=none; las imágenes externas mantienen su tratamiento.
+- Los SVG de interfaz sin color propio son blancos en tema oscuro y siguen el texto en claro, nunca el color de enlace visitado. Tratar el valor antiguo fill="#" como ausente. Conservar rellenos y trazos de color explícito, fill=none, logotipos de color y los filtros de imágenes externas. Probar los tres botones del diálogo de movimientos de Contrólate, en particular Duplicar.
 
 - Al cambiar las guías, regenerar el mapa y la referencia con `python tools/build-reference.py`. Ambos salen del menú público y de las vistas existentes; no requieren cambiar ni recompilar el CSS que consumen otras webs.
 
