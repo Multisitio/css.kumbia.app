@@ -318,9 +318,9 @@ label:is(input:not([type="button"],
 	outline: none;
 }
 
-/* Element placeholder for label effect with exceptions */
-label:has(> *:first-child:not(a, button, input, img, small, select, textarea))::placeholder {
-	color: transparent;
+/* Show the placeholder only while the field has focus. */
+:is(input, textarea):not(:focus)::placeholder {
+	opacity: 0;
 }
 
 /* Helper text */
