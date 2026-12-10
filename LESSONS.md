@@ -3,3 +3,7 @@
 - Los SVG de interfaz siguen el color del texto, no el historial de enlaces ni la inversión por tema. No sobrescribir colores explícitos ni fill=none; las imágenes externas mantienen su tratamiento.
 
 - Target input and textarea, not label, to hide the placeholder until focus. Preserve the visible label, native gray and field frame; verify click, Tab and blur.
+
+- Figure captions inherit text alignment and use 8 px of padding. Keep the
+  figure overlay unchanged and check the served bundle in Radar on narrow
+  and wide screens.
