@@ -13,3 +13,5 @@
 - Verify range tokens, keyboard focus, responsive breakpoints and reduced motion on the served stylesheet. Inspect SVG data URIs without stripping their markup.
 
 - When deploying breakpoint changes, verify the exact media rules in the stylesheet linked by a public page, including both root typography and flex helpers. Bump that stylesheet query key and check thresholds, not just file equality.
+
+- Keep the regular and validation shadows when adding the inside focus mark; put the mark first so the existing inset shadow does not hide it. Check the actual Gecko slider, not unknown vendor rules in Chromium.

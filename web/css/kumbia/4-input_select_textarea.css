@@ -233,7 +233,7 @@ textarea {
 	background: none;
 	/*border: 1px solid var(--neutral-color);*/
 	border: 1px solid transparent;
-	box-shadow: var(--input-box-shadow);
+	box-shadow: var(--_field-focus,0 0 transparent),var(--input-box-shadow);
 	color: var(--on-surface);
 	flex: 1;
 	inline-size: 100%;
@@ -299,7 +299,7 @@ label:is(input:not([type="button"],
 		[type="range"]),
 	select,
 	textarea)[aria-invalid="false"] {
-	box-shadow: var(--input-shadow-geometry) var(--valid-color);
+	box-shadow: var(--_field-focus,0 0 transparent),var(--input-shadow-geometry) var(--valid-color);
 	color: var(--valid-color);
 }
 
@@ -312,7 +312,7 @@ label:is(input:not([type="button"],
 		[type="range"]),
 	select,
 	textarea)[aria-invalid="true"] {
-	box-shadow: var(--input-shadow-geometry) var(--invalid-color);
+	box-shadow: var(--_field-focus,0 0 transparent),var(--input-shadow-geometry) var(--invalid-color);
 	color: var(--invalid-color);
 }
 
@@ -403,4 +403,16 @@ textarea {
 	border-end-start-radius: 0;
 	flex: none;
 	margin-inline-start: 0;
+}
+
+/* One inner stroke, without changing the existing frame or validation shadow. */
+:is(input:not([type=hidden],[type=button],[type=reset],[type=submit],[type=checkbox],[type=radio],[type=range],[type=image]),select,textarea):focus-visible {
+	--_field-focus: inset 0 -2px var(--on-background, CanvasText);
+}
+
+@media (forced-colors: active) {
+	:is(input:not([type=hidden],[type=button],[type=reset],[type=submit],[type=checkbox],[type=radio],[type=range],[type=image]),select,textarea):focus-visible {
+		outline: 2px solid Highlight;
+		outline-offset: -2px;
+	}
 }

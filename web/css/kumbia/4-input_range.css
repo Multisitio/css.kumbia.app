@@ -42,3 +42,28 @@ label:has(img):has([type=range])>i {
 label:has([type=range][aria-invalid=true])>i {
     color: var(--invalid-color);
 }
+
+/* Keep vendor pseudo-elements in separate rules. */
+[type=range]::-moz-range-thumb {
+	background-color: var(--color);
+	border: 0;
+	border-radius: 50%;
+	cursor: grabbing;
+	width: 16px;
+	height: 16px;
+}
+
+[type=range]::-moz-range-track {
+	height: 16px;
+}
+
+[type=range]::-moz-range-progress {
+	background-color: var(--complementary);
+	height: 16px;
+}
+
+[type=range]:disabled::-moz-range-thumb,
+[type=range]:disabled::-moz-range-progress {
+	background-color: var(--disabled-on-background);
+	cursor: default;
+}
