@@ -1,0 +1,56 @@
+<h1>👋 Spacing</h1>
+<p>Keep related elements close. Leave more room between groups. Start with the space KumbiaCSS already provides before adding any of your own.</p>
+
+<h2>At a glance</h2>
+<h3>0 px · Controls that touch</h3>
+<p>Use adjacent buttons in an action row, or <a href="/contents/field_group">Field group</a> for a field joined to its action. The joined edge has no gap; the outside edges keep their radius.</p>
+<h3>4 px · Small offsets</h3>
+<p>A <code>blockquote</code> starts 4 px in from the content edge and has 4 px of top padding. The line separates the quote from the surrounding text; there is no extra space at the end edge.</p>
+<h3>4 px — Floating labels</h3>
+<p>Reserve 4 px inside the gap before the next stacked input, select or textarea with a floating label. Do not add it before the first field or after the last. Joined controls still touch.</p>
+<h3>8–16 px — Inside a component</h3>
+<p>A switch uses 4 px between its items. 8 px separates carousel slides and the label from a checkbox or radio. 12 px keeps a snackbar message and close action together. 16 px is the default gap for a row of columns.</p>
+<h3>20–24 px — Layout structure</h3>
+<p>20 px is the default structural gap in an article, form, main, fieldset and dialog, and the lateral inset of an article’s content sections. A grid uses 24 px between its cells. Neither is the recommended distance between independent groups.</p>
+<h3>40 px · Single-line controls</h3>
+<p>Text inputs and buttons start at a minimum height of 40 px. That's a size, not a gap. A multiline field can grow taller.</p>
+
+<h2>Try it</h2>
+<?php _code::start(); ?>
+<article aria-labelledby="spacing-session">
+	<header>
+		<h3 id="spacing-session">Next session</h3>
+	</header>
+	<section>
+		<p>Pick a table before joining the game.</p>
+		<blockquote>
+			<p>Leave one seat open for a new player.</p>
+		</blockquote>
+		<label>
+			<span>Table name</span>
+			<input name="table" placeholder=" ">
+		</label>
+	</section>
+	<footer>
+		<button type="button">Preview</button>
+		<button type="button">Save</button>
+	</footer>
+</article>
+<?php $example = _code::end('spacing_layout'); ?>
+<?=$example['result']?>
+<details>
+	<summary>View HTML</summary>
+	<?=$example['code']?>
+</details>
+
+<h2 id="project-spacing">When a project needs its own spacing</h2>
+<p>Use multiples of 4 px. These examples come from ROLEplus; they are not framework defaults.</p>
+<h3>16 px · Within a group</h3>
+<p>The comment field and its submit button belong together. Leave less space between them than between the composer and the discussion.</p>
+<h3>28 px · Between a discussion and its actions</h3>
+<p>In Radar, the last comment is 28 px from the composer. That matches the distance from the quote to the article actions. Measure visible edges: A 20 px gap plus an 8 px margin leaves 28 px.</p>
+<h3>40 px · Between independent groups</h3>
+<p>In Palancas, leave 40 px between the theme buttons and the next group, “Heart points”. Give each group its own heading; the extra space makes a horizontal rule unnecessary. Add it only between sibling sections, not before the first or after the last. Use CSS spacing, not line breaks.</p>
+
+<h2>See also</h2>
+<p><a href="/contents/page_layout">Page layout</a> · <a href="/contents/card">Card</a> · <a href="/contents/fieldset">Fieldset and legend</a> · <a href="/contents/blockquote">Blockquote</a></p>
