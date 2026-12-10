@@ -1,0 +1,377 @@
+{
+ "--color-hue": [
+  "Accent hue",
+  "Sets the hue for a color preset.",
+  "A bare hue number. Built-in presets run from 0 (red) to 330 (rose) in steps of 30; CSS wraps every 360. Use data-color to select a preset."
+ ],
+ "--color-lig": [
+  "Accent lightness",
+  "Sets the accent lightness for the selected theme.",
+  "A bare number from 0 (black) to 100 (white). The presets use 20 for light and 80 for dark; use data-theme to select the built-in pair."
+ ],
+ "--color-sat": [
+  "Accent saturation",
+  "Sets the accent saturation shared by the theme presets.",
+  "A bare number from 0 (gray) to 100 (fully saturated). The framework uses 100."
+ ],
+ "--body-color": [
+  "Body text color",
+  "Sets the default text color for the page.",
+  "Any CSS color, such as #345, rgb(40 60 80), or currentColor."
+ ],
+ "--body-font-family": [
+  "Body font family",
+  "Sets the body font stack and the fallback family used by buttons and figure text.",
+  "One or more font families separated by commas, such as \"Inter\", system-ui, sans-serif."
+ ],
+ "--body-font-size": [
+  "Body font size",
+  "Sets the base size for body text.",
+  "A positive CSS length or percentage, such as 16px, 1rem, or 110%. Standard font-size keywords also work where the value feeds the font shorthand."
+ ],
+ "--h1-color": [
+  "Heading 1 text color",
+  "Sets the text color of level-1 headings.",
+  "Any CSS color, such as #345, rgb(40 60 80), or currentColor."
+ ],
+ "--h1-font-family": [
+  "Heading 1 font family",
+  "Sets the font stack of level-1 headings.",
+  "One or more font families separated by commas, such as \"Inter\", system-ui, sans-serif."
+ ],
+ "--h1-font-size": [
+  "Heading 1 font size",
+  "Sets the text size of level-1 headings.",
+  "A positive CSS length or percentage, such as 16px, 1rem, or 110%. Standard font-size keywords also work where the value feeds the font shorthand."
+ ],
+ "--h2-color": [
+  "Heading 2 text color",
+  "Sets the text color of level-2 headings.",
+  "Any CSS color, such as #345, rgb(40 60 80), or currentColor."
+ ],
+ "--h2-font-family": [
+  "Heading 2 font family",
+  "Sets the font stack of level-2 headings. Figure headers use it by default.",
+  "One or more font families separated by commas, such as \"Inter\", system-ui, sans-serif."
+ ],
+ "--h2-font-size": [
+  "Heading 2 font size",
+  "Sets the text size of level-2 headings. Figure headers use it by default.",
+  "A positive CSS length or percentage, such as 16px, 1rem, or 110%. Standard font-size keywords also work where the value feeds the font shorthand."
+ ],
+ "--h3-color": [
+  "Heading 3 text color",
+  "Sets the text color of level-3 headings.",
+  "Any CSS color, such as #345, rgb(40 60 80), or currentColor."
+ ],
+ "--h3-font-family": [
+  "Heading 3 font family",
+  "Sets the font stack of level-3 headings.",
+  "One or more font families separated by commas, such as \"Inter\", system-ui, sans-serif."
+ ],
+ "--h3-font-size": [
+  "Heading 3 font size",
+  "Sets the text size of level-3 headings.",
+  "A positive CSS length or percentage, such as 16px, 1rem, or 110%. Standard font-size keywords also work where the value feeds the font shorthand."
+ ],
+ "--h4-color": [
+  "Heading 4 text color",
+  "Sets the text color of level-4 headings.",
+  "Any CSS color, such as #345, rgb(40 60 80), or currentColor."
+ ],
+ "--h4-font-family": [
+  "Heading 4 font family",
+  "Sets the font stack of level-4 headings.",
+  "One or more font families separated by commas, such as \"Inter\", system-ui, sans-serif."
+ ],
+ "--h4-font-size": [
+  "Heading 4 font size",
+  "Sets the text size of level-4 headings.",
+  "A positive CSS length or percentage, such as 16px, 1rem, or 110%. Standard font-size keywords also work where the value feeds the font shorthand."
+ ],
+ "--h5-color": [
+  "Heading 5 text color",
+  "Sets the text color of level-5 headings.",
+  "Any CSS color, such as #345, rgb(40 60 80), or currentColor."
+ ],
+ "--h5-font-family": [
+  "Heading 5 font family",
+  "Sets the font stack of level-5 headings.",
+  "One or more font families separated by commas, such as \"Inter\", system-ui, sans-serif."
+ ],
+ "--h5-font-size": [
+  "Heading 5 font size",
+  "Sets the text size of level-5 headings.",
+  "A positive CSS length or percentage, such as 16px, 1rem, or 110%. Standard font-size keywords also work where the value feeds the font shorthand."
+ ],
+ "--h6-color": [
+  "Heading 6 text color",
+  "Sets the text color of level-6 headings.",
+  "Any CSS color, such as #345, rgb(40 60 80), or currentColor."
+ ],
+ "--h6-font-family": [
+  "Heading 6 font family",
+  "Sets the font stack of level-6 headings.",
+  "One or more font families separated by commas, such as \"Inter\", system-ui, sans-serif."
+ ],
+ "--h6-font-size": [
+  "Heading 6 font size",
+  "Sets the text size of level-6 headings.",
+  "A positive CSS length or percentage, such as 16px, 1rem, or 110%. Standard font-size keywords also work where the value feeds the font shorthand."
+ ],
+ "--html-font-size-xxs": [
+  "Root font size (XXS)",
+  "Sets the root font size (and the size of 1rem) at viewport widths up to 575.98px.",
+  "A positive CSS length or percentage, such as 14px, 1em, or 100%. Avoid rem here: The root size is what defines it."
+ ],
+ "--html-font-size-xs": [
+  "Root font size (XS)",
+  "Sets the root font size (and the size of 1rem) at viewport widths 576px to 767.98px.",
+  "A positive CSS length or percentage, such as 14px, 1em, or 100%. Avoid rem here: The root size is what defines it."
+ ],
+ "--html-font-size-s": [
+  "Root font size (S)",
+  "Sets the root font size (and the size of 1rem) at viewport widths 768px to 991.98px.",
+  "A positive CSS length or percentage, such as 14px, 1em, or 100%. Avoid rem here: The root size is what defines it."
+ ],
+ "--html-font-size-m": [
+  "Root font size (M)",
+  "Sets the root font size (and the size of 1rem) at viewport widths 992px to 1279.98px.",
+  "A positive CSS length or percentage, such as 14px, 1em, or 100%. Avoid rem here: The root size is what defines it."
+ ],
+ "--html-font-size-l": [
+  "Root font size (L)",
+  "Sets the root font size (and the size of 1rem) at viewport widths 1280px to 1439.98px.",
+  "A positive CSS length or percentage, such as 14px, 1em, or 100%. Avoid rem here: The root size is what defines it."
+ ],
+ "--html-font-size-xl": [
+  "Root font size (XL)",
+  "Sets the root font size (and the size of 1rem) at viewport widths 1440px to 1919.98px.",
+  "A positive CSS length or percentage, such as 14px, 1em, or 100%. Avoid rem here: The root size is what defines it."
+ ],
+ "--html-font-size-xxl": [
+  "Root font size (XXL)",
+  "Sets the root font size (and the size of 1rem) at viewport widths from 1920px.",
+  "A positive CSS length or percentage, such as 14px, 1em, or 100%. Avoid rem here: The root size is what defines it."
+ ],
+ "--cite-color": [
+  "Citation color",
+  "Sets the text color of citations.",
+  "Any CSS color, such as #345, rgb(40 60 80), or currentColor."
+ ],
+ "--del-color": [
+  "Deleted text color",
+  "Sets the text color of deleted text.",
+  "Any CSS color, such as #345, rgb(40 60 80), or currentColor."
+ ],
+ "--em-color": [
+  "Emphasis color",
+  "Sets the text color of emphasized text.",
+  "Any CSS color, such as #345, rgb(40 60 80), or currentColor."
+ ],
+ "--ins-color": [
+  "Inserted text color",
+  "Sets the text color of inserted text.",
+  "Any CSS color, such as #345, rgb(40 60 80), or currentColor."
+ ],
+ "--strong-color": [
+  "Strong emphasis color",
+  "Sets the text color of strongly emphasized text.",
+  "Any CSS color, such as #345, rgb(40 60 80), or currentColor."
+ ],
+ "--small-color": [
+  "Small print color",
+  "Sets the text color of small print.",
+  "Any CSS color, such as #345, rgb(40 60 80), or currentColor."
+ ],
+ "--small-font-family": [
+  "Small print font family",
+  "Sets the font stack used for small print.",
+  "One or more font families separated by commas, such as \"Inter\", system-ui, sans-serif."
+ ],
+ "--small-font-size": [
+  "Small print font size",
+  "Sets the text size of small print.",
+  "A positive CSS length or percentage, such as 16px, 1rem, or 110%. Standard font-size keywords also work where the value feeds the font shorthand."
+ ],
+ "--aside-box-shadow": [
+  "Sidebar shadow",
+  "Sets the shadow around the sidebar.",
+  "A CSS box-shadow value, such as 0 2px 8px #0003, or none. Separate multiple shadows with commas."
+ ],
+ "--main-max-width": [
+  "Maximum content width",
+  "Caps the width of the main content area; it does not force the page to be that wide.",
+  "A non-negative length or percentage, such as 960px or 90%, a sizing keyword such as max-content, or none to remove the cap."
+ ],
+ "--nav-background": [
+  "Navigation background",
+  "Sets the main navigation bar background.",
+  "Any CSS background shorthand: A color, transparent, or a gradient such as linear-gradient(#123, #234)."
+ ],
+ "--nav-border-radius": [
+  "Navigation corner radius",
+  "Rounds the navigation bar itself.",
+  "One to four non-negative lengths or percentages, such as 0, 16px, or 50%. A slash separates horizontal and vertical radii."
+ ],
+ "--nav-box-shadow": [
+  "Navigation shadow",
+  "Sets the navigation bar shadow.",
+  "A CSS box-shadow value, such as 0 2px 8px #0003, or none. Separate multiple shadows with commas."
+ ],
+ "--nav-child-border-radius": [
+  "Navigation item corner radius",
+  "Rounds the direct items in the main navigation bar.",
+  "One to four non-negative lengths or percentages, such as 0, 16px, or 50%. A slash separates horizontal and vertical radii."
+ ],
+ "--nav-color": [
+  "Navigation text color",
+  "Sets the navigation bar text color.",
+  "Any CSS color, such as #345, rgb(40 60 80), or currentColor."
+ ],
+ "--nav-gap": [
+  "Navigation item spacing",
+  "Sets the gap between navigation items and across wrapped rows.",
+  "One or two non-negative lengths or percentages, such as 0, 8px, or 8px 16px."
+ ],
+ "--nav-justify-content": [
+  "Navigation item alignment",
+  "Distributes spare space along the navigation bar.",
+  "Flex alignment values such as start, center, end, space-between, space-around, or space-evenly."
+ ],
+ "--nav-margin-block": [
+  "Navigation block margins",
+  "Sets the navigation bar's outer margins (top and bottom in horizontal writing).",
+  "One or two lengths, percentages, or auto. For example, 0, 20px 4px, or auto."
+ ],
+ "--nav-margin-inline": [
+  "Navigation inline margins",
+  "Sets the navigation bar's outer margins (left and right in horizontal writing).",
+  "One or two lengths, percentages, or auto. For example, 0, 20px 4px, or auto."
+ ],
+ "--scrollbar-bg-color": [
+  "Scrollbar track color",
+  "Colors the scrollbar track and the border around the thumb in browsers that support the WebKit scrollbar selectors.",
+  "Any CSS color, such as #345, rgb(40 60 80), or currentColor."
+ ],
+ "--scrollbar-color": [
+  "Scrollbar thumb color",
+  "Colors the draggable scrollbar thumb in browsers that support the WebKit scrollbar selectors.",
+  "Any CSS color, such as #345, rgb(40 60 80), or currentColor."
+ ],
+ "--tab-min-height": [
+  "Minimum tab height",
+  "Sets the minimum height of tab controls.",
+  "A non-negative length or percentage, such as 40px or 2.5rem; intrinsic sizing keywords such as min-content also work."
+ ],
+ "--tab-padding-block": [
+  "Tab padding block",
+  "Sets the padding above and below tab content.",
+  "One non-negative length or percentage, such as 8px or 1rem. Use a single value so both tab layouts work."
+ ],
+ "--tab-padding-inline": [
+  "Tab padding inline",
+  "Sets the padding on the inline sides of tab content.",
+  "One non-negative length or percentage, such as 16px or 1rem. Use a single value so both tab layouts work."
+ ],
+ "--button-border-radius": [
+  "Button corner radius",
+  "Rounds button corners before the framework applies any joined-group overrides.",
+  "One to four non-negative lengths or percentages, such as 0, 16px, or 50%. A slash separates horizontal and vertical radii."
+ ],
+ "--button-box-shadow": [
+  "Button shadow",
+  "Sets the default button shadow.",
+  "A CSS box-shadow value, such as 0 2px 8px #0003, or none. Separate multiple shadows with commas."
+ ],
+ "--button-font": [
+  "Button font",
+  "Sets the size, family and optional weight and style of button text. Buttons set their line height separately.",
+  "A CSS font shorthand, such as 600 14px/20px system-ui. Include a size and family."
+ ],
+ "--button-padding-inline": [
+  "Button padding inline",
+  "Sets the horizontal inset on buttons without an image or SVG icon.",
+  "One or two non-negative lengths or percentages, such as 12px or 8px 16px."
+ ],
+ "--fieldset-box-shadow": [
+  "Fieldset shadow",
+  "Sets the shadow around fieldsets.",
+  "A CSS box-shadow value, such as 0 2px 8px #0003, or none. Separate multiple shadows with commas."
+ ],
+ "--input-box-shadow": [
+  "Form field shadow",
+  "Sets the default shadow of text inputs, textareas and selects. Validation rules can replace it.",
+  "A CSS box-shadow value, such as 0 2px 8px #0003, or none. Separate multiple shadows with commas."
+ ],
+ "--input-shadow-geometry": [
+  "Form field shadow geometry",
+  "Sets the offsets, blur and spread used by the default and validation shadows on fields. Their colors are added separately.",
+  "Two to four lengths without a color, such as 0 1px 4px 0. Only the blur must be non-negative; do not use none here."
+ ],
+ "--article-box-shadow": [
+  "Card shadow",
+  "Sets the shadow around article cards. The framework removes it on narrow screens.",
+  "A CSS box-shadow value, such as 0 2px 8px #0003, or none. Separate multiple shadows with commas."
+ ],
+ "--carousel-border-radius": [
+  "Carousel corner radius",
+  "Rounds the visible carousel items.",
+  "One to four non-negative lengths or percentages, such as 0, 16px, or 50%. A slash separates horizontal and vertical radii."
+ ],
+ "--carousel-min-height": [
+  "Minimum carousel image height",
+  "Sets the minimum height of a carousel item.",
+  "A non-negative CSS length, such as 0, 16px, or 1rem."
+ ],
+ "--carousel-width": [
+  "Carousel item width",
+  "Sets the width of carousel items.",
+  "A non-negative length or percentage, such as 20rem or 10%, or auto. The built-in slide offsets do not follow this variable; verify navigation if you change the width."
+ ],
+ "--dialog-background-color": [
+  "Dialog background color",
+  "Sets the fill color of a dialog surface.",
+  "Any CSS color, such as #345, rgb(40 60 80), or currentColor."
+ ],
+ "--dialog-border-radius": [
+  "Dialog corner radius",
+  "Rounds dialog corners. Edge-mounted dialogs flatten the corners that touch that edge.",
+  "One to four non-negative lengths or percentages, such as 0, 16px, or 50%. A slash separates horizontal and vertical radii."
+ ],
+ "--dialog-gap": [
+  "Dialog content spacing",
+  "Sets the space between direct children in the dialog.",
+  "One or two non-negative lengths or percentages, such as 0, 12px, or 12px 20px."
+ ],
+ "--dialog-padding": [
+  "Dialog padding",
+  "Sets the inset between the dialog border and its contents.",
+  "One to four non-negative lengths or percentages, such as 0, 16px, or 8px 20px."
+ ],
+ "--dialog-right-text-align": [
+  "Right-hand dialog text alignment",
+  "Aligns text inside the right-hand dialog variant only.",
+  "A CSS text-align value such as start, center, end, left, right, or justify; use initial for the browser default."
+ ],
+ "--figure-header-font": [
+  "Figure header font",
+  "Sets the font of an article header inside a figure.",
+  "A CSS font shorthand, such as 600 14px/20px system-ui. Include a size and family."
+ ],
+ "--figure-section-font": [
+  "Figure body font",
+  "Sets the font of an article section inside a figure.",
+  "A CSS font shorthand, such as 600 14px/20px system-ui. Include a size and family."
+ ],
+ "--hr-border-top": [
+  "Separator line",
+  "Sets the thickness, style and color of the visible horizontal rule.",
+  "A CSS border value such as 2px dashed #888, 1px solid currentColor, or none to hide the line."
+ ],
+ "--snackbar-color": [
+  "Snackbar border",
+  "Sets the accent on all four borders. Defaults to the primary color without changing the background or text.",
+  "Any CSS color. Use the complementary color, a validation color from the palette, or a color of your own."
+ ]
+}
