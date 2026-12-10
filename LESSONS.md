@@ -7,3 +7,5 @@
 - Figure captions inherit text alignment and use 8 px of padding. Keep the
   figure overlay unchanged and check the served bundle in Radar on narrow
   and wide screens.
+
+- Snackbar uses a fixed 40 px bottom offset. Open the documentation demo and check the rendered gap on a narrow and a wide viewport; leave the duration and other popovers unchanged.
