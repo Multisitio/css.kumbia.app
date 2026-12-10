@@ -11,10 +11,6 @@
 }
 
 
-/* In: dialog */
-
-
-
 /* In: progress */
 
 @keyframes to-circular {
@@ -51,8 +47,6 @@
         clip-path: polygon(50% 50%, 0% 50%, 0% 50%, 0% 50%, 0% 50%, 0% 50%, 0% 50%, 0% 50%, 0% 50%);
     }
 }
-
-
 
 /* In: buttons and links  */
 

@@ -1,4 +1,4 @@
-# KumbiaCSS reference (c082c47)
+# KumbiaCSS reference (8ed9a18)
 
 KumbiaCSS styles native HTML without classes or client-side JavaScript.
 
@@ -74,7 +74,7 @@ Next, you will see everything you can do with KumbiaCSS and how to hack it to yo
 
 ### Using the downloaded framework
 
-Stylesheet revision `c082c47` (10 December 2026). Download the single CSS file; there is no build step. The download URL is stable; the documentation site uses a separate cache key. See the changelog for what changed.
+Stylesheet revision `8ed9a18` (10 December 2026). Download the single CSS file; there is no build step. The download URL is stable; the documentation site uses a separate cache key. See the changelog for what changed.
 
 Download KumbiaCSS now and link /css/kumbia.min.css in your template head.
 

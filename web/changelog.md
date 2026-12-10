@@ -1,5 +1,12 @@
 # KumbiaCSS changelog
 
+## 10 December 2026 · Stylesheet revision 8ed9a18
+
+- Removed an unused legacy element selector and two unused animations.
+- Simplified the valid-field selector without changing its matching.
+- Kept the shared figure layout hook, palette tokens and legacy dialogs.
+
+
 ## 10 December 2026 · Stylesheet revision c082c47
 
 - Text inputs, selects and textareas show a lower mark on visible focus without adding a second border. Validation colors remain intact.
