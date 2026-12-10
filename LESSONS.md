@@ -19,3 +19,5 @@
 - Verify the public reference against the compiled stylesheet after a breakpoint change. Keep one stylesheet revision in the changelog and reference; the docs page cache key is not the distributable version.
 
 - A selector or token unused in the framework can be part of a consumer layout. MTGSearch names the soloyo grid area. Keep it, the published palette and layout tokens, and dialog :target compatibility. Recheck validation after removing duplicate selector arms.
+
+- Content columns must not activate on mixed sections with direct form controls. Contrólate uses multiple div field groups alongside standalone labels; check those three modules and the unaffected body-measurements form before deploying a shared layout selector. Keep a content-only multi-column example in the comparison.
