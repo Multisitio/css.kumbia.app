@@ -22,6 +22,16 @@ label:has(input:not([type="button"],
 	position: relative;
 }
 
+/* Reserve 4px for a floating label between stacked fields only. */
+form > label:has(> span:first-child ~ :is(input:not([type="hidden"], [type="button"], [type="reset"], [type="submit"], [type="checkbox"], [type="radio"], [type="range"], [type="image"]), select, textarea)):not([hidden]) {
+	margin-block: 0;
+}
+
+form > label:has(> :is(input:not([type="hidden"], [type="button"], [type="reset"], [type="submit"], [type="checkbox"], [type="radio"], [type="range"], [type="image"]), select, textarea)):not([hidden])
+	+ label:has(> span:first-child ~ :is(input:not([type="hidden"], [type="button"], [type="reset"], [type="submit"], [type="checkbox"], [type="radio"], [type="range"], [type="image"]), select, textarea)):not([hidden]) {
+	margin-block-start: 4px;
+}
+
 /* First element not input child of label */
 label:has(input:not([type="button"],
 		[type="reset"],
