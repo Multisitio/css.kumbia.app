@@ -9,3 +9,5 @@
   and wide screens.
 
 - Snackbar uses a fixed 40 px bottom offset. Open the documentation demo and check the rendered gap on a narrow and a wide viewport; leave the duration and other popovers unchanged.
+
+- Verify range tokens, keyboard focus, responsive breakpoints and reduced motion on the served stylesheet. Inspect SVG data URIs without stripping their markup.

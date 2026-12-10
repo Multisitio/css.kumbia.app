@@ -8,13 +8,29 @@
 @media (min-width: 768px) and (max-width: 991.98px) {}
 
 /* --screen-m: 992px; */
-@media (min-width: 992px) and (max-width: 1199.98px) {}
+@media (min-width: 992px) and (max-width: 1279.98px) {}
 
 /* --screen-l: 1280px; */
-@media (min-width: 1200px) and (max-width: 1399.98px) {}
+@media (min-width: 1280px) and (max-width: 1439.98px) {}
 
 /* --screen-xl: 1440px; */
-@media (min-width: 1400px) and (max-width: 1919.98px) {}
+@media (min-width: 1440px) and (max-width: 1919.98px) {}
 
 /* --screen-xxl: 1920px; */
 @media (min-width: 1920px) {}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	.arrow,
+	progress:not([value]),
+	:is(button:not([type]), [role=button], [type=button], [type=reset], [type=submit]):hover:not([disabled]) {
+		animation: none;
+	}
+
+	*:has(>picture>[name*=carousel_]) {
+		transition: none;
+	}
+}

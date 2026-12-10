@@ -30,21 +30,21 @@
 }
 
 /* --screen-m: 992px; */
-@media (min-width: 992px) and (max-width: 1199.98px) {
+@media (min-width: 992px) and (max-width: 1279.98px) {
     :root {
         --html-font-size: var(--html-font-size-m);
     }
 }
 
 /* --screen-l: 1280px; */
-@media (min-width: 1200px) and (max-width: 1399.98px) {
+@media (min-width: 1280px) and (max-width: 1439.98px) {
     :root {
         --html-font-size: var(--html-font-size-l);
     }
 }
 
 /* --screen-xl: 1440px; */
-@media (min-width: 1400px) and (max-width: 1919.98px) {
+@media (min-width: 1440px) and (max-width: 1919.98px) {
     :root {
         --html-font-size: var(--html-font-size-xl);
     }

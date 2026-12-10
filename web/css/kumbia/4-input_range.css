@@ -5,7 +5,6 @@
     cursor: grab;
     height: 16px;
     overflow: hidden;
-    outline: none;
     width: 100%;
 }
 
@@ -23,8 +22,8 @@
 }
 
 [type=range]:disabled::-webkit-slider-thumb {
-    background-color: var(--color-muted-3);
-    box-shadow: -100vw 0 0 calc(100vw - 12px) var(--color-muted-1);
+    background-color: var(--disabled-on-background);
+    box-shadow: -100vw 0 0 calc(100vw - 12px) var(--disabled-on-background);
 }
 
 div>[type=range] {
@@ -41,5 +40,5 @@ label:has(img):has([type=range])>i {
 }
 
 label:has([type=range][aria-invalid=true])>i {
-    color: var(--color-invalid);
+    color: var(--invalid-color);
 }
