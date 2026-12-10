@@ -11,3 +11,5 @@
 - Snackbar uses a fixed 40 px bottom offset. Open the documentation demo and check the rendered gap on a narrow and a wide viewport; leave the duration and other popovers unchanged.
 
 - Verify range tokens, keyboard focus, responsive breakpoints and reduced motion on the served stylesheet. Inspect SVG data URIs without stripping their markup.
+
+- When deploying breakpoint changes, verify the exact media rules in the stylesheet linked by a public page, including both root typography and flex helpers. Bump that stylesheet query key and check thresholds, not just file equality.
