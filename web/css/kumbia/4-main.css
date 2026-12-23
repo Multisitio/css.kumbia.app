@@ -19,3 +19,5 @@ main {
         width: 100%;
     }
 }
+
+main[data-masonry] {max-width: none;}

@@ -3,3 +3,83 @@
 form>label:has(>span:first-child ~:is(input:not([type="hidden"],[type="button"],[type="reset"],[type="submit"],[type="checkbox"],[type="radio"],[type="range"],[type="image"]),select,textarea)):not([hidden]){margin-block:0;}form>label:has(>:is(input:not([type="hidden"],[type="button"],[type="reset"],[type="submit"],[type="checkbox"],[type="radio"],[type="range"],[type="image"]),select,textarea)):not([hidden])+label:has(>span:first-child ~:is(input:not([type="hidden"],[type="button"],[type="reset"],[type="submit"],[type="checkbox"],[type="radio"],[type="range"],[type="image"]),select,textarea)):not([hidden]){margin-block-start:4px;}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.arrow,progress:not([value]),:is(button:not([type]),[role=button],[type=button],[type=reset],[type=submit]):hover:not([disabled]){animation:none}:has(>picture>[name*=carousel_]){transition:none}}
 [type=range]::-moz-range-thumb{background-color:var(--color);border:0;border-radius:50%;cursor:grabbing;width:16px;height:16px}[type=range]::-moz-range-track{height:16px}[type=range]::-moz-range-progress{background-color:var(--complementary);height:16px}[type=range]:disabled::-moz-range-thumb,[type=range]:disabled::-moz-range-progress{background-color:var(--disabled-on-background);cursor:default}:is(input:not([type=hidden],[type=button],[type=reset],[type=submit],[type=checkbox],[type=radio],[type=range],[type=image]),select,textarea):focus-visible{--_field-focus:inset 0 -2px var(--on-background,CanvasText)}@media (forced-colors:active){:is(input:not([type=hidden],[type=button],[type=reset],[type=submit],[type=checkbox],[type=radio],[type=range],[type=image]),select,textarea):focus-visible{outline:2px solid Highlight;outline-offset:-2px}}
+
+main[data-masonry] {max-width: none;}
+
+[data-masonry] {
+    column-width: 360px;
+    column-gap: var(--masonry-column-gap, 20px);
+    display: block;
+    padding-inline: 0;
+}
+
+[data-masonry] > article {
+    break-inside: avoid;
+    margin: 0 auto;
+    inline-size: 100%;
+    max-inline-size: min(100%, var(--article-max-width, 640px));
+}
+
+[data-masonry] > article:not([hidden]):has(~ article:not([hidden])) {
+    margin-block-end: var(--group-row-gap, 20px);
+}
+
+[data-masonry] > article[hidden] {
+    display: none;
+}
+
+[data-masonry] > article > section:last-child {
+    padding-block-end: var(--group-padding-block, 20px);
+}
+
+/* Explicit lanes keep interactive cards in place while their content grows. */
+[data-masonry="stable"] {
+    columns: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: var(--group-row-gap, 20px) var(--masonry-column-gap, 20px);
+}
+
+[data-masonry="stable"] div[data-masonry-column] {
+    max-inline-size: min(100%, var(--article-max-width, 640px));
+    align-items: stretch;
+    display: flex;
+    flex: 1 1 0;
+    flex-flow: column nowrap;
+    gap: var(--group-row-gap, 20px);
+    justify-content: flex-start;
+    margin: 0;
+    min-inline-size: 0;
+    padding: 0;
+    width: 100%;
+}
+
+[data-masonry="stable"] [data-masonry-column] > article {
+    margin: 0;
+    inline-size: 100%;
+    max-inline-size: min(100%, var(--article-max-width, 640px));
+    min-inline-size: 0;
+}
+
+[data-masonry="stable"] [data-masonry-column] > article[hidden] {
+    display: none;
+}
+
+[data-masonry="stable"] [data-masonry-column] > article > section:last-child {
+    padding-block-end: var(--group-padding-block, 20px);
+}
+
+@media (min-width: 800px) {
+    [data-masonry="stable"] {
+        align-items: flex-start;
+        flex-direction: row;
+    }
+}
+
+@media (min-width: 1192px) {
+    [data-masonry="stable"] > div[data-masonry-pair] {
+        display: contents;
+    }
+}
