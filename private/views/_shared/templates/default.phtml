@@ -30,9 +30,10 @@
                 </ul>
             </aside>
             <a href="#overlay"></a>
-            <section>
+            <?php $contentTag = $action_name === 'select' ? 'article' : 'section'; ?>
+            <<?=$contentTag?>>
                 <?php View::content(); ?>
-            </section>
+            </<?=$contentTag?>>
         </div>
         <footer></footer>
     </main>

@@ -1,65 +1,163 @@
 
-<h1>👉 <?=$title='select'?></h1>
+<header>
+<hgroup>
+	<h1>👉 <?=$title='Select'?></h1>
+
+	<p>Place related fields next to each other in a section. A select starts a joined row without a wrapper.</p>
+</hgroup>
+</header>
 
 <?php _code::start(); ?>
-<div>
-    <label>
-        <select name="fields[]">
-            <option value="">Select one...</option>
-            <option value="item_1">Item 1</option>
-            <option value="item_2">Item 2</option>
-            <option value="item_3">Item 3</option>
-        </select>
-    </label>
-    <label>
-        <select name="fields[]">
-            <option value="">Select one...</option>
-            <option value="item_1">Item 1</option>
-            <option value="item_2">Item 2</option>
-            <option value="item_3">Item 3</option>
-        </select>
-        <i>Helper text</i>
-    </label>
-    <label>
-        <span>Label</span>
-        <select name="fields[]" placeholder="Necessary with label">
-            <option value="">Select one...</option>
-            <option value="item_1">Item 1</option>
-            <option value="item_2">Item 2</option>
-            <option value="item_3">Item 3</option>
-        </select>
-    </label>
-</div>
-<div>
-    <label>
-        <span>Label</span>
-        <select name="fields[]" placeholder>
-            <option value="">Select one...</option>
-            <option value="item_1">Item 1</option>
-            <option value="item_2">Item 2</option>
-            <option value="item_3">Item 3</option>
-        </select>
-        <i>Helper text</i>
-    </label>
-    <label>
-        <span>Label</span>
-        <select name="fields[]" placeholder aria-invalid="false">
-            <option value="">Select one...</option>
-            <option value="item_1">Item 1</option>
-            <option value="item_2">Item 2</option>
-            <option value="item_3">Item 3</option>
-        </select>
-        <i>Everything's fine!</i>
-    </label>
-    <label>
-        <span>Label</span>
-        <select name="fields[]" placeholder aria-invalid="true">
-            <option value="">Select one...</option>
-            <option value="item_1">Item 1</option>
-            <option value="item_2">Item 2</option>
-            <option value="item_3">Item 3</option>
-        </select>
-        <i>Error text</i>
-    </label>
-</div>
-<?=_code::endWithResult('select')?>
+<section>
+	<label>
+		<select name="fields[]">
+			<option value="">Select one...</option>
+			<option value="item_1">Item 1</option>
+			<option value="item_2">Item 2</option>
+			<option value="item_3">Item 3</option>
+		</select>
+	</label>
+	<label>
+		<select name="fields[]">
+			<option value="">Select one...</option>
+			<option value="item_1">Item 1</option>
+			<option value="item_2">Item 2</option>
+			<option value="item_3">Item 3</option>
+		</select>
+		<i>Helper text</i>
+	</label>
+	<label>
+		<span>Label</span>
+		<select name="fields[]" placeholder="Necessary with label">
+			<option value="">Select one...</option>
+			<option value="item_1">Item 1</option>
+			<option value="item_2">Item 2</option>
+			<option value="item_3">Item 3</option>
+		</select>
+	</label>
+</section>
+<section>
+	<label>
+		<span>Label</span>
+		<select name="fields[]" placeholder>
+			<option value="">Select one...</option>
+			<option value="item_1">Item 1</option>
+			<option value="item_2">Item 2</option>
+			<option value="item_3">Item 3</option>
+		</select>
+		<i>Helper text</i>
+	</label>
+	<label>
+		<span>Label</span>
+		<select name="fields[]" placeholder aria-invalid="false">
+			<option value="">Select one...</option>
+			<option value="item_1">Item 1</option>
+			<option value="item_2">Item 2</option>
+			<option value="item_3">Item 3</option>
+		</select>
+		<i>Everything's fine!</i>
+	</label>
+	<label>
+		<span>Label</span>
+		<select name="fields[]" placeholder aria-invalid="true">
+			<option value="">Select one...</option>
+			<option value="item_1">Item 1</option>
+			<option value="item_2">Item 2</option>
+			<option value="item_3">Item 3</option>
+		</select>
+		<i>Error text</i>
+	</label>
+</section>
+<?php $example = _code::end('select'); ?>
+<?=$example['result']?>
+<section>
+	<details><summary>View HTML</summary><section><?=$example['code']?></section></details>
+</section>
+
+<section>
+<hgroup>
+	<h2>Joined fields</h2>
+	<p>Use <code>--select-end-padding</code> to reserve space for the indicator on every select, including grouped fields (24 px by default).</p>
+</hgroup>
+<p>Place two to four controls directly in a <code>section</code>, with at least one <code>select</code>. Use a native select with an accessible name, or wrap it in a label. Three fields share a row; four use two rows of two.</p>
+</section>
+<?php _code::start(); ?>
+<section aria-label="Date">
+	<label>
+		<span>Day</span>
+		<select name="day">
+			<option>15</option>
+			<option>16</option>
+		</select>
+	</label>
+	<label>
+		<span>Month</span>
+		<select name="month">
+			<option>12</option>
+			<option>1</option>
+		</select>
+	</label>
+	<label>
+		<span>Year</span>
+		<select name="year">
+			<option>26</option>
+			<option>27</option>
+		</select>
+	</label>
+</section>
+<section aria-label="Type and period">
+	<select name="type" aria-label="Type">
+		<option>Expense</option>
+		<option>Income</option>
+	</select>
+	<select name="period" aria-label="Period">
+		<option>Once</option>
+		<option>Weekly</option>
+	</select>
+</section>
+<section aria-label="Report filters">
+	<label>
+		<span>Amount</span>
+		<input name="amount" inputmode="decimal" placeholder=" " value="10">
+	</label>
+	<label>
+		<span>Account</span>
+		<select name="account">
+			<option>Cash</option>
+			<option>Bank</option>
+		</select>
+	</label>
+	<select name="quarter" aria-label="Quarter">
+		<option>First</option>
+		<option>Second</option>
+	</select>
+	<label>
+		<span>Currency</span>
+		<select name="currency">
+			<option>EUR</option>
+			<option>USD</option>
+		</select>
+	</label>
+</section>
+<?php $joinedFields = _code::end('joined-fields'); ?>
+<?=$joinedFields['result']?>
+<section>
+	<details><summary>View HTML</summary><section><?=$joinedFields['code']?></section></details>
+</section>
+
+<section>
+<hgroup>
+	<h2>Vars 👇</h2>
+	<p>Framework variables used by these examples.</p>
+</hgroup>
+<?php _code::start(); ?>
+:where(html) {
+	--select-end-padding: 24px;
+	--input-box-shadow: var(--input-shadow-geometry) var(--color);
+	--input-shadow-geometry: var(--control-shadow-geometry);
+	--complementary: hsl(calc(var(--color-hue) + 180) var(--color-sat) var(--color-lig));
+	--valid-color: #00C853;
+	--invalid-color: #B00020;
+}
+<?=_code::end('select-vars', 'css')['code']?>
+</section>
