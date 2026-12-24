@@ -1,7 +1,8 @@
 :where(html) {
-    --dialog-background-color: var(--surface);
+    --dialog-bg-color: var(--surface);
     --dialog-border-radius: 16px;
     --dialog-gap: 20px;
+    --dialog-footer-column-gap: 28px;
     --dialog-padding: 0;
     --dialog-right-text-align: initial;
 }
@@ -9,15 +10,17 @@
 /*
 [1] This prevents vertical scrolling of the background when you just want to scroll the modal vertically.
 */
-dialog {
+dialog:focus-visible {outline-color: var(--complementary);}
+dialog {background-color:var(--dialog-bg-color);color:var(--on-surface);border:1px solid var(--complementary);box-shadow: var(--focus-shadow-layer,) var(--box-shadow-complementary);
     /* [1] */
     overscroll-behavior-y: contain;
     overflow-y: auto;
+    padding: var(--dialog-padding, 0);
 }
 
-[id*="dialog-"] {
-    background-color: var(--dialog-background-color);
-    border: 0;
+:is([id*="dialog-"],[data-dialog="top"],[data-dialog="right"],[data-dialog="bottom"],[data-dialog="left"],[data-dialog="full"]) {
+    background-color: var(--dialog-bg-color);
+    border: 1px solid var(--complementary); box-shadow: var(--focus-shadow-layer,) var(--box-shadow-complementary);
     border-radius: var(--dialog-border-radius);
     color: var(--on-surface);
     display: none;
@@ -27,14 +30,14 @@ dialog {
     inset: 10% auto auto 50%;
     max-width: 100%;
     overflow-x: hidden;
-    padding: var(--dialog-padding);
     position: fixed;
     transform: translate(-50%, -4rem);
     width: max-content;
     z-index: 4;
 }
 
-[id*="dialog-bottom"] {
+:is([id*="dialog-bottom"]:not(:where([data-dialog])),[data-dialog="bottom"]) {
+    border-width: 2px 1px 0 1px;
     border-bottom-left-radius: 0;
     border-bottom-right-radius: 0;
     inline-size: 100%;
@@ -44,7 +47,8 @@ dialog {
     transform: translateY(100%);
 }
 
-[id*="dialog-left"] {
+:is([id*="dialog-left"]:not(:where([data-dialog])),[data-dialog="left"]) {
+    border-width: 1px 2px 1px 0;
     border-bottom-left-radius: 0;
     border-top-left-radius: 0;
     block-size: 100%;
@@ -55,7 +59,8 @@ dialog {
     transform: translate(-100%);
 }
 
-[id*="dialog-right"] {
+:is([id*="dialog-right"]:not(:where([data-dialog])),[data-dialog="right"]) {
+    border-width: 1px 0 1px 2px;
     border-bottom-right-radius: 0;
     border-top-right-radius: 0;
     block-size: 100%;
@@ -67,7 +72,8 @@ dialog {
     transform: translate(100%);
 }
 
-[id*="dialog-top"] {
+:is([id*="dialog-top"]:not(:where([data-dialog])),[data-dialog="top"]) {
+    border-width: 0 1px 2px 1px;
     border-top-left-radius: 0;
     border-top-right-radius: 0;
     inline-size: 100%;
@@ -77,7 +83,7 @@ dialog {
     transform: translateY(-100%);
 }
 
-[id*="dialog-full"] {
+:is([id*="dialog-full"]:not(:where([data-dialog])),[data-dialog="full"]) {
     block-size: 100%;
     border-radius: 0;
     inline-size: 100%;
@@ -87,28 +93,28 @@ dialog {
     transform: translateY(0);
 }
 
-[id*="dialog-"]:target {
+:is([id*="dialog-"],[data-dialog="top"],[data-dialog="right"],[data-dialog="bottom"],[data-dialog="left"],[data-dialog="full"]):target {
     display: flex;
     transform: translate(-50%);
 }
 
-:is([id*="dialog-bottom"], [id*="dialog-left"], [id*="dialog-right"], [id*="dialog-top"], [id*="dialog-full"]):target {
+:is(:is([id*="dialog-bottom"], [id*="dialog-left"], [id*="dialog-right"], [id*="dialog-top"], [id*="dialog-full"]):not(:where([data-dialog])), [data-dialog="bottom"], [data-dialog="left"], [data-dialog="right"], [data-dialog="top"], [data-dialog="full"]):target {
     display: flex;
     transform: translate(0);
 }
 
-[id*="dialog-"]:target+[href="#overlay"] {
+:is([id*="dialog-"],[data-dialog="top"],[data-dialog="right"],[data-dialog="bottom"],[data-dialog="left"],[data-dialog="full"]):target+[href="#overlay"] {
     backdrop-filter: blur(2px);
     display: table;
 }
 
-[id*="dialog-"] a {
+:is([id*="dialog-"],[data-dialog="top"],[data-dialog="right"],[data-dialog="bottom"],[data-dialog="left"],[data-dialog="full"]) a {
     display: flex;
     align-items: center;
     gap: 10px;
 }
 
-[id*="dialog-"] a sup {
+:is([id*="dialog-"],[data-dialog="top"],[data-dialog="right"],[data-dialog="bottom"],[data-dialog="left"],[data-dialog="full"]) a sup {
     background: red;
     border-radius: 15px;
     color: white;
@@ -116,11 +122,11 @@ dialog {
     padding-inline: 7px;
 }
 
-[id*="dialog-"] header a:last-child {
+:is([id*="dialog-"],[data-dialog="top"],[data-dialog="right"],[data-dialog="bottom"],[data-dialog="left"],[data-dialog="full"]) header a:last-child {
     margin-left: auto;
 }
 
-dialog[id*="dialog-"]:modal {
+dialog:is([id*="dialog-"],[data-dialog="top"],[data-dialog="right"],[data-dialog="bottom"],[data-dialog="left"],[data-dialog="full"]):modal {
     display: flex;
     margin: 0;
     max-block-size: 90dvh;
@@ -129,16 +135,124 @@ dialog[id*="dialog-"]:modal {
     transform: translateX(-50%);
 }
 
-dialog:is([id*="dialog-bottom"], [id*="dialog-left"], [id*="dialog-right"], [id*="dialog-top"], [id*="dialog-full"]):modal {
+dialog:is(:is([id*="dialog-bottom"], [id*="dialog-left"], [id*="dialog-right"], [id*="dialog-top"], [id*="dialog-full"]):not(:where([data-dialog])), [data-dialog="bottom"], [data-dialog="left"], [data-dialog="right"], [data-dialog="top"], [data-dialog="full"]):modal {
     max-block-size: 100dvh;
     transform: none;
 }
 
-dialog[id*="dialog-"]::backdrop {
+dialog:is([id*="dialog-"],[data-dialog="top"],[data-dialog="right"],[data-dialog="bottom"],[data-dialog="left"],[data-dialog="full"]):modal:not(:is(:is([id*="dialog-bottom"], [id*="dialog-left"], [id*="dialog-right"], [id*="dialog-top"], [id*="dialog-full"]):not(:where([data-dialog])), [data-dialog="bottom"], [data-dialog="left"], [data-dialog="right"], [data-dialog="top"], [data-dialog="full"])) {
+    inset-block-start: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Group layout must never expose an unopened dialog. Keep legacy hash targets working. */
+dialog:not([open]):not(:target) {
+    display: none;
+}
+
+/* Fit each drawer to its content, leaving 40px available beside it. */
+dialog:is(:is([id*="dialog-bottom"], [id*="dialog-left"], [id*="dialog-right"], [id*="dialog-top"]):not(:where([data-dialog])), [data-dialog="bottom"], [data-dialog="left"], [data-dialog="right"], [data-dialog="top"]):is(:modal, :target) {
+    inline-size: var(--dialog-inline-size, max-content);
+    max-inline-size: calc(100% - 40px);
+}
+
+dialog:is(:is([id*="dialog-bottom"], [id*="dialog-top"]):not(:where([data-dialog])), [data-dialog="bottom"], [data-dialog="top"]):is(:modal, :target) {
+    inset-inline: 0;
+    margin-inline: auto;
+}
+
+dialog:is(:is([id*="dialog-bottom"], [id*="dialog-top"]):not(:where([data-dialog])), [data-dialog="bottom"], [data-dialog="top"]) > section:nth-last-child(1 of :not([hidden])) {
+    padding-block-end: var(--group-padding-block, 20px);
+}
+
+dialog:is([id*="dialog-"],[data-dialog="top"],[data-dialog="right"],[data-dialog="bottom"],[data-dialog="left"],[data-dialog="full"])::backdrop {
     backdrop-filter: blur(2px);
     background: rgb(0 0 0 / 40%);
 }
 
-body:has(dialog[id*="dialog-"]:modal) {
+body:has(dialog:is([id*="dialog-"],[data-dialog="top"],[data-dialog="right"],[data-dialog="bottom"],[data-dialog="left"],[data-dialog="full"]):modal) {
     overflow: hidden;
+}
+
+dialog > header:has(> div:nth-child(2) > button[command="close"]) {
+    flex-flow: row nowrap;
+    align-items: start;
+    gap: 16px;
+}
+
+dialog:is(:is([id*="dialog-bottom"], [id*="dialog-left"], [id*="dialog-right"], [id*="dialog-top"]):not(:where([data-dialog])), [data-dialog="bottom"], [data-dialog="left"], [data-dialog="right"], [data-dialog="top"]) > header:has(> div:nth-child(2) > button[command="close"]) {
+    gap: var(--dialog-gap);
+}
+
+dialog > header:has(> div:nth-child(2) > button[command="close"]) > div:first-child {
+    flex: 1;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+}
+
+dialog > header:has(> div:nth-child(2) > button[command="close"]) > div:first-child > h3 {
+    inline-size: 100%;
+}
+
+
+dialog > header:has(> div:nth-child(2) > button[command="close"]) > div > :is(h1, h2, h3, h4, h5, h6, button[command="close"]) {
+    margin: 0;
+}
+
+dialog footer {
+    --footer-row-gap: var(--dialog-gap);
+    --footer-column-gap: var(--dialog-footer-column-gap);
+    --footer-text-basis: 240px;
+}
+
+
+
+/* A side dialog can show a decorative icon beside a link, without making it part of the link. */
+:is(dialog, aside[popover]) > section > ul:has(> li > span[aria-hidden] + a) {
+    display: grid;
+    gap: var(--dialog-gap);
+    margin-inline: 0;
+    min-inline-size: 0;
+}
+
+:is(dialog, aside[popover]) > section > ul > li:has(> span[aria-hidden] + a) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 4px 12px;
+    min-block-size: 24px;
+    padding: 0;
+}
+
+:is(dialog, aside[popover]) > section > ul > li > span[aria-hidden]:has(+ a) > svg {
+    display: block;
+    fill: currentColor;
+}
+
+:is(dialog, aside[popover]) > section > ul > li:has(> span[aria-hidden] + a) > :is(a, ul) {
+    justify-self: stretch;
+}
+
+:is(dialog, aside[popover]) > section > ul > li:has(> span[aria-hidden] + a) > ul {
+    grid-column: 1 / -1;
+    min-inline-size: 0;
+}
+
+:is(dialog, aside[popover]) > section > ul > li > span[aria-hidden] + a {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+}
+
+dialog > header > a[href="/"]:has(> img[data-theme="light"]):has(> img[data-theme="dark"]) {
+    text-box-trim: trim-end;
+    text-box-edge: text alphabetic;
+}
+
+
+
+@media (forced-colors: active) {
+    
+}
+
+dialog:has(> form):is(:modal, :target):not(:is(:is([id*="dialog-bottom"], [id*="dialog-left"], [id*="dialog-right"], [id*="dialog-top"], [id*="dialog-full"]):not(:where([data-dialog])), [data-dialog="bottom"], [data-dialog="left"], [data-dialog="right"], [data-dialog="top"], [data-dialog="full"])) {
+	max-inline-size: min(100%, var(--article-max-width, 640px));
 }

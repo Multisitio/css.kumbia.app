@@ -1,0 +1,43 @@
+:where(*){--focus-shadow:initial;--focus-shadow-layer:initial}
+:where(html){--focus-shadow-geometry:inset 0 0 6px 2px}
+:focus-visible,
+label[for*="switch-"]>input:focus-visible+span,
+:is(label[for*="tab-"]>[name=tab],[data-tabs]>header>label>input[type=radio]):focus-visible+span {
+	--focus-shadow:var(--focus-shadow-geometry) var(--complementary,Highlight);
+	--focus-shadow-layer:var(--focus-shadow),;
+	box-shadow:var(--focus-shadow);
+	outline:2px solid transparent;
+	outline-offset:-2px;
+}
+:is(label[for*="tab-"]>[name=tab],[data-tabs]>header>label>input[type=radio]):focus-visible+span {
+	outline-color:transparent;
+}
+[name=tab]:checked:focus-visible+span {
+	box-shadow:var(--focus-shadow-layer,) 0 -1px 0 0 var(--color);
+}
+@media (forced-colors:active) {
+	:focus-visible,
+	label[for*="switch-"]>input:focus-visible+span,
+	:is(label[for*="tab-"]>[name=tab],[data-tabs]>header>label>input[type=radio]):focus-visible+span {
+		--focus-shadow:initial;
+		--focus-shadow-layer:initial;
+		outline:2px solid Highlight !important;
+		outline-offset:-2px !important;
+	}
+}
+@media (forced-colors:none) {
+	:where(a:has(> img)):focus-visible {
+		--focus-shadow: initial;
+		--focus-shadow-layer: initial;
+		position: relative;
+	}
+	:where(a:has(> img)):focus-visible::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+		pointer-events: none;
+		border-radius: inherit;
+		box-shadow: var(--focus-shadow-geometry) var(--complementary, Highlight);
+	}
+}

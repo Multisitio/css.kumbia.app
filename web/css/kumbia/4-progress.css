@@ -1,6 +1,6 @@
 progress[value] {
-    background-color: var(--background);
-    block-size: 4px;
+    background-color: var(--progress-track, var(--bg));
+    block-size: var(--progress-height, 4px);
     border: none;
     border-radius: 0;
     color: var(--color);
@@ -10,15 +10,15 @@ progress[value] {
 }
 
 progress[value]::-webkit-progress-bar {
-    background-color: var(--background);
+    background-color: var(--progress-track, var(--bg));
 }
 
 progress[value]::-moz-progress-bar {
-    background-color: var(--color);
+    background-color: var(--progress-fill, var(--color));
 }
 
 progress[value]::-webkit-progress-value {
-    background-color: var(--color);
+    background-color: var(--progress-fill, var(--color));
 }
 
 progress:not([value]) {

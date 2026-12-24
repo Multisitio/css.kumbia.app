@@ -1,5 +1,5 @@
 :focus-visible {
-    outline: 2px solid var(--on-background, CanvasText);
+    outline: 2px solid var(--on-bg, CanvasText);
     outline-offset: 2px;
 }
 

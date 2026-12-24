@@ -1,0 +1,45 @@
+/* Variable-driven list, figure, progress and feedback presentation. */
+ul {padding-inline-start:var(--list-marker-inset,0)}
+ul ul {padding-inline-start:var(--list-nested-marker-inset,var(--list-marker-inset,0))}
+ol {padding-inline-start:var(--ordered-list-indent,revert)}
+ul li {display:var(--list-item-display,flex);color:var(--list-color,inherit);min-height:var(--list-item-min-height,0);padding-block:var(--list-item-padding-block,8px);gap:var(--list-marker-gap,16px)}
+ul li:has(img[height^="64"]) {padding-block:var(--list-item-padding-block,12px)}
+ul li label:has(:first-child+:nth-child(2)+:nth-child(3)):first-child {gap:var(--list-marker-gap,16px)}
+li:has(ul) {gap:0}
+li ul {margin-inline-start:var(--list-nested-indent,10px)}
+ul li > ul:last-child {justify-self:var(--list-nested-align,end)}
+ul li::marker {content:var(--list-marker-content,normal);color:var(--list-marker-color,currentColor)}
+ul ul li::marker {content:var(--list-nested-marker-content,var(--list-marker-content,normal))}
+ol li:not(ul li) {color:var(--list-color,inherit)}
+ol li::before {color:var(--list-marker-color,currentColor);content:var(--ordered-list-marker,counters(ol,".") ") ")}
+:is(ul,ol) {background-color:var(--list-bg,transparent)}
+figure:not([data-speech-bubble]) {height:var(--figure-height,100vh);max-inline-size:var(--figure-max-inline-size,100vw)}
+figure:not([data-speech-bubble]) > img,figure:not([data-speech-bubble]) > picture > img {height:var(--figure-image-height,100%)}
+figure:not([data-speech-bubble]) > figcaption {box-sizing:border-box;top:var(--figcaption-top,0);bottom:var(--figcaption-bottom,auto);background:var(--figcaption-bg,rgba(0,0,0,.85));color:var(--figcaption-color,inherit);padding:var(--figcaption-padding,8px);text-align:var(--figcaption-align,start)}
+:root[data-theme="light"] img[data-theme="dark"],:root:not([data-theme="light"]) img[data-theme="light"] {display:none}
+progress[value] {appearance:var(--progress-appearance,auto);border-inline:var(--progress-edge,0 solid transparent);color:var(--progress-readout-color,var(--color))}
+progress[value],progress[value]::-webkit-progress-bar {background-image:var(--progress-track-image,none);background-size:var(--progress-pattern-size,auto)}
+progress[value]::-webkit-progress-value {background-image:var(--progress-fill-image,none);background-size:var(--progress-pattern-size,auto)}
+progress[value]::-moz-progress-bar {background-image:var(--progress-fill-image,none);background-size:var(--progress-pattern-size,auto)}
+label:has(> data + b + progress[value]) {display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--progress-caption-gap,4px) var(--progress-readout-gap,10px);min-inline-size:0;color:var(--progress-readout-color,var(--color))}
+label:has(> data + b + progress[value]) > data {grid-area:2/1;align-self:center;font:var(--progress-value-font,inherit);min-inline-size:var(--progress-value-min-width,3.8ch);text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+label:has(> data + b + progress[value]) > :is(b,progress[value],small) {grid-column:2;box-sizing:border-box;margin-inline:var(--progress-bracket-width,0px)}
+label:has(> data + b + progress[value]) > b {grid-row:1;font:var(--progress-label-font,inherit)}
+label:has(> data + b + progress[value]) > progress[value] {grid-row:2;inline-size:calc(100% - var(--progress-bracket-width,0px) - var(--progress-bracket-width,0px))}
+label:has(> data + b + progress[value]) > small {grid-row:3;color:var(--progress-readout-color,var(--color))}
+label:has(> data + b + progress[value])::before,label:has(> data + b + progress[value])::after {content:var(--progress-bracket-content,none);grid-area:2/2;inline-size:var(--progress-bracket-width,0px);box-sizing:border-box;border-block:var(--progress-bracket-line,0);pointer-events:none}
+label:has(> data + b + progress[value])::before {justify-self:start;border-inline-start:var(--progress-bracket-line,0)}
+label:has(> data + b + progress[value])::after {justify-self:end;border-inline-end:var(--progress-bracket-line,0)}
+[role="note"][data-color] {background:var(--notice-bg,var(--surface));color:var(--notice-color,var(--on-surface));border:var(--notice-border-width,2px) solid var(--notice-border-color,var(--color));border-radius:var(--notice-border-radius,6px);padding:var(--notice-padding,10px 14px);font:var(--notice-font,inherit);text-align:var(--notice-align,start)}
+:is(button,[role="button"])[data-color]:not([disabled]) {background-color:var(--colored-button-bg,hsl(var(--color-hue) var(--color-sat) var(--color-lig)));border-color:var(--colored-button-border,var(--color));color:var(--colored-button-text,var(--on-color))}
+:where(button > span:only-child) {min-inline-size:0;overflow:var(--button-label-overflow,visible);text-overflow:var(--button-label-truncate,clip);white-space:var(--button-label-wrap,normal)}
+footer:has(> button + button):not(:has(> :not(button,[hidden]))) {flex-wrap:var(--button-group-wrap,wrap)}
+footer:has(> button + button):not(:has(> :not(button,[hidden]))) > button {min-inline-size:var(--button-group-min-inline-size,auto);flex:var(--button-group-flex,0 1 auto);padding-inline:var(--button-group-padding-inline,var(--button-padding-inline))}
+[id*="snackbar"][popover] > p {color:var(--snackbar-text-color,inherit)}
+[role="note"][data-color] strong {color:inherit}
+section:has(> div > p[role="note"][data-color]) > div:last-child {flex:0 1 max-content}
+section:has(> div > p[role="note"][data-color]) > div > p[role="note"] {margin:0}
+aside[role="note"][data-color][popover] {box-shadow:var(--notice-shadow,none);box-sizing:border-box;block-size:auto;max-block-size:calc(100dvh - 60px);inline-size:min(80%,var(--notice-popover-max-width,640px));min-inline-size:0}
+aside[role="note"][data-color][popover]:popover-open {display:grid;grid-template-columns:minmax(0,1fr) 32px;align-items:center;gap:8px;text-align:start}
+aside[role="note"][data-color][popover] > p {grid-column:1;color:inherit;font:inherit;margin:0;overflow-wrap:anywhere}
+aside[role="note"][data-color][popover] > button[popovertargetaction="hide"] {grid-column:2;color:inherit;box-shadow:none;padding:0;min-inline-size:0;inline-size:32px;block-size:32px;min-block-size:0;margin:0;font:inherit}

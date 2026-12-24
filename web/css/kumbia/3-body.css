@@ -1,18 +1,21 @@
 :where(html) {
-    --body-color: var(--on-surface);
+    --body-color: var(--on-bg);
     --body-font-family: "Helvetica";
     --body-font-size: 1rem;
 }
 
 body {
-    background-color: var(--background);
+    background: var(--body-bg, none no-repeat) var(--bg);
     color: var(--body-color);
+    display: flex;
+    flex-direction: column;
+    gap: var(--group-row-gap, 20px);
     font: var(--body-font-size) var(--body-font-family);
     margin: 0;
-    padding: 0;
+    padding-block: var(--body-padding-block, 0);
 }
 
-body:has([id*="dialog-"]:target) {
+body:has(:is([id*="dialog-"],[data-dialog="top"],[data-dialog="right"],[data-dialog="bottom"],[data-dialog="left"],[data-dialog="full"]):target) {
     overflow: hidden;
 }
 
@@ -25,3 +28,4 @@ body:has([href="#overlay"]:target) {
 		margin-left: 100px;
 	}
 }
+@media(max-width:575.98px){body>:is(nav,main,header,footer,article){inline-size:100%;max-inline-size:100%;margin-inline:0;border-radius:0;}}

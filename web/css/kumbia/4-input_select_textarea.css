@@ -1,5 +1,5 @@
 :where(html) {
-	--input-shadow-geometry: 1px 1px 5px 0px;
+	--input-shadow-geometry: var(--control-shadow-geometry);
 	--input-box-shadow: var(--input-shadow-geometry) var(--color);
 }
 
@@ -16,20 +16,9 @@ label:has(input:not([type="button"],
 	display: inline-flex;
 	gap: 4px;
 	inline-size: auto;
-	margin: 8px 4px;
 	max-width: 100%;
 	min-height: 40px;
 	position: relative;
-}
-
-/* Reserve 4px for a floating label between stacked fields only. */
-form > label:has(> span:first-child ~ :is(input:not([type="hidden"], [type="button"], [type="reset"], [type="submit"], [type="checkbox"], [type="radio"], [type="range"], [type="image"]), select, textarea)):not([hidden]) {
-	margin-block: 0;
-}
-
-form > label:has(> :is(input:not([type="hidden"], [type="button"], [type="reset"], [type="submit"], [type="checkbox"], [type="radio"], [type="range"], [type="image"]), select, textarea)):not([hidden])
-	+ label:has(> span:first-child ~ :is(input:not([type="hidden"], [type="button"], [type="reset"], [type="submit"], [type="checkbox"], [type="radio"], [type="range"], [type="image"]), select, textarea)):not([hidden]) {
-	margin-block-start: 4px;
 }
 
 /* First element not input child of label */
@@ -41,7 +30,7 @@ label:has(input:not([type="button"],
 		[type="range"]),
 	select,
 	textarea)>*:first-child:not(a, button, input, img, small, select, textarea) {
-	color: var(--disabled-on-background);
+	color: var(--disabled-on-bg);
 	font-style: italic;
 	inset: 10px auto auto 15px;
 	line-height: normal;
@@ -75,13 +64,13 @@ label:has(input:not([type="button"],
 /* First element not input child of label with input focus or filled */
 label:has(:is(input, select, textarea):focus)>*:first-child:not(a, button, input, img, small, select, textarea),
 label:has(:is(input, select, textarea):not(:placeholder-shown))>*:first-child:not(a, button, input, img, small, select, textarea) {
-	background-color: var(--background);
+	background-color: var(--bg);
 	color: var(--complementary);
 	font-size: small;
 	font-style: normal;
 	inset: -8px auto auto 8px;
 	padding-inline: 4px;
-	text-shadow: 0 0 10px var(--background), 4px 0 4px var(--background), -4px 0 4px var(--background);
+	text-shadow: 0 0 10px var(--bg), 4px 0 4px var(--bg), -4px 0 4px var(--bg);
 }
 
 :is(label:has(:is(input, select, textarea):focus)>*:first-child:not(a, button, input, img, small, select, textarea),
@@ -116,13 +105,17 @@ label:has(:is(input, select, textarea):not(:placeholder-shown))>*:first-child:no
 	}
 }
 
-article label:has(:is(input, select, textarea):focus)>*:first-child:not(a, button, input, img, small, select, textarea),
-label:has(:is(input, select, textarea):not(:placeholder-shown))>*:first-child:not(a, button, input, img, small, select, textarea) {
-	background-color: var(--background);
+:is(article, dialog) label:has(:is(input, select, textarea):focus)>*:first-child:not(a, button, input, img, small, select, textarea),
+:is(article, dialog) label:has(:is(input, select, textarea):not(:placeholder-shown))>*:first-child:not(a, button, input, img, small, select, textarea) {
+    background-color: var(--surface);
+    text-shadow: 0 0 10px var(--surface), 4px 0 4px var(--surface), -4px 0 4px var(--surface);
 }
 
 /* Text in label and helper text valid */
 label:has(:is(input:not([type="button"],
+			[type="reset"],
+			[type="submit"],
+			[type="button"],
 			[type="reset"],
 			[type="submit"],
 			[type="checkbox"],
@@ -209,7 +202,7 @@ label:has(input:not([type="button"],
 	textarea) button {
 	background: transparent;
 	border: 0;
-	box-shadow: none;
+	box-shadow: var(--focus-shadow, none);
 	margin-block: 0;
 	margin-inline: 0;
 	min-height: unset;
@@ -229,8 +222,8 @@ textarea {
 	appearance: none;
 	background: none;
 	/*border: 1px solid var(--neutral-color);*/
-	border: 1px solid transparent;
-	box-shadow: var(--_field-focus,0 0 transparent),var(--input-box-shadow);
+	border: 1px solid var(--color);
+	box-shadow: var(--focus-shadow-layer,) var(--input-box-shadow);
 	color: var(--on-surface);
 	flex: 1;
 	inline-size: 100%;
@@ -241,6 +234,14 @@ textarea {
 
 textarea {
 	padding-block: 10px;
+}
+
+@supports (field-sizing: content) {
+	textarea {
+		field-sizing: content;
+		overflow: hidden;
+		resize: none;
+	}
 }
 
 /* Element not search */
@@ -296,7 +297,7 @@ label:is(input:not([type="button"],
 		[type="range"]),
 	select,
 	textarea)[aria-invalid="false"] {
-	box-shadow: var(--_field-focus,0 0 transparent),var(--input-shadow-geometry) var(--valid-color);
+	box-shadow: var(--focus-shadow-layer,) var(--input-shadow-geometry) var(--valid-color);
 	color: var(--valid-color);
 }
 
@@ -309,7 +310,7 @@ label:is(input:not([type="button"],
 		[type="range"]),
 	select,
 	textarea)[aria-invalid="true"] {
-	box-shadow: var(--_field-focus,0 0 transparent),var(--input-shadow-geometry) var(--invalid-color);
+	box-shadow: var(--focus-shadow-layer,) var(--input-shadow-geometry) var(--invalid-color);
 	color: var(--invalid-color);
 }
 
@@ -354,19 +355,20 @@ label:has(input:not([type="button"],
 }
 
 select {
+	padding-inline-end: var(--select-end-padding, 24px);
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
 
 option {
-	background-color: var(--background);
+	background-color: var(--surface); color: var(--on-surface);
 	border-radius: 0;
 
 }
 
 option[value=""] {
-	color: var(--disabled-on-background);
+	color: var(--disabled-on-bg);
 	font-style: italic;
 }
 
@@ -382,34 +384,45 @@ textarea {
 	display: none;
 }
 
-/* Join a field and its action without restyling either control. */
-[data-field-group] {
-	align-items: center;
-	flex-wrap: nowrap;
-	gap: 0;
-}
+/* Native field rows: controls, not wrappers, establish the row. */
+:is(header, section, footer):where(:has(> select:not([hidden]), > label:not([hidden]) > :is(select, input)):has(> :nth-child(2 of :not([hidden]))):not(:has(> :nth-child(5 of :not([hidden])))):not(:has(> :not([hidden], select, label))):not(:has(> label:not([hidden]) > :is(textarea, input:is([type="hidden"], [type="button"], [type="reset"], [type="submit"], [type="checkbox"], [type="radio"], [type="range"], [type="image"], [type="file"]))))
+) {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	align-items: start;
+	gap: var(--group-row-gap, 20px) 0;
 
-[data-field-group] > :is(input, textarea, select):has(+ button:not([hidden])) {
-	border-start-end-radius: 0;
-	border-end-end-radius: 0;
-	min-inline-size: 0;
-}
+	&:has(> :nth-child(3 of :not([hidden]))):not(:has(> :nth-child(4 of :not([hidden])))) {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
 
-[data-field-group] > :is(input, textarea, select) + button {
-	border-start-start-radius: 0;
-	border-end-start-radius: 0;
-	flex: none;
-	margin-inline-start: 0;
-}
+	& > :is(select, label):not([hidden]) {
+		min-inline-size: 0;
+		inline-size: 100%;
+	}
 
-/* One inner stroke, without changing the existing frame or validation shadow. */
-:is(input:not([type=hidden],[type=button],[type=reset],[type=submit],[type=checkbox],[type=radio],[type=range],[type=image]),select,textarea):focus-visible {
-	--_field-focus: inset 0 -2px var(--on-background, CanvasText);
-}
+	& > label > :is(select, input) {
+		min-inline-size: 0;
+		inline-size: 100%;
+		box-sizing: border-box;
+	}
 
-@media (forced-colors: active) {
-	:is(input:not([type=hidden],[type=button],[type=reset],[type=submit],[type=checkbox],[type=radio],[type=range],[type=image]),select,textarea):focus-visible {
-		outline: 2px solid Highlight;
-		outline-offset: -2px;
+	& > :is(:nth-child(2 of :not([hidden])), :nth-child(4 of :not([hidden]))):is(select),
+	& > :is(:nth-child(2 of :not([hidden])), :nth-child(4 of :not([hidden]))) > :is(select, input),
+	&:not(:has(> :nth-child(4 of :not([hidden])))) > select:nth-child(3 of :not([hidden])),
+	&:not(:has(> :nth-child(4 of :not([hidden])))) > :nth-child(3 of :not([hidden])) > :is(select, input) {
+		border-start-start-radius: 0;
+		border-end-start-radius: 0;
+		border-inline-start-width: 0;
+	}
+
+	& > select:nth-child(1 of :not([hidden])),
+	& > :nth-child(1 of :not([hidden])) > :is(select, input),
+	&:has(> :nth-child(4 of :not([hidden]))) > select:nth-child(3 of :not([hidden])),
+	&:has(> :nth-child(4 of :not([hidden]))) > :nth-child(3 of :not([hidden])) > :is(select, input),
+	&:has(> :nth-child(3 of :not([hidden]))):not(:has(> :nth-child(4 of :not([hidden])))) > select:nth-child(2 of :not([hidden])),
+	&:has(> :nth-child(3 of :not([hidden]))):not(:has(> :nth-child(4 of :not([hidden])))) > :nth-child(2 of :not([hidden])) > :is(select, input) {
+		border-start-end-radius: 0;
+		border-end-end-radius: 0;
 	}
 }

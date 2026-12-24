@@ -2,6 +2,10 @@ label:not([for*=tab]):has([type=checkbox], [type=radio]) {
     display: flex;
 }
 
+label:has(input[type=checkbox]) {
+    align-items: center;
+}
+
 label:has(:is([type=checkbox], [type=radio]):not([disabled])),
 :is([type=checkbox], [type=radio]):not([disabled]) {
     cursor: pointer;
@@ -13,7 +17,7 @@ label:has([disabled]),
 }
 
 label:has(:is([type=checkbox], [type=radio]):disabled) {
-    color: var(--on-background);
+    color: var(--on-bg);
 }
 
 label:has([type=checkbox], [type=radio]) {
@@ -37,7 +41,7 @@ label:has([type=checkbox], [type=radio]) {
 }
 
 :is([type=checkbox], [type=radio]):disabled {
-    border: 3px solid var(--disabled-on-background);
+    border: 3px solid var(--disabled-on-bg);
 }
 
 [type=radio] {
@@ -54,7 +58,7 @@ label:has([type=checkbox], [type=radio]) {
 }
 
 [type=radio]:checked:disabled {
-    background: radial-gradient(circle, var(--disabled-on-background) 4px, transparent 3px);
+    background: radial-gradient(circle, var(--disabled-on-bg) 4px, transparent 3px);
 }
 
 :is([type=checkbox]:checked, [type=checkbox]:indeterminate):not(:disabled) {
@@ -62,7 +66,7 @@ label:has([type=checkbox], [type=radio]) {
 }
 
 :is([type=checkbox]:checked, [type=checkbox]:indeterminate):disabled {
-    background-color: var(--disabled-on-background);
+    background-color: var(--disabled-on-bg);
 }
 
 [data-theme="dark"] [type=checkbox]:checked {

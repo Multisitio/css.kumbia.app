@@ -4,7 +4,7 @@
     --tab-padding-inline: 24px;
 }
 
-:is(label[for*="tab-"] > [name=tab], [data-tabs] > label > input[type=radio]) {
+:is(label[for*="tab-"] > [name=tab], [data-tabs] > header > label > input[type=radio]) {
     block-size: 1px;
     clip-path: inset(50%);
     inline-size: 1px;
@@ -28,7 +28,7 @@
     border-top: 2px solid var(--color);
     border-left: 1px solid var(--color);
     border-right: 1px solid var(--color);
-    box-shadow: 0 -1px 0 0 var(--color);
+    box-shadow: var(--focus-shadow-layer,) 0 -1px 0 0 var(--color);
 }
 
 [name=tab]:not(:checked)+* {
@@ -79,41 +79,102 @@ div:has([for="tab-8"]>input:checked)~div:nth-of-type(9) {
 }
 
 [data-tabs] {
+    display: flex;
+    flex-flow: column nowrap;
+    min-inline-size: 0;
+    column-gap: 0;
+}
+[data-tabs] > header {
+    contain: inline-size;
     align-items: stretch;
     display: flex;
-    flex-flow: row wrap;
+    flex-flow: row nowrap;
     gap: 0;
+    min-inline-size: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 8px 0 0;
 }
-
-[data-tabs] > label {
+[data-tabs] > header > label {
     display: inline-flex;
+    flex: none;
+    position: relative;
 }
-
-[data-tabs] > label > input[type=radio] + span {
+[data-tabs] > header::after {
+    content: "";
+    flex: 1 0 0;
+    border-block-end: 1px solid var(--color);
+}
+[data-tabs] > header > label:has(> input:not(:checked))::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    border-block-end: 1px solid var(--color);
+    pointer-events: none;
+}
+[data-tabs] > header > label > input[type=radio] + span {
     border: 1px solid transparent;
-    border-block-end-color: var(--color);
+    
     border-start-start-radius: 20px;
     border-start-end-radius: 20px;
     min-block-size: var(--tab-min-height);
     padding: var(--tab-padding-block) var(--tab-padding-inline);
+    position: relative;
+    white-space: nowrap;
 }
-
-[data-tabs] > label > input[type=radio]:checked + span {
+[data-tabs] > header > label > input[type=radio]:checked + span {
     border-color: var(--color);
     border-block-end-color: transparent;
 }
-
-:is(label[for*="tab-"] > [name=tab], [data-tabs] > label > input[type=radio]):focus-visible + span {
-    outline: 2px solid currentColor;
-    outline-offset: -3px;
+:is(label[for*="tab-"] > [name=tab], [data-tabs] > header > label > input[type=radio]):focus-visible + span {
+    box-shadow: var(--focus-shadow-geometry, inset 0 0 6px 2px) var(--complementary, Highlight);
 }
-
+@media (forced-colors: active) {
+    :is(label[for*="tab-"] > [name=tab], [data-tabs] > header > label > input[type=radio]):focus-visible + span {
+        outline: 2px solid Highlight;
+        outline-offset: -2px;
+    }
+}
 [data-tabs] > section {
     display: none;
-    flex-basis: 100%;
-    order: 1;
+    min-inline-size: 0;
+}
+[data-tabs]:has(> header > label:nth-of-type(1) > input:checked) > section:nth-of-type(1),
+[data-tabs]:has(> header > label:nth-of-type(2) > input:checked) > section:nth-of-type(2),
+[data-tabs]:has(> header > label:nth-of-type(3) > input:checked) > section:nth-of-type(3),
+[data-tabs]:has(> header > label:nth-of-type(4) > input:checked) > section:nth-of-type(4),
+[data-tabs]:has(> header > label:nth-of-type(5) > input:checked) > section:nth-of-type(5),
+[data-tabs]:has(> header > label:nth-of-type(6) > input:checked) > section:nth-of-type(6),
+[data-tabs]:has(> header > label:nth-of-type(7) > input:checked) > section:nth-of-type(7),
+[data-tabs]:has(> header > label:nth-of-type(8) > input:checked) > section:nth-of-type(8) {
+    display: flex;
+}
+[data-tabs] > header > label > input[type=radio] + span > sup {
+    align-items: center;
+    background: hsl(var(--color-hue) var(--color-sat) var(--color-lig));
+    border-radius: 999px;
+    color: var(--on-color);
+    display: inline-flex;
+    font-size: .75em;
+    justify-content: center;
+    line-height: 1.5;
+    min-inline-size: 1.5em;
+    padding-inline: .25em;
+    position: absolute;
+    inset-block-start: -8px;
+    inset-inline-end: 4px;
+    z-index: 1;
 }
 
-[data-tabs] > label:has(> input[type=radio]:checked) + section {
-    display: flex;
+
+/* Tabs can be a navigation container without nested sections or surfaces. */
+nav[data-tabs] {
+    --nav-margin-block: 0;
+    --nav-margin-inline: 0;
+    --nav-box-shadow: none;
+    --nav-border-radius: 0;
+    text-align: start;
+}
+nav[data-tabs] > header {
+    margin-inline: var(--group-padding-inline, 20px);
 }

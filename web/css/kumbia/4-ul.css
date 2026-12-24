@@ -1,3 +1,8 @@
+:where(ul, ol, li) {
+	font-family: var(--list-font-family, inherit);
+	font-size: var(--list-font-size, inherit);
+}
+
 ul {
     list-style: none;
     margin-block: 0;
@@ -50,4 +55,71 @@ li:has(ul) {
 
 li ul {
     margin-left: 10px;
+}
+
+
+/* Media, multiline text and a time form a native list row. */
+ul li:has(> p + time) {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	align-items: start;
+	column-gap: 16px;
+	row-gap: 20px;
+}
+ul li:has(> p + time) > p {
+	display: block;
+	overflow-wrap: anywhere;
+}
+ul li:has(> p + time) > time {
+	justify-self: end;
+	white-space: nowrap;
+	font: var(--small-font-size) var(--small-font-family);
+	color: var(--small-color);
+}
+ul li:has(> p + time) > :is(button, a[role="button"]) {
+	grid-column: 1 / -1;
+	justify-self: end;
+	max-inline-size: 100%;
+}
+ul li:has(> p + time) > hr {
+	grid-column: 1 / -1;
+	justify-self: stretch;
+	inline-size: 100%;
+	margin: 0;
+}
+
+/* A direct destination after time creates a second line alongside the action. */
+ul li:has(> p + time + a:not([role="button"])) {
+	align-items: center;
+	row-gap: 4px;
+}
+ul li:has(> p + time + a:not([role="button"])) > :first-child:not(p) {
+	grid-column: 1;
+	grid-row: 1 / span 2;
+}
+ul li:has(> p + time + a:not([role="button"])) > p {
+	grid-column: 2;
+	grid-row: 1;
+}
+ul li:has(> p + time + a:not([role="button"])) > time {
+	grid-column: 3;
+	grid-row: 1;
+	align-self: start;
+}
+ul li:has(> p + time + a:not([role="button"])) > time + a {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	grid-column: 2;
+	grid-row: 2;
+	justify-self: start;
+	min-inline-size: 0;
+	overflow-wrap: anywhere;
+}
+ul li:has(> p + time + a:not([role="button"])) > time + a > :is(img, svg) {
+	flex-shrink: 0;
+}
+ul li:has(> p + time + a:not([role="button"])) > :is(button, a[role="button"]) {
+	grid-column: 3;
+	grid-row: 2;
 }

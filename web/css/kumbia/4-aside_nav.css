@@ -24,12 +24,8 @@ aside nav a {
 	text-align: center;
 }
 
-aside nav a:hover {
-	background: var(--hover-surface);
-}
-
 aside nav a:target {
-	background: var(--background);
+	background: var(--bg);
 }
 
 

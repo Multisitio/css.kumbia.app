@@ -1,6 +1,7 @@
 :where(html) {
 	--button-border-radius: 20px;
-	--button-box-shadow: var(--box-shadow-color);
+	--button-box-shadow: var(--control-shadow-geometry) var(--color);
+	--control-shadow-geometry: inset 0 -4px 5px -3px;
 	--button-font: 14px/20px var(--body-font-family);
 	--button-padding-block: 10px;
 	--button-padding-inline: 24px;
@@ -12,23 +13,24 @@ button:not([type]),
 [type="reset"],
 [type="submit"] {
 	align-items: center;
-	background-color: transparent;
-	border: 1px solid transparent;
+	background-color:var(--button-bg-color, transparent);
+	border: 1px solid var(--button-border-color, var(--color));
 	border-radius: var(--button-border-radius);
-	box-shadow: var(--button-box-shadow);
-	color: var(--on-background);
+	box-shadow: var(--focus-shadow-layer,) var(--button-box-shadow);
+	color:var(--button-color, inherit);
 	cursor: pointer;
 	display: inline-flex;
 	font: var(--button-font);
 	justify-content: center;
 	line-height: 18px;
-	margin: 8px;
+	margin: 0;
 	min-height: 40px;
 	width: fit-content;
 }
 
 :is(button, [role="button"])[data-color]:not([disabled]) {
 	background-color: hsl(var(--color-hue) var(--color-sat) var(--color-lig));
+	border:1px solid var(--color);
 	color: var(--on-color);
 }
 
@@ -47,14 +49,14 @@ button:not([type]),
 }
 
 :is([role="button"], [type="button"], [type="reset"], [type="submit"]):active {
-	box-shadow: none;
+	box-shadow: var(--focus-shadow, none);
 }
 
 :is(button:not([type]),
 	[role="button"],
 	[type="button"],
 	[type="reset"],
-	[type="submit"]):hover:not([disabled]) {
+	[type="submit"]):hover:not([disabled], nav a, nav button[command="show-modal"]:not([data-color])) {
 	animation: nova 0.3s;
 }
 
@@ -63,55 +65,55 @@ button:not([type]),
 	[type="button"],
 	[type="reset"],
 	[type="submit"])[disabled] {
-	border: 1px solid var(--disabled-on-background);
-	box-shadow: none;
-	color: var(--disabled-on-background);
+	background-color:transparent;
+	border: 1px solid var(--disabled-on-bg);
+	box-shadow: var(--focus-shadow, none);
+	color: var(--disabled-on-bg);
 	cursor: not-allowed;
 }
 
+:is(button, label, select, [role="button"])[hidden]:not([hidden="until-found"]) {
+	display: none !important;
+}
+
 /* grupos de controles pegados (inputs/selects/botones/labels) */
-:is(div, footer):has(> :is(button, label, select, [role="button"]) + :is(button, label, select, [role="button"])) {
+:is(div, footer):has(> :is(button, label, select, [role="button"]):not([hidden]) ~ :is(button, label, select, [role="button"]):not([hidden])):not(:has(> :is(button, label, select, [role="button"]):not([hidden]) ~ :not([hidden], button, label, select, [role="button"]) ~ :is(button, label, select, [role="button"]):not([hidden]))) {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
 	gap: 0;
 }
 
 /* márgenes horizontales dentro del grupo */
-:is(div, footer):has(> :is(button, label, select, [role="button"]) + :is(button, label, select, [role="button"]))
-	> :is(button, label, select, [role="button"]) {
+:is(div, footer):has(> :is(button, label, select, [role="button"]):not([hidden]) ~ :is(button, label, select, [role="button"]):not([hidden])):not(:has(> :is(button, label, select, [role="button"]):not([hidden]) ~ :not([hidden], button, label, select, [role="button"]) ~ :is(button, label, select, [role="button"]):not([hidden])))
+	> :is(button, label, select, [role="button"]):not([hidden]) {
 	margin-inline: 0;
 }
 
-:is(div, footer):has(> :is(button, label, select, [role="button"]) + :is(button, label, select, [role="button"]))
-	> :is(button, label, select, [role="button"]):first-child {
-	margin-inline: 4px 0;
-}
-
-:is(div, footer):has(> :is(button, label, select, [role="button"]) + :is(button, label, select, [role="button"]))
-	> :is(button, label, select, [role="button"]):last-child {
-	margin-inline: 0 4px;
-}
-
 /* esquinas internas rectas: lado izquierdo de todo menos el primero */
-:is(div, footer):has(> :is(button, label, select, [role="button"]) + :is(button, label, select, [role="button"]))
-	> :is(button, select, [role="button"]):not(:first-child) {
+:is(div, footer):has(> :is(button, label, select, [role="button"]):not([hidden]) ~ :is(button, label, select, [role="button"]):not([hidden])):not(:has(> :is(button, label, select, [role="button"]):not([hidden]) ~ :not([hidden], button, label, select, [role="button"]) ~ :is(button, label, select, [role="button"]):not([hidden])))
+	> :is(button, select, [role="button"]):not([hidden]):not(:nth-child(1 of :is(button, label, select, [role="button"]):not([hidden]))) {
 	border-top-left-radius: 0;
 	border-bottom-left-radius: 0;
+	border-inline-start-width: 0;
 }
 
-:is(div, footer):has(> :is(button, label, select, [role="button"]) + :is(button, label, select, [role="button"]))
-	> label:not(:first-child) :is(input, select, button, [role="button"]) {
+:is(div, footer):has(> :is(button, label, select, [role="button"]):not([hidden]) ~ :is(button, label, select, [role="button"]):not([hidden])):not(:has(> :is(button, label, select, [role="button"]):not([hidden]) ~ :not([hidden], button, label, select, [role="button"]) ~ :is(button, label, select, [role="button"]):not([hidden])))
+	> label:not([hidden]):not(:nth-child(1 of :is(button, label, select, [role="button"]):not([hidden]))) :is(input, select, button, [role="button"]) {
 	border-top-left-radius: 0;
 	border-bottom-left-radius: 0;
+	border-inline-start-width: 0;
 }
 
 /* esquinas internas rectas: lado derecho de todo menos el último */
-:is(div, footer):has(> :is(button, label, select, [role="button"]) + :is(button, label, select, [role="button"]))
-	> :is(button, select, [role="button"]):not(:last-child) {
+:is(div, footer):has(> :is(button, label, select, [role="button"]):not([hidden]) ~ :is(button, label, select, [role="button"]):not([hidden])):not(:has(> :is(button, label, select, [role="button"]):not([hidden]) ~ :not([hidden], button, label, select, [role="button"]) ~ :is(button, label, select, [role="button"]):not([hidden])))
+	> :is(button, select, [role="button"]):not([hidden]):not(:nth-last-child(1 of :is(button, label, select, [role="button"]):not([hidden]))) {
 	border-top-right-radius: 0;
 	border-bottom-right-radius: 0;
 }
 
-:is(div, footer):has(> :is(button, label, select, [role="button"]) + :is(button, label, select, [role="button"]))
-	> label:not(:last-child) :is(input, select, button, [role="button"]) {
+:is(div, footer):has(> :is(button, label, select, [role="button"]):not([hidden]) ~ :is(button, label, select, [role="button"]):not([hidden])):not(:has(> :is(button, label, select, [role="button"]):not([hidden]) ~ :not([hidden], button, label, select, [role="button"]) ~ :is(button, label, select, [role="button"]):not([hidden])))
+	> label:not([hidden]):not(:nth-last-child(1 of :is(button, label, select, [role="button"]):not([hidden]))) :is(input, select, button, [role="button"]) {
 	border-top-right-radius: 0;
 	border-bottom-right-radius: 0;
 }
@@ -120,4 +122,15 @@ footer:has(a, button),
 form div:has(button) {
 	justify-content: end;
 }
- 
+
+
+/* Only the horizontal action container spaces wrapped rows. */
+:is(div,footer):has(> :is(button,label,select,[role=button]):not([hidden]) ~ :is(button,label,select,[role=button]):not([hidden])):not(:has(> :is(button,label,select,[role=button]):not([hidden]) ~ :not([hidden],button,label,select,[role=button]) ~ :is(button,label,select,[role=button]):not([hidden]))):not(:has(> :not(button, [role=button], [hidden]))) {
+	flex-wrap: wrap;
+	row-gap: var(--button-stack-gap, 8px);
+}
+
+/* A decorative icon cannot intercept activation of its button. */
+:is(button, a[role="button"]) > svg[aria-hidden="true"] {
+	pointer-events: none;
+}

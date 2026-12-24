@@ -28,7 +28,7 @@ menu li a :last-child {
 }
 
 menu li a:hover {
-    background: var(--hover-surface);
+    background: var(--surface-hover);
 }
 
 menu[id*="menu-"] {

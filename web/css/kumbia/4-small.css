@@ -1,5 +1,5 @@
 :where(html) {
-    --small-color: var(--on-surface);
+    --small-color: currentColor;
     --small-font-family: "Helvetica";
     --small-font-size: 80%;
 }

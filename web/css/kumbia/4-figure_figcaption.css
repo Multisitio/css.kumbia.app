@@ -17,8 +17,10 @@ figure img {
 }
 
 figure article {
+    background-color: transparent;
+    color: inherit;
     border-radius: 0;
-    box-shadow: 0 0;
+    box-shadow: var(--focus-shadow-layer,) 0 0;
     grid-area: soloyo;
     text-align: center;
 }
@@ -47,3 +49,48 @@ figcaption {
     top: 0;
     width: 100%;
 }
+
+figure[data-speech-bubble] {
+	display:grid;
+	block-size:auto;
+	grid-template-columns:minmax(0,var(--speech-image-width,64px)) minmax(0,1fr);
+	align-items:center;
+	gap:var(--speech-gap,1rem);
+	margin:0;
+}
+figure[data-speech-bubble]>img {
+	display:block;
+	inline-size:auto;
+	block-size:auto;
+	max-inline-size:100%;
+	justify-self:center;
+}
+figure[data-speech-bubble]>figcaption {
+	position:relative;
+	inset:auto;
+	inline-size:auto;
+	isolation:isolate;
+	justify-self:start;
+	box-sizing:border-box;
+	max-inline-size:min(100%,var(--speech-max-inline-size,52ch));
+	padding:var(--speech-padding,.75rem 1rem);
+	border:1px solid var(--speech-border-color,var(--complementary,GrayText));
+	border-radius:var(--speech-radius,.75rem);
+	background-color:var(--speech-bg,var(--surface,Canvas));
+	color:var(--speech-color,var(--on-surface,CanvasText));
+	overflow-wrap:anywhere;
+}
+figure[data-speech-bubble]>figcaption::before {
+	content:"";
+	position:absolute;
+	z-index:-1;
+	inset-inline-start:calc(var(--speech-tail,.75rem) / -2 - 1px);
+	inset-block-start:calc(50% - var(--speech-tail,.75rem) / 2);
+	inline-size:var(--speech-tail,.75rem);
+	block-size:var(--speech-tail,.75rem);
+	border-inline-start:1px solid var(--speech-border-color,var(--complementary,GrayText));
+	border-block-end:1px solid var(--speech-border-color,var(--complementary,GrayText));
+	background-color:var(--speech-bg,var(--surface,Canvas));
+	rotate:45deg;
+}
+figure[data-speech-bubble]:dir(rtl)>figcaption::before {rotate:-45deg}

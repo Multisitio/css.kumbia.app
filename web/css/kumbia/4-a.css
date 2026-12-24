@@ -5,7 +5,7 @@ a {
     text-decoration: none;
 }
 
-[href*="//"] {
+:is([href^="http://"],[href^="https://"],[href^="//"]) {
     display: inline-block;
     max-width: calc(100% - 20px);
     overflow: hidden;
@@ -14,7 +14,7 @@ a {
     white-space: nowrap;
 }
 
-[href*="//"]:not(:has([src*=fa/brands]))::after {
+:is([href^="http://"],[href^="https://"],[href^="//"]):not(:has([src*=fa/brands]))::after {
     display: inline-block;
     background-image: url('/img/icons/md/open_in_new.svg');
     background-position: top center;
@@ -25,7 +25,7 @@ a {
     width: 1rem;
 }
 
-[data-theme=dark] [href*="//"]::after {
+[data-theme=dark] :is([href^="http://"],[href^="https://"],[href^="//"])::after {
     filter: invert(1);
 }
 

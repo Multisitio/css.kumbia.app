@@ -1,17 +1,26 @@
 :where(html) {
-    --article-box-shadow: 2px 2px 2px -1px var(--complementary);
+    --article-box-shadow: 0 0 0 transparent;
+    --article-max-width: 640px;
 }
-
 article {
-    border-radius: 8px;
-    box-shadow: var(--article-box-shadow);
+    background-color: var(--surface);
+    color: var(--on-surface);
+    border-block: 0;
+    border-inline: 1px solid var(--complementary);
+    
+    border-radius:0;
+    box-shadow: var(--focus-shadow-layer,) var(--article-box-shadow);
     display: flex;
     flex-direction: column;
-    gap: 20px;
-    margin: 0 2px 2px 0;
-    max-inline-size: 100%;
+    gap: var(--group-row-gap, 20px);
+    margin: 0 auto;
+    inline-size: 100%;
+    max-inline-size: min(100%, var(--article-max-width));
+    min-inline-size: 0;
     padding: 0;
 }
+:is(article, dialog) article { background-color: transparent; color: inherit; border: 0; }
+
 
 div:has(article) {
     justify-content: center;
@@ -19,7 +28,8 @@ div:has(article) {
 
 @media (max-width: 575.98px) {
     article {
-        box-shadow: 0 0;
+        border-radius: 0;
+        box-shadow: var(--focus-shadow-layer,) 0 0;
         margin-inline: 0;
     }
 
@@ -39,7 +49,7 @@ div:has(article) {
     break-inside: avoid;
     margin: 0 auto;
     inline-size: 100%;
-    max-inline-size: min(100%, var(--article-max-width, 640px));
+    max-inline-size: min(100%, var(--article-max-width));
 }
 
 [data-masonry] > article:not([hidden]):has(~ article:not([hidden])) {
@@ -65,7 +75,7 @@ div:has(article) {
 }
 
 [data-masonry="stable"] div[data-masonry-column] {
-    max-inline-size: min(100%, var(--article-max-width, 640px));
+    max-inline-size: min(100%, var(--article-max-width));
     align-items: stretch;
     display: flex;
     flex: 1 1 0;
@@ -81,7 +91,7 @@ div:has(article) {
 [data-masonry="stable"] [data-masonry-column] > article {
     margin: 0;
     inline-size: 100%;
-    max-inline-size: min(100%, var(--article-max-width, 640px));
+    max-inline-size: min(100%, var(--article-max-width));
     min-inline-size: 0;
 }
 

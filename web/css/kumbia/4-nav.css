@@ -1,31 +1,26 @@
 :where(html) {
-    --nav-background: var(--background);
-    --nav-border-radius: 40px;
-    --nav-box-shadow: var(--box-shadow-complementary);
-    --nav-color: var(--on-background);
+    --nav-bg: var(--surface);
+    --nav-border-radius:0;
+    --nav-box-shadow: 0 0 0 transparent;
+    --nav-color: var(--on-surface);
     --nav-gap: 0;
+    --nav-focus-bg: color-mix(in srgb, var(--surface) 76%, var(--hover-tint));
     --nav-justify-content: space-between;
     --nav-margin-block: 20px 4px;
     --nav-margin-inline: 20px;
-	--nav-child-border-radius: 40px;
 }
 
 @media (max-width: 575.98px) {
-	:not(aside)>nav:not(:has(dialog)) {
+	body>nav:first-of-type:has(~main):not(:has(dialog),[data-pagination],[data-breadcrumb]) {
 		--nav-border-radius: 0;
-		--nav-margin-block: 0 4px;
+		--nav-margin-block: 0;
 		--nav-margin-inline: 0;
-	}
-	:not(aside)>nav:not(:has(dialog))>* {
-		--nav-child-border-radius: 0;
 	}
 }
 
 :not(aside)>nav:not(:has(dialog)) {
-	background: var(--nav-background);
 	border-radius: var(--nav-border-radius);
-	box-shadow: var(--nav-box-shadow);
-	color: var(--nav-color);
+	box-shadow: var(--focus-shadow-layer,) var(--nav-box-shadow);
 	display: flex;
 	flex-direction: row;
 	flex-wrap: wrap;
@@ -37,14 +32,48 @@
 	text-align: center;
 }
 
+body > nav {
+	background: var(--nav-bg);
+	color: var(--nav-color);
+	--nav-margin-block: 0;
+	border-block: 0;
+	border-inline: 1px solid var(--complementary);
+}
+/* Outer page surfaces: only lateral borders between the top and bottom navigation. */
+body > nav:first-of-type:has(~ main) {
+	--nav-margin-block: var(--nav-margin-inline) 0;
+	border-block-start: 1px solid var(--complementary);
+	border-block-end: 0;
+}
+body > main ~ nav:last-of-type {
+	--nav-margin-block: 0 var(--nav-margin-inline);
+	border-block-start: 0;
+	border-block-end: 1px solid var(--complementary);
+}
+body > nav:not(:first-of-type):has(~ main),
+body > nav[data-breadcrumb] {
+	border-block: 0;
+	border-inline: 1px solid var(--complementary);
+}
+
+main>nav:not(:has(dialog)) {
+	margin-block: 0;
+}
+
+header>nav:not(:has(dialog)) {
+	margin: 0;
+}
+
 main>nav:not(:has(dialog)) {
 	margin-inline: 0;
 }
 
-:not(aside)>nav:not(:has(dialog))>* {
+:not(aside)>nav:not(:has(dialog))>*:not(:is(header, section, footer)),
+:not(aside) > nav:not(:has(dialog),[data-tabs],[data-pagination],[data-breadcrumb]) > :is(header, section, footer) > a,
+:not(aside) > nav:not(:has(dialog),[data-tabs],[data-pagination],[data-breadcrumb]) > :is(header, section, footer) > div > :is(a, button[command="show-modal"]) {
 	align-items: center;
 	align-self: stretch;
-	border-radius: var(--nav-child-border-radius);
+	border-radius: inherit;
 	display: flex;
 	flex: 1 0 0;
 	flex-direction: column;
@@ -59,17 +88,53 @@ main>nav:not(:has(dialog)) {
 	position: relative;
 }
 
-:not(aside)>nav:not(:has(dialog)) a:is(:hover, :target) {
-	background: var(--surface); 
+:not(aside)>nav:not(:has(dialog)) > button[command="show-modal"]:not([data-color]) {
+    border: 0;
+    box-shadow: var(--focus-shadow, none);
+    color: var(--color);
 }
 
-:not(aside)>nav:not(:has(dialog)) sup {
+:not(aside)>nav:not(:has(dialog)) > button[command="show-modal"]:not([data-color]) > :is(img, svg) {
+    color: var(--nav-color);
+}
+
+:not(aside)>nav:not(:has(dialog)) > button[command="show-modal"]:not([data-color]):is(:hover, :active, :focus-visible) {
+    animation: none;
+    text-decoration: none;
+}
+
+:not(aside)>nav:not(:has(dialog)) > button[command="show-modal"]:not([data-color]):focus-visible {
+    outline: none;
+}
+
+@media (forced-colors: active) {
+    :not(aside)>nav:not(:has(dialog)) > button[command="show-modal"]:not([data-color]):focus-visible {
+        outline: 2px solid Highlight;
+    }
+}
+
+
+
+/* Hover belongs to the navigation item, not the link inside it. */
+nav:not([data-tabs], [data-pagination], [data-breadcrumb]) :is(div, li, span):has(> :is(a, button[command="show-modal"])):hover,
+nav:not([data-tabs], [data-pagination], [data-breadcrumb]) > :is(a, button[command="show-modal"]):hover,
+nav:not([data-tabs], [data-pagination], [data-breadcrumb]) > :is(header, section, footer) > :is(a, button[command="show-modal"]):hover,
+:not(aside)>nav:not(:has(dialog)) a:target {
+	background: var(--surface-hover);
+}
+
+:not(aside)>nav:not(:has(dialog)) > button[command="show-modal"]:not([data-color]):focus-visible {
+    background: var(--nav-focus-bg);
+}
+
+:not(aside)>nav:not(:has(dialog),[data-tabs]) sup {
 	background: red;
 	border-radius: 15px;
 	color: white;
 	padding-block: 8px;
 	padding-inline: 7px;
 	position: absolute;
+	top: 4px;
 	transform: translate(75%, 0);
 }
 
@@ -84,3 +149,194 @@ aside > nav {
 nav svg {
 	max-height: 64px;
 }
+/* Compact document pagination, independent of the site navigation bar. */
+:where(html) {
+	--pagination-gap: 8px;
+	--pagination-control-size: 44px;
+}
+nav[data-pagination] {
+	display: grid;
+	grid-template-columns: var(--pagination-control-size) max-content var(--pagination-control-size);
+	align-items: center;
+	justify-content: center;
+	gap: var(--pagination-gap);
+	margin: 0;
+	padding: 0;
+	background: transparent;
+	border-radius: 0;
+	box-shadow: var(--focus-shadow, none);
+}
+nav[data-pagination] > :is(a, small) {
+	display: grid;
+	place-items: center;
+	min-inline-size: 0;
+	max-inline-size: none;
+	margin: 0;
+	padding: 0;
+	border-radius: 0;
+	grid-row: 1;
+	white-space: nowrap;
+}
+nav[data-pagination] > a {
+	min-block-size: var(--pagination-control-size);
+	font-size: inherit;
+}
+nav[data-pagination] > a[rel="prev"] { grid-column: 1; }
+nav[data-pagination] > small {
+	grid-column: 2;
+	font-size: inherit;
+	font-variant-numeric: tabular-nums;
+}
+nav[data-pagination] > a[rel="next"] { grid-column: 3; }
+
+@media (max-width: 575.98px) {
+    :not(aside)>nav:not(:has(dialog)) > span {
+        flex-basis: 100%;
+        min-inline-size: 0;
+        padding-inline: min(30px, 4vw);
+    }
+
+    :not(aside)>nav:not(:has(dialog)) > span > :is(h1, em) {
+        max-inline-size: 100%;
+        overflow-wrap: anywhere;
+    }
+}
+
+:root[data-scroll-direction="down"] [data-scroll="hide-down"]:not(:focus-visible, :has(:focus-visible)) { opacity: 0; pointer-events: none; }
+
+nav[data-breadcrumb] {
+	background: none;
+	border-radius: 0;
+	box-shadow: var(--focus-shadow, none);
+	margin: 0;
+	padding: 0;
+	text-align: start;
+}
+:not(aside) > nav[data-breadcrumb] > ol {
+	align-items: baseline;
+	display: flex;
+	flex-direction: row;
+	flex-wrap: wrap;
+	gap: 4px;
+	list-style: none;
+	margin: 0;
+	min-inline-size: 0;
+	padding: 0;
+}
+nav[data-breadcrumb] > ol > li {
+	display: inline;
+	margin: 0;
+	min-inline-size: 0;
+	overflow-wrap: anywhere;
+	padding: 0;
+}
+nav[data-breadcrumb] > ol > li::before {
+	content: none;
+}
+nav[data-breadcrumb] > ol > li + li::before {
+	content: "»" / "";
+	margin-inline-end: 4px;
+}
+nav[data-breadcrumb] a:is(:hover, :target) {
+	background: none;
+}
+
+nav[data-scroll="hide-down"] {
+	inset-block-start: 20px;
+	position: sticky;
+}
+@media (max-width: 575.98px) {
+	nav[data-scroll="hide-down"] {
+		inset-block-start: 0;
+	}
+}
+
+:not(aside)>nav:not(:has(dialog, details, [popover]), [data-pagination], [data-breadcrumb]) > :is(a, button[command="show-modal"]:not([data-color])):focus-visible {
+	background: var(--nav-focus-bg);
+}
+
+/* A navigation container lays out semantic groups, like article or dialog. */
+:not(aside) > nav:not(:has(dialog)):has(> :is(header, section, footer)) {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: var(--group-row-gap, 20px);
+    padding: 0;
+}
+nav > :is(header, section, footer) {
+    align-self: stretch;
+    inline-size: auto;
+    margin-inline: 0;
+    min-inline-size: 0;
+    border-radius: inherit;
+}
+/* Navigation links use the same expanded items inside semantic groups. */
+:not(aside) > nav:not([data-tabs],[data-pagination],[data-breadcrumb]) > :is(header, section, footer):has(> a, > div > a) {
+	border-radius: inherit;
+	flex-wrap: wrap;
+	gap: 0;
+	padding: 0;
+}
+:not(aside) > nav:not([data-tabs],[data-pagination],[data-breadcrumb]) > :is(header, section, footer) > div:has(> :is(a, button[command="show-modal"])) {
+	align-self: stretch;
+	border-radius: inherit;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	align-items: stretch;
+	justify-content: stretch;
+}
+:not(aside) > nav:not([data-tabs],[data-pagination],[data-breadcrumb]) > :is(header, section, footer) > div > :is(a, button[command="show-modal"]) {
+	inline-size: 100%;
+	min-inline-size: 0;
+	block-size: auto;
+	margin-inline: 0;
+}
+nav > :is(header, footer):only-child {
+    padding-block: var(--group-padding-block, 20px);
+}
+nav > header > div {
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 0;
+}
+nav > header:has(> div:nth-of-type(3):last-child) > div:is(:first-child,:last-child) {
+    flex: 1 1 0;
+}
+nav > header:has(> div:nth-of-type(3):last-child) > div:nth-of-type(2) {
+    flex: 2 1 0;
+}
+nav > header > div > hgroup {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+}
+nav > :is(header, section, footer) button[command="show-modal"]:not([data-color]) {
+    border: 0;
+    box-shadow: none;
+    color: var(--color);
+    flex-direction: column;
+}
+nav > :is(header, section, footer) button[command="show-modal"]:not([data-color]) > :is(img, svg) {
+    color: var(--nav-color);
+}
+nav[hidden] {
+    display: none;
+}
+@media (max-width: 767.98px) {
+    nav > header:has(> div:nth-of-type(3):last-child) > div:is(:first-child,:last-child),
+    nav > header:has(> div:nth-of-type(3):last-child) > div:nth-of-type(2) {
+        flex: 1 1 100%;
+    }
+}
+
+@media(max-width:575.98px){body>nav{--nav-border-radius:0;--nav-margin-inline:0;--nav-margin-block:0;}}
+
+@media (min-width: 576px) {
+    body > nav:first-of-type:has(~ main) {
+        --nav-border-radius: 20px 20px 0 0;
+    }
+    body > main ~ nav:last-of-type {
+        --nav-border-radius: 0 0 20px 20px;
+    }
+}
+
+/* Navigation within a native dialog inherits its group spacing. */
+dialog > nav:not(:has(dialog)) { margin: 0; }

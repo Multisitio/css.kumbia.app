@@ -1,0 +1,9 @@
+/* Avatars are media, not covers or illustrations. Keep this explicit. */
+:is(img, video, svg)[data-avatar],
+[data-files][data-avatar] > ul > li > :is(img, video, svg) {
+	aspect-ratio: 1;
+	block-size: auto;
+	border-radius: 50%;
+	object-fit: cover;
+}
+

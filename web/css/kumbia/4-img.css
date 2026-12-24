@@ -1,4 +1,16 @@
-/* Theme filters for external icon images and charts. */
+/*
+ * Inversión de iconos según tema.
+ *
+ * data-theme está en <html>, los iconos (svg, img) son
+ * descendientes de los contenedores (a, button, label, li…).
+ * Por eso se usan selectores descendientes con espacios.
+ *
+ * ── Fragmento común ──
+ *   CONTENEDORES = div:has([type=range])  |  [for*="tab-"]
+ *                | label:has(:is(textarea, select, input no-control))
+ *                | li
+ *   ICONO        = img[src*="icons/md"]
+ */
 
 /* ───────── Light — iconos en elementos con data-color ───────── */
 [data-theme="light"] :where(a[data-color],
@@ -32,21 +44,16 @@
 /* ───────── Controles deshabilitados ───────── */
 
 :is(button:not([type]), [role="button"],
-    [type="button"], [type="reset"], [type="submit"])[disabled] img {
+    [type="button"], [type="reset"], [type="submit"])[disabled] img[src*="icons/md"] {
     filter: opacity(0.3);
 }
 
 [data-theme="dark"] :is(button:not([type]), [role="button"],
-    [type="button"], [type="reset"], [type="submit"])[disabled] img {
+    [type="button"], [type="reset"], [type="submit"])[disabled] img[src*="icons/md"] {
     filter: invert(1) opacity(0.3);
 }
 
 /* ───────── Utilidades ───────── */
-
-/* Inline SVG inherits the text color. Explicit SVG paint is preserved. */
-:where(svg:not([fill])) {
-    fill: currentColor;
-}
 
 div>img {
     align-self: start;
@@ -58,4 +65,21 @@ img {
 
 img:not([src*=".svg"]) {
     object-fit: cover;
+}
+/* Inline monochrome glyphs use their control foreground. Explicit paints are preserved. */
+:where(a, button, [role="button"], label, li, summary) svg:not([fill], [stroke], :has([fill], [stroke])) {
+    fill: currentColor;
+}
+
+/* Legacy monochrome glyphs may carry the invalid placeholder fill="#". */
+:where(button, [role="button"], [type="button"], [type="reset"], [type="submit"]):not([data-color]:not([disabled])) svg[fill="#"] {
+	fill: currentColor;
+}
+
+[data-theme="dark"] article:not([data-color]) :where(svg:not([fill], [stroke], :has([fill], [stroke])), svg[stroke="currentColor"]):not(:where(article :is([data-color], [aria-pressed="true"], [disabled])) *),
+[data-theme="dark"] body > nav:first-of-type:has(~main):not(:has(dialog), [data-color], [data-pagination], [data-breadcrumb]) > a:not([data-color], [aria-pressed="true"], [aria-disabled="true"], [disabled]) > svg:not([data-avatar], [fill], [stroke], :has([fill], [stroke])) {
+	color: #fff;
+}
+article svg:not([fill], [stroke], :has([fill], [stroke])) {
+	fill: currentColor;
 }

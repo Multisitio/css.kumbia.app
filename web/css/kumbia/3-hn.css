@@ -1,19 +1,26 @@
 :where(html) {
-    --h1-color: var(--on-surface);
-    --h2-color: var(--on-surface);
-    --h3-color: var(--on-surface);
-    --h4-color: var(--on-surface);
-    --h5-color: var(--on-surface);
-    --h6-color: var(--on-surface);
+    --h1-color: currentColor;
+    --h2-color: currentColor;
+    --h3-color: currentColor;
+    --h4-color: currentColor;
+    --h5-color: currentColor;
+    --h6-color: currentColor;
     --h1-font-family: "Arial";
     --h2-font-family: "Verdana";
     --h3-font-family: "Georgia";
     --h4-font-family: "Courier New";
     --h5-font-family: "Times New Roman";
     --h6-font-family: "Tahoma";
+    --h1-font-variant: small-caps;
+    --h2-font-variant: small-caps;
+    --h3-font-variant: small-caps;
+    --h4-font-variant: small-caps;
+    --h5-font-variant: small-caps;
+    --h6-font-variant: small-caps;
     --h1-font-size: 3.2rem;
     --h2-font-size: 2.6rem;
     --h3-font-size: 1.8rem;
+    --h3-border-block-end: 1px solid currentColor;
     --h4-font-size: 1.4rem;
     --h5-font-size: 1.2rem;
     --h6-font-size: 1.1rem;
@@ -21,32 +28,39 @@
 
 h1 {
     color: var(--h1-color);
-    font: var(--h1-font-size) var(--h1-font-family);
+    font: var(--heading-font-weight, normal) var(--h1-font-size) var(--h1-font-family);
+    font-variant: var(--h1-font-variant);
 }
 
 h2 {
     color: var(--h2-color);
-    font: var(--h2-font-size) var(--h2-font-family);
+    font: var(--heading-font-weight, normal) var(--h2-font-size) var(--h2-font-family);
+    font-variant: var(--h2-font-variant);
 }
 
 h3 {
     color: var(--h3-color);
-    font: var(--h3-font-size) var(--h3-font-family);
+    font: var(--heading-font-weight, normal) var(--h3-font-size) var(--h3-font-family);
+    font-variant: var(--h3-font-variant);
+    border-block-end: var(--h3-border-block-end);
 }
 
 h4 {
     color: var(--h4-color);
-    font: var(--h4-font-size) var(--h4-font-family);
+    font: var(--heading-font-weight, normal) var(--h4-font-size) var(--h4-font-family);
+    font-variant: var(--h4-font-variant);
 }
 
 h5 {
     color: var(--h5-color);
-    font: var(--h5-font-size) var(--h5-font-family);
+    font: var(--heading-font-weight, normal) var(--h5-font-size) var(--h5-font-family);
+    font-variant: var(--h5-font-variant);
 }
 
 h6 {
     color: var(--h6-color);
-    font: var(--h6-font-size) var(--h6-font-family);
+    font: var(--heading-font-weight, normal) var(--h6-font-size) var(--h6-font-family);
+    font-variant: var(--h6-font-variant);
 }
 
 

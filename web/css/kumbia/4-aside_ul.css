@@ -35,12 +35,12 @@ aside ul li a {
     width: 100%;
 }
 
-aside ul li:hover {
+aside ul li:not(nav li):hover {
     background: none;
 }
 
-aside ul li a:hover {
-    background: var(--background);
+aside ul li a:not(nav a):hover {
+    background: var(--bg);
 }
 
 @media (max-width: 767.98px) {

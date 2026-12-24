@@ -14,9 +14,58 @@ body:has(> footer) main {
 }
 
 body > footer {
-    background-color: var(--background);
+    background-color: var(--bg);
     border-radius: 12px 12px 0 0;
-    box-shadow: var(--footer-box-shadow);
+    box-shadow: var(--focus-shadow-layer,) var(--footer-box-shadow);
     display: table;
     text-align: center;
 }*/
+
+/* Two native columns: flexible content and actions at intrinsic width. */
+:is(section, footer):has(> div:first-child + div:last-child > :is(button, [role="button"])) {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, max-content);
+	align-items: center;
+	gap: var(--footer-row-gap, 20px) var(--footer-column-gap, 28px);
+}
+:is(section, footer):has(> div:first-child + div:last-child > :is(button, [role="button"])) > div:first-child {
+	inline-size: auto;
+	min-inline-size: 0;
+	align-items: center;
+}
+
+footer:has(> div:first-child + div:last-child > :is(button, [role="button"])) > div:first-child:empty {
+	display: none;
+}
+:is(section, footer) > div:first-child + div:last-child:has(> :is(button, [role="button"])) {
+	grid-column: 2;
+	display: flex;
+	inline-size: auto;
+	min-inline-size: 0;
+	max-inline-size: 100%;
+	flex-wrap: wrap;
+	justify-content: end;
+}
+footer > div:first-child + div:last-child > :is(button, [role="button"]) {
+	margin-block: 0;
+}
+
+/* A notes-only form footer has no actions column to reserve. */
+
+form footer > div:first-child + div:last-child:empty {
+    display: none;
+}
+
+
+/* A first footer column containing secondary actions is a native button group. */
+footer:has(> div:nth-child(2) > :is(button, [role="button"])) > div:first-child:has(> :is(button, a[role="button"])) {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0;
+    row-gap: var(--button-stack-gap, 8px);
+}
+
+/* A link paired with a form action counts as an element, not a group of notes. */
+footer:has(> div:first-child > a:only-child):has(> div:nth-child(2) > :is(button, [role="button"])) {
+	column-gap: var(--group-row-gap, 20px);
+}

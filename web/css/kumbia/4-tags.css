@@ -1,0 +1,36 @@
+ul[data-tags] {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 5px 10px;
+	list-style: none;
+	margin: 5px 0 2px;
+	padding: 0;
+}
+ul[data-tags] > li {
+	display: block;
+	margin: 0;
+	min-inline-size: 0;
+	padding: 0;
+}
+ul[data-tags] > li > a[rel~="tag"] {
+	--tag-ink: #999;
+	background: radial-gradient(circle at 8px 50%, var(--bg) 2px, transparent 2.5px), var(--tag-ink);
+	border-radius: 0 2px 2px 0;
+	clip-path: polygon(8px 0, 100% 0, 100% 100%, 8px 100%, 0 50%);
+	color: #111;
+	display: inline-block;
+	font-size: .875em;
+	font-variant: normal;
+	line-height: 14px;
+	overflow-wrap: anywhere;
+	padding: 3px 5px 3px 15px;
+}
+ul[data-tags] > li > a[rel~="tag"]:is(:hover, :focus-visible) {
+	--tag-ink: var(--color);
+	color: var(--on-color);
+	text-decoration: underline;
+}
+ul[data-tags] > li:has(> a:focus-visible) {
+	outline: 2px solid var(--color);
+	outline-offset: 2px;
+}

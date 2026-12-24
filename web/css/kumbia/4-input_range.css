@@ -18,12 +18,12 @@
 
 [type=range]:not(:disabled)::-webkit-slider-thumb {
     background-color: var(--color);
-    box-shadow: -100vw 0 0 calc(100vw - 12px) var(--complementary);
+    box-shadow: var(--focus-shadow-layer,) -100vw 0 0 calc(100vw - 12px) var(--complementary);
 }
 
 [type=range]:disabled::-webkit-slider-thumb {
-    background-color: var(--disabled-on-background);
-    box-shadow: -100vw 0 0 calc(100vw - 12px) var(--disabled-on-background);
+    background-color: var(--disabled-on-bg);
+    box-shadow: var(--focus-shadow-layer,) -100vw 0 0 calc(100vw - 12px) var(--disabled-on-bg);
 }
 
 div>[type=range] {
@@ -41,29 +41,4 @@ label:has(img):has([type=range])>i {
 
 label:has([type=range][aria-invalid=true])>i {
     color: var(--invalid-color);
-}
-
-/* Keep vendor pseudo-elements in separate rules. */
-[type=range]::-moz-range-thumb {
-	background-color: var(--color);
-	border: 0;
-	border-radius: 50%;
-	cursor: grabbing;
-	width: 16px;
-	height: 16px;
-}
-
-[type=range]::-moz-range-track {
-	height: 16px;
-}
-
-[type=range]::-moz-range-progress {
-	background-color: var(--complementary);
-	height: 16px;
-}
-
-[type=range]:disabled::-moz-range-thumb,
-[type=range]:disabled::-moz-range-progress {
-	background-color: var(--disabled-on-background);
-	cursor: default;
 }

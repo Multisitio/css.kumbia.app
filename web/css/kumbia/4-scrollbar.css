@@ -1,6 +1,6 @@
 :where(html) {
-    --scrollbar-bg-color: var(--background);
-    --scrollbar-color: var(--on-background);
+    --scrollbar-bg-color: var(--bg);
+    --scrollbar-color: var(--on-bg);
 }
 
 ::-webkit-scrollbar {

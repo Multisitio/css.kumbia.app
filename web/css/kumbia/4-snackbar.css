@@ -1,10 +1,10 @@
 [id*="snackbar"][popover] {
     align-items: center;
-    background-color: var(--color);
+    background-color:var(--snackbar-bg-color, var(--color));
     border: 0;
     border-radius: 4px;
-    box-shadow: 2px 2px 4px var(--color);
-    color: var(--on-color);
+    box-shadow: var(--focus-shadow-layer,) 2px 2px 4px var(--color);
+    color:var(--snackbar-text-color, var(--on-color));
     display: none;
     gap: 12px;
     inline-size: 80%;
@@ -31,7 +31,7 @@
 }
 
 [id*="snackbar"][popover] > button[command="hide-popover"] {
-    box-shadow: none;
+    box-shadow: var(--focus-shadow, none);
     margin: 0;
     padding-inline: 12px;
 }

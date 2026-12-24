@@ -1,11 +1,12 @@
 :where(html) {
     --fieldset-box-shadow: var(--box-shadow-complementary);
 }
-
 fieldset {
+    background-color: transparent;
+    color: inherit;
     border: none;
     border-radius: 20px;
-	box-shadow: var(--fieldset-box-shadow);
+	box-shadow: var(--focus-shadow-layer,) var(--fieldset-box-shadow);
     display: flex;
     flex-direction: column;
     gap: 20px;
@@ -14,11 +15,11 @@ fieldset {
     width: fit-content;
 }
 
-legend {
-    background: var(--background);
+
+legend { background: var(--surface); color: var(--on-surface);
     border: none;
     border-radius: 20px;
-	box-shadow: var(--fieldset-box-shadow);
+	box-shadow: var(--focus-shadow-layer,) var(--fieldset-box-shadow);
     display: flex;
     gap: 20px;
     justify-content: space-between;
