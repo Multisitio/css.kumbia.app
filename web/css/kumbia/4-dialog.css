@@ -15,8 +15,7 @@ dialog {background-color:var(--dialog-bg-color);color:var(--on-surface);border:1
     /* [1] */
     overscroll-behavior-y: contain;
     overflow-y: auto;
-    padding: var(--dialog-padding, 0);
-}
+    padding: var(--dialog-padding, 0);margin-bottom:var(--box-shadow-margin);}
 
 :is([id*="dialog-"],[data-dialog="top"],[data-dialog="right"],[data-dialog="bottom"],[data-dialog="left"],[data-dialog="full"]) {
     background-color: var(--dialog-bg-color);
@@ -33,8 +32,7 @@ dialog {background-color:var(--dialog-bg-color);color:var(--on-surface);border:1
     position: fixed;
     transform: translate(-50%, -4rem);
     width: max-content;
-    z-index: 4;
-}
+    z-index: 4;margin-bottom:var(--box-shadow-margin);}
 
 :is([id*="dialog-bottom"]:not(:where([data-dialog])),[data-dialog="bottom"]) {
     border-width: 2px 1px 0 1px;

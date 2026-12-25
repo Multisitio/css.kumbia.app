@@ -1,0 +1,19 @@
+<hgroup>
+	<?php $title = 'h1 element'; ?><h1>&lt;h1&gt;</h1>
+	<p>Heading, level 1.</p>
+</hgroup>
+
+<h2>Use in KumbiaCSS</h2>
+<p>KumbiaCSS styles <code>&lt;h1&gt;</code> directly, so the plain tag already gets the framework look.</p>
+<h2>Where and how</h2>
+<p>The page or section title; one main h1 per page, inside header or hgroup.</p>
+<h2>Example</h2>
+<?php _code::start(); ?>
+<hgroup>
+	<h1>Page title</h1>
+	<p>Subtitle.</p>
+</hgroup>
+<?php $example = _code::end('tag-h1-example'); ?>
+<?=$example['result']?>
+<details><summary>View HTML</summary><section><?=$example['code']?></section></details>
+<p><a href="/contents/typography">Related reference</a></p>

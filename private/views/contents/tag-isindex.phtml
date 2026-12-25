@@ -1,0 +1,18 @@
+<hgroup>
+	<?php $title = 'isindex element'; ?><h1>&lt;isindex&gt;</h1>
+	<p>Obsolete element. Single-line search prompt.</p>
+</hgroup>
+
+<h2>Use in KumbiaCSS</h2>
+<p>Do not use it: <code>&lt;isindex&gt;</code> is entirely obsolete in the HTML Standard and KumbiaCSS does not style it. Use An explicit form with a labelled search input instead.</p>
+<h2>Where and how</h2>
+<p>It was: Single-line search prompt.</p>
+<h2>Example: use this instead</h2>
+<?php _code::start(); ?>
+<form action="/search" method="get">
+	<label>Query <input type="search" name="q"></label>
+	<button type="submit">Search</button>
+</form>
+<?php $example = _code::end('tag-isindex-example'); ?>
+<?=$example['result']?>
+<details><summary>View HTML</summary><section><?=$example['code']?></section></details>

@@ -1,0 +1,18 @@
+<hgroup>
+	<?php $title = 'th element'; ?><h1>&lt;th&gt;</h1>
+	<p>Table header cell.</p>
+</hgroup>
+
+<h2>Use in KumbiaCSS</h2>
+<p>KumbiaCSS styles <code>&lt;th&gt;</code> directly, so the plain tag already gets the framework look.</p>
+<h2>Where and how</h2>
+<p>Inside tr, with scope=col or scope=row saying what it heads.</p>
+<h2>Example</h2>
+<?php _code::start(); ?>
+<table>
+	<tr><th scope="col">Name</th></tr>
+	<tr><td>Lobo</td></tr>
+</table>
+<?php $example = _code::end('tag-th-example'); ?>
+<?=$example['result']?>
+<details><summary>View HTML</summary><section><?=$example['code']?></section></details>

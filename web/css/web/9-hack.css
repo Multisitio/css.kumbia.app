@@ -66,33 +66,8 @@
     border-end-end-radius: 4px;
 }
 
-@media (max-width: 575.98px) {
-	aside {
-		display: none;
-	}
-}
-
-/* Use the page fragment to switch the read-only example in place. */
-[data-password-example] + [data-password-example]:not(:target),
-[data-password-example]:has(+ [data-password-example]:target) {
-	display: none;
-}
-
-/* Documentation corner link, outside the navigation. */
-[data-doc-github] {
-	display: block;
-	position: absolute;
-	inset: 0 0 auto auto;
-	z-index: 4;
-	inline-size: 88px;
-	block-size: 88px;
-	clip-path: polygon(0 0, 100% 0, 100% 100%);
-	color: var(--on-background, CanvasText);
-}
-[data-doc-github]:visited {color: var(--on-background, CanvasText);}
-[data-doc-github] svg {display: block; inline-size: 100%; block-size: 100%;}
-[data-doc-github] text {fill: var(--background, Canvas); font: 600 14px system-ui, sans-serif;}
-[data-doc-github]:hover text, [data-doc-github]:focus-visible text {text-decoration: underline;}
-@media (max-width: 600px) {
-	[data-doc-github] {inline-size: 72px; block-size: 72px;}
-}
+/* Native reference layout and initial scroll target. */
+main > section:has(> #aside-1) {align-items:start;display:flex;flex-direction:row;gap:16px;padding-inline:0;}
+main > section:has(> #aside-1) > :is(section,article) {min-inline-size:0;}
+#aside-1 {inline-size:min(280px,calc(100vw - 40px));}
+@media (min-width:768px) {#aside-1 {inset-block-start:20px;max-block-size:min(calc(100dvh - 40px),70dvh);overflow-y:auto;position:sticky;}}

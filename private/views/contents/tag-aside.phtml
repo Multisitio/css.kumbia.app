@@ -1,0 +1,18 @@
+<hgroup>
+	<?php $title = 'aside element'; ?><h1>&lt;aside&gt;</h1>
+	<p>Sidebar for tangentially related content.</p>
+</hgroup>
+
+<h2>Use in KumbiaCSS</h2>
+<p>KumbiaCSS styles <code>&lt;aside&gt;</code> directly, so the plain tag already gets the framework look.</p>
+<h2>Where and how</h2>
+<p>Beside the main flow, for navigation panels or related notes. The docs side menu is an aside.</p>
+<h2>Example</h2>
+<?php _code::start(); ?>
+<aside aria-label="Related">
+	<p>Related reference.</p>
+</aside>
+<?php $example = _code::end('tag-aside-example'); ?>
+<?=$example['result']?>
+<details><summary>View HTML</summary><section><?=$example['code']?></section></details>
+<p><a href="/contents/aside_nav">Related reference</a></p>

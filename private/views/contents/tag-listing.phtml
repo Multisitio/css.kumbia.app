@@ -1,0 +1,15 @@
+<hgroup>
+	<?php $title = 'listing element'; ?><h1>&lt;listing&gt;</h1>
+	<p>Obsolete element. Preformatted listing.</p>
+</hgroup>
+
+<h2>Use in KumbiaCSS</h2>
+<p>Do not use it: <code>&lt;listing&gt;</code> is entirely obsolete in the HTML Standard and KumbiaCSS does not style it. Use pre with code instead.</p>
+<h2>Where and how</h2>
+<p>It was: Preformatted listing.</p>
+<h2>Example: use this instead</h2>
+<?php _code::start(); ?>
+<pre><code>listing text</code></pre>
+<?php $example = _code::end('tag-listing-example'); ?>
+<?=$example['result']?>
+<details><summary>View HTML</summary><section><?=$example['code']?></section></details>

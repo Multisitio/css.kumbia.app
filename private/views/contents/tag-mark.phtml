@@ -1,0 +1,15 @@
+<hgroup>
+	<?php $title = 'mark element'; ?><h1>&lt;mark&gt;</h1>
+	<p>Highlight.</p>
+</hgroup>
+
+<h2>Use in KumbiaCSS</h2>
+<p>KumbiaCSS does not style <code>&lt;mark&gt;</code>: use it for its semantics; it inherits the surrounding typography and rhythm.</p>
+<h2>Where and how</h2>
+<p>In phrasing content for text marked for reference, such as search matches.</p>
+<h2>Example</h2>
+<?php _code::start(); ?>
+<p>Search <mark>match</mark> highlighted.</p>
+<?php $example = _code::end('tag-mark-example'); ?>
+<?=$example['result']?>
+<details><summary>View HTML</summary><section><?=$example['code']?></section></details>

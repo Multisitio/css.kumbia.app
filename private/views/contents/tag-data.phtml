@@ -1,0 +1,15 @@
+<hgroup>
+	<?php $title = 'data element'; ?><h1>&lt;data&gt;</h1>
+	<p>Machine-readable equivalent of its contents.</p>
+</hgroup>
+
+<h2>Use in KumbiaCSS</h2>
+<p>KumbiaCSS styles <code>&lt;data&gt;</code> directly, so the plain tag already gets the framework look.</p>
+<h2>Where and how</h2>
+<p>In phrasing content with value holding the machine form of the visible text.</p>
+<h2>Example</h2>
+<?php _code::start(); ?>
+<p>Price: <data value="9.50">9,50 €</data></p>
+<?php $example = _code::end('tag-data-example'); ?>
+<?=$example['result']?>
+<details><summary>View HTML</summary><section><?=$example['code']?></section></details>

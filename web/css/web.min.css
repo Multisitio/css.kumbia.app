@@ -1,3 +1,119 @@
+[data-doc-layout] {
+	align-items: start;
+	display: flex;
+	flex-direction: row;
+	gap: 16px;
+}
+
+[data-doc-layout] > section {
+	min-inline-size: 0;
+}
+
+[data-doc-layout] > aside {
+	inline-size: min(280px, calc(100vw - 40px));
+}
+
+[data-doc-layout] > aside details {
+	inline-size: 100%;
+}
+
+[data-doc-layout] > aside :is(summary, a) {
+	align-content: center;
+	align-items: baseline;
+	display: grid;
+	grid-template-columns: max-content minmax(0, 1fr);
+}
+
+[data-doc-layout] > aside summary {
+	background: transparent;
+	border-radius: 20px 0 0 20px;
+	color: var(--color);
+	gap: 5px;
+	margin: 0 0 0 4px;
+	min-block-size: 40px;
+	padding: 0 24px;
+}
+
+[data-doc-layout] > aside summary:hover {
+	background: var(--background);
+}
+
+[data-doc-layout] > aside summary::after {
+	content: none;
+}
+
+[data-doc-layout] > aside details[open] > summary span {
+	transform: rotate(90deg);
+}
+
+
+[data-doc-layout] > aside [aria-current="page"] {
+	background: var(--background);
+}
+
+[data-doc-layout] > aside ul ul {
+	align-self: stretch;
+	min-inline-size: 0;
+	padding-block: 0;
+}
+
+[data-doc-layout] > aside a {
+	width: calc(100% - 4px);
+}
+
+[data-doc-pagination] {
+	box-shadow: 0 -1px 3px 1px var(--complementary);
+	margin-bottom: 2px;
+	border-radius: 20px;
+	flex-flow: row wrap;
+	justify-content: space-between;
+	padding: 8px 20px;
+}
+
+[data-doc-pagination] > [rel="next"] {
+	margin-inline-start: auto;
+}
+
+@media (max-width: 575.98px) {
+	[data-doc-layout] h1 { font-size: clamp(24px, 8vw, 32px); }
+	[data-doc-layout] h2 { font-size: clamp(20px, 6.5vw, 28px); }
+}
+
+@media (min-width: 768px) {
+	[data-doc-layout] > aside {
+		inset-block-start: 20px;
+		max-block-size: calc(100dvh - 40px);
+		overflow-y: auto;
+		position: sticky;
+	}
+}
+
+/* Keep each variable together and leave air only between entries. */
+[data-vars-reference] > section {
+	gap: 8px;
+	padding-inline: 12px;
+}
+
+[data-vars-reference] > section > h3 {
+	margin: 0;
+}
+
+[data-vars-reference] > section + section {
+	margin-block-start: 24px;
+}
+
+#snackbar-warning {
+	--snackbar-color: var(--complementary);
+}
+
+#snackbar-valid {
+	--snackbar-color: var(--valid-color);
+}
+
+#snackbar-invalid {
+	--snackbar-color: var(--invalid-color);
+}
+
 [data-theme=dark] {
 	--code-keyword: #ffa9d1;
 	--code-name: #9edbff;
@@ -12,11 +128,9 @@
 	--code-muted: #4b5563;
 }
 
-pre code[data-example] {
-	display: block;
+code[data-example] {
 	font: 1em/1.5 Consolas, Monaco, monospace;
 	tab-size: 4;
-	white-space: pre;
 }
 
 [data-token]:is([data-token=tag], [data-token=keyword], [data-token=number]) {
@@ -103,18 +217,6 @@ pre code[data-example] {
     border-end-end-radius: 4px;
 }
 
-@media (max-width: 575.98px) {
-	aside {
-		display: none;
-	}
-}
-
-/* Use the page fragment to switch the read-only example in place. */
-[data-password-example] + [data-password-example]:not(:target),
-[data-password-example]:has(+ [data-password-example]:target) {
-	display: none;
-}
-
 /* Documentation corner link, outside the navigation. */
 [data-doc-github] {
 	display: block;
@@ -133,3 +235,9 @@ pre code[data-example] {
 @media (max-width: 600px) {
 	[data-doc-github] {inline-size: 72px; block-size: 72px;}
 }
+
+/* Native reference layout and initial scroll target. */
+main > section:has(> #aside-1) {align-items:start;display:flex;flex-direction:row;gap:16px;padding-inline:0;}
+main > section:has(> #aside-1) > :is(section,article) {min-inline-size:0;}
+#aside-1 {inline-size:min(280px,calc(100vw - 40px));}
+@media (min-width:768px) {#aside-1 {inset-block-start:20px;max-block-size:min(calc(100dvh - 40px),70dvh);overflow-y:auto;position:sticky;}}

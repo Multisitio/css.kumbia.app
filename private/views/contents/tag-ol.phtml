@@ -1,0 +1,19 @@
+<hgroup>
+	<?php $title = 'ol element'; ?><h1>&lt;ol&gt;</h1>
+	<p>Ordered list.</p>
+</hgroup>
+
+<h2>Use in KumbiaCSS</h2>
+<p>KumbiaCSS styles <code>&lt;ol&gt;</code> directly, so the plain tag already gets the framework look.</p>
+<h2>Where and how</h2>
+<p>In flow content when order matters, with li children; start/reversed adjust numbering.</p>
+<h2>Example</h2>
+<?php _code::start(); ?>
+<ol>
+	<li>First step</li>
+	<li>Second step</li>
+</ol>
+<?php $example = _code::end('tag-ol-example'); ?>
+<?=$example['result']?>
+<details><summary>View HTML</summary><section><?=$example['code']?></section></details>
+<p><a href="/contents/list">Related reference</a></p>

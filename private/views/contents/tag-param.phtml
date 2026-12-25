@@ -1,0 +1,15 @@
+<hgroup>
+	<?php $title = 'param element'; ?><h1>&lt;param&gt;</h1>
+	<p>Obsolete element. Parameter for object/applet.</p>
+</hgroup>
+
+<h2>Use in KumbiaCSS</h2>
+<p>Do not use it: <code>&lt;param&gt;</code> is entirely obsolete in the HTML Standard and KumbiaCSS does not style it. Use Attributes of object itself, or data-* for the application instead.</p>
+<h2>Where and how</h2>
+<p>It was: Parameter for object/applet.</p>
+<h2>Example: use this instead</h2>
+<?php _code::start(); ?>
+<object data="document.pdf" type="application/pdf" width="300" height="200">Fallback</object>
+<?php $example = _code::end('tag-param-example'); ?>
+<?=$example['result']?>
+<details><summary>View HTML</summary><section><?=$example['code']?></section></details>

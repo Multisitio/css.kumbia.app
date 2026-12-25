@@ -1,0 +1,15 @@
+<hgroup>
+	<?php $title = 'dfn element'; ?><h1>&lt;dfn&gt;</h1>
+	<p>Defining instance of a term.</p>
+</hgroup>
+
+<h2>Use in KumbiaCSS</h2>
+<p>KumbiaCSS does not style <code>&lt;dfn&gt;</code>: use it for its semantics; it inherits the surrounding typography and rhythm.</p>
+<h2>Where and how</h2>
+<p>In phrasing content where the term is first defined, usually with the definition around it.</p>
+<h2>Example</h2>
+<?php _code::start(); ?>
+<p>A <dfn>details</dfn> element hides its content until opened.</p>
+<?php $example = _code::end('tag-dfn-example'); ?>
+<?=$example['result']?>
+<details><summary>View HTML</summary><section><?=$example['code']?></section></details>

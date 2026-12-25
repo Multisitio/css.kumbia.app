@@ -1,0 +1,23 @@
+<hgroup>
+	<?php $title = 'dialog element'; ?><h1>&lt;dialog&gt;</h1>
+	<p>Dialog box or window.</p>
+</hgroup>
+
+<h2>Use in KumbiaCSS</h2>
+<p>KumbiaCSS styles <code>&lt;dialog&gt;</code> directly, so the plain tag already gets the framework look.</p>
+<h2>Where and how</h2>
+<p>In flow content. Open it as a modal with a native <code>command="show-modal"</code> button pointing at its <code>id</code> with <code>commandfor</code>, and close it with <code>command="close"</code> or the Esc key; no script needed.</p>
+<h2>Example</h2>
+<?php _code::start(); ?>
+<button type="button" command="show-modal" commandfor="tag-dialog-demo">Open dialog</button>
+<dialog id="tag-dialog-demo" closedby="any" aria-labelledby="tag-dialog-demo-title">
+	<header>
+		<h3 id="tag-dialog-demo-title">Dialog</h3>
+		<button type="button" command="close" commandfor="tag-dialog-demo" aria-label="Close">×</button>
+	</header>
+	<section><p>Dialog content.</p></section>
+</dialog>
+<?php $example = _code::end('tag-dialog-example'); ?>
+<?=$example['result']?>
+<details><summary>View HTML</summary><section><?=$example['code']?></section></details>
+<p><a href="/contents/dialog">Related reference</a></p>

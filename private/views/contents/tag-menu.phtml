@@ -1,0 +1,19 @@
+<hgroup>
+	<?php $title = 'menu element'; ?><h1>&lt;menu&gt;</h1>
+	<p>Menu of commands.</p>
+</hgroup>
+
+<h2>Use in KumbiaCSS</h2>
+<p>KumbiaCSS styles <code>&lt;menu&gt;</code> directly, so the plain tag already gets the framework look.</p>
+<h2>Where and how</h2>
+<p>In flow content as a list of commands with li children, like ul but for actions.</p>
+<h2>Example</h2>
+<?php _code::start(); ?>
+<menu>
+	<li><button type="button">Save</button></li>
+	<li><button type="button">Delete</button></li>
+</menu>
+<?php $example = _code::end('tag-menu-example'); ?>
+<?=$example['result']?>
+<details><summary>View HTML</summary><section><?=$example['code']?></section></details>
+<p><a href="/contents/menu">Related reference</a></p>

@@ -1,0 +1,15 @@
+<hgroup>
+	<?php $title = 'sub element'; ?><h1>&lt;sub&gt;</h1>
+	<p>Subscript.</p>
+</hgroup>
+
+<h2>Use in KumbiaCSS</h2>
+<p>KumbiaCSS styles <code>&lt;sub&gt;</code> directly, so the plain tag already gets the framework look.</p>
+<h2>Where and how</h2>
+<p>In phrasing content for subscripts in formulas or references.</p>
+<h2>Example</h2>
+<?php _code::start(); ?>
+<p>H<sub>2</sub>O</p>
+<?php $example = _code::end('tag-sub-example'); ?>
+<?=$example['result']?>
+<details><summary>View HTML</summary><section><?=$example['code']?></section></details>

@@ -1,5 +1,5 @@
 :where(*){--focus-shadow:initial;--focus-shadow-layer:initial}
-:where(html){--focus-shadow-geometry:inset 0 0 6px 2px}
+:where(html){--focus-shadow-geometry:inset var(--box-shadow-geometry)}
 :focus-visible,
 label[for*="switch-"]>input:focus-visible+span,
 :is(label[for*="tab-"]>[name=tab],[data-tabs]>header>label>input[type=radio]):focus-visible+span {
@@ -13,7 +13,7 @@ label[for*="switch-"]>input:focus-visible+span,
 	outline-color:transparent;
 }
 [name=tab]:checked:focus-visible+span {
-	box-shadow:var(--focus-shadow-layer,) 0 -1px 0 0 var(--color);
+	box-shadow:var(--focus-shadow-layer,) var(--box-shadow-color);
 }
 @media (forced-colors:active) {
 	:focus-visible,

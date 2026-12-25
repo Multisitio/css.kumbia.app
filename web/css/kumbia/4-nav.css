@@ -1,7 +1,7 @@
 :where(html) {
     --nav-bg: var(--surface);
     --nav-border-radius:0;
-    --nav-box-shadow: 0 0 0 transparent;
+    --nav-box-shadow: var(--box-shadow-geometry) transparent;
     --nav-color: var(--on-surface);
     --nav-gap: 0;
     --nav-focus-bg: color-mix(in srgb, var(--surface) 76%, var(--hover-tint));

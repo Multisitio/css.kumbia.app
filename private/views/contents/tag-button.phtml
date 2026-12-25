@@ -1,0 +1,17 @@
+<hgroup>
+	<?php $title = 'button element'; ?><h1>&lt;button&gt;</h1>
+	<p>Button control.</p>
+</hgroup>
+
+<h2>Use in KumbiaCSS</h2>
+<p>KumbiaCSS styles <code>&lt;button&gt;</code> directly, so the plain tag already gets the framework look.</p>
+<h2>Where and how</h2>
+<p>In phrasing content; type=button for actions, type=submit inside a form. Grouped buttons join by being siblings.</p>
+<h2>Example</h2>
+<?php _code::start(); ?>
+<button type="button">Save</button>
+<button type="button">Cancel</button>
+<?php $example = _code::end('tag-button-example'); ?>
+<?=$example['result']?>
+<details><summary>View HTML</summary><section><?=$example['code']?></section></details>
+<p><a href="/contents/button">Related reference</a></p>

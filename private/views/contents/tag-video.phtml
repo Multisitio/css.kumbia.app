@@ -1,0 +1,18 @@
+<hgroup>
+	<?php $title = 'video element'; ?><h1>&lt;video&gt;</h1>
+	<p>Video player.</p>
+</hgroup>
+
+<h2>Use in KumbiaCSS</h2>
+<p>KumbiaCSS styles <code>&lt;video&gt;</code> directly, so the plain tag already gets the framework look.</p>
+<h2>Where and how</h2>
+<p>In phrasing content with controls and source children, poster for the still frame and track for captions.</p>
+<h2>Example</h2>
+<?php _code::start(); ?>
+<video controls width="320">
+	<source src="/files/geometric-sample.mp4" type="video/mp4">
+	Your browser cannot play this video.
+</video>
+<?php $example = _code::end('tag-video-example'); ?>
+<?=$example['result']?>
+<details><summary>View HTML</summary><section><?=$example['code']?></section></details>

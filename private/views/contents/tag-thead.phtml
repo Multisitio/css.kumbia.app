@@ -1,0 +1,18 @@
+<hgroup>
+	<?php $title = 'thead element'; ?><h1>&lt;thead&gt;</h1>
+	<p>Group of heading rows in a table.</p>
+</hgroup>
+
+<h2>Use in KumbiaCSS</h2>
+<p>KumbiaCSS styles <code>&lt;thead&gt;</code> directly, so the plain tag already gets the framework look.</p>
+<h2>Where and how</h2>
+<p>Inside table before tbody, holding the header rows.</p>
+<h2>Example</h2>
+<?php _code::start(); ?>
+<table>
+	<thead><tr><th scope="col">Name</th></tr></thead>
+	<tbody><tr><td>Lobo</td></tr></tbody>
+</table>
+<?php $example = _code::end('tag-thead-example'); ?>
+<?=$example['result']?>
+<details><summary>View HTML</summary><section><?=$example['code']?></section></details>

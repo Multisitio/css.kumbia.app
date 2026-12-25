@@ -1,0 +1,16 @@
+<hgroup>
+	<?php $title = 'a element'; ?><h1>&lt;a&gt;</h1>
+	<p>Hyperlink.</p>
+</hgroup>
+
+<h2>Use in KumbiaCSS</h2>
+<p>KumbiaCSS styles <code>&lt;a&gt;</code> directly, so the plain tag already gets the framework look.</p>
+<h2>Where and how</h2>
+<p>In phrasing content, with href for navigation; without href it is a placeholder. KumbiaCSS also styles a[role=button] as a button.</p>
+<h2>Example</h2>
+<?php _code::start(); ?>
+<p>Read the <a href="/contents/button">button reference</a>.</p>
+<?php $example = _code::end('tag-a-example'); ?>
+<?=$example['result']?>
+<details><summary>View HTML</summary><section><?=$example['code']?></section></details>
+<p><a href="/contents/button">Related reference</a></p>

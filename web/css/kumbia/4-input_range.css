@@ -1,30 +1,8 @@
-[type=range] {
-    appearance: none;
-    background-color: var(--surface);
-    border-radius: 16px;
-    cursor: grab;
-    height: 16px;
-    overflow: hidden;
-    width: 100%;
-}
+/* Native range painting tracks the live value without a fake shadow. */
+[type=range]{accent-color:var(--color);cursor:grab;height:16px;margin-bottom:var(--box-shadow-margin);width:100%;}
+[type=range]:active{cursor:grabbing;}
+[type=range]:disabled{accent-color:var(--disabled-on-bg);cursor:not-allowed;}
 
-[type=range]::-webkit-slider-thumb {
-    appearance: none;
-    border-radius: 50%;
-    cursor: grabbing;
-    width: 16px;
-    height: 16px;
-}
-
-[type=range]:not(:disabled)::-webkit-slider-thumb {
-    background-color: var(--color);
-    box-shadow: var(--focus-shadow-layer,) -100vw 0 0 calc(100vw - 12px) var(--complementary);
-}
-
-[type=range]:disabled::-webkit-slider-thumb {
-    background-color: var(--disabled-on-bg);
-    box-shadow: var(--focus-shadow-layer,) -100vw 0 0 calc(100vw - 12px) var(--disabled-on-bg);
-}
 
 div>[type=range] {
     flex-grow: 1;

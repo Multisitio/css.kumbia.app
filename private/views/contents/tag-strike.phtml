@@ -1,0 +1,15 @@
+<hgroup>
+	<?php $title = 'strike element'; ?><h1>&lt;strike&gt;</h1>
+	<p>Obsolete element. Strikethrough text.</p>
+</hgroup>
+
+<h2>Use in KumbiaCSS</h2>
+<p>Do not use it: <code>&lt;strike&gt;</code> is entirely obsolete in the HTML Standard and KumbiaCSS does not style it. Use del for edits, s for no-longer-accurate text instead.</p>
+<h2>Where and how</h2>
+<p>It was: Strikethrough text.</p>
+<h2>Example: use this instead</h2>
+<?php _code::start(); ?>
+<p><s>Old price</s> New price</p>
+<?php $example = _code::end('tag-strike-example'); ?>
+<?=$example['result']?>
+<details><summary>View HTML</summary><section><?=$example['code']?></section></details>

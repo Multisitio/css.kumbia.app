@@ -3,18 +3,17 @@
     background-color:var(--snackbar-bg-color, var(--color));
     border: 0;
     border-radius: 4px;
-    box-shadow: var(--focus-shadow-layer,) 2px 2px 4px var(--color);
+    box-shadow: var(--focus-shadow-layer,) var(--box-shadow-color);
     color:var(--snackbar-text-color, var(--on-color));
     display: none;
     gap: 12px;
     inline-size: 80%;
-    inset: auto auto 40px 50%;
+    inset:auto auto calc(40px - var(--box-shadow-margin)) 50%;
     justify-content: space-between;
     margin: 0;
     padding-block: 12px;
     padding-inline: 16px 12px;
-    position: fixed;
-}
+    position: fixed;margin-bottom:var(--box-shadow-margin);}
 
 [id*="snackbar"]:popover-open {
     display: flex;

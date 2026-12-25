@@ -1,0 +1,15 @@
+<hgroup>
+	<?php $title = 'math element'; ?><h1>&lt;math&gt;</h1>
+	<p>MathML root (foreign element listed by the HTML Standard).</p>
+</hgroup>
+
+<h2>Use in KumbiaCSS</h2>
+<p>KumbiaCSS does not style <code>&lt;math&gt;</code>: use it for its semantics; it inherits the surrounding typography and rhythm.</p>
+<h2>Where and how</h2>
+<p>In phrasing content for mathematics, with MathML children; not an HTML element itself.</p>
+<h2>Example</h2>
+<?php _code::start(); ?>
+<math><mi>x</mi><mo>+</mo><mn>1</mn></math>
+<?php $example = _code::end('tag-math-example'); ?>
+<?=$example['result']?>
+<details><summary>View HTML</summary><section><?=$example['code']?></section></details>

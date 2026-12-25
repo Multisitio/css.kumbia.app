@@ -1,5 +1,5 @@
 :where(html) {
-    --article-box-shadow: 0 0 0 transparent;
+    --article-box-shadow: var(--box-shadow-geometry) transparent;
     --article-max-width: 640px;
 }
 article {
@@ -17,8 +17,7 @@ article {
     inline-size: 100%;
     max-inline-size: min(100%, var(--article-max-width));
     min-inline-size: 0;
-    padding: 0;
-}
+    padding: 0;margin-bottom:var(--box-shadow-margin);}
 :is(article, dialog) article { background-color: transparent; color: inherit; border: 0; }
 
 
@@ -29,7 +28,7 @@ div:has(article) {
 @media (max-width: 575.98px) {
     article {
         border-radius: 0;
-        box-shadow: var(--focus-shadow-layer,) 0 0;
+        box-shadow: var(--focus-shadow-layer,) var(--box-shadow-geometry) transparent;
         margin-inline: 0;
     }
 

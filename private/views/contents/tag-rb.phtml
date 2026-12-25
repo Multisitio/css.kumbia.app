@@ -1,0 +1,15 @@
+<hgroup>
+	<?php $title = 'rb element'; ?><h1>&lt;rb&gt;</h1>
+	<p>Obsolete element. Ruby base.</p>
+</hgroup>
+
+<h2>Use in KumbiaCSS</h2>
+<p>Do not use it: <code>&lt;rb&gt;</code> is entirely obsolete in the HTML Standard and KumbiaCSS does not style it. Use The base text directly inside ruby instead.</p>
+<h2>Where and how</h2>
+<p>It was: Ruby base.</p>
+<h2>Example: use this instead</h2>
+<?php _code::start(); ?>
+<ruby>漢<rt>kan</rt></ruby>
+<?php $example = _code::end('tag-rb-example'); ?>
+<?=$example['result']?>
+<details><summary>View HTML</summary><section><?=$example['code']?></section></details>

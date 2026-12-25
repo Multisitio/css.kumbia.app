@@ -20,7 +20,7 @@ figure article {
     background-color: transparent;
     color: inherit;
     border-radius: 0;
-    box-shadow: var(--focus-shadow-layer,) 0 0;
+    box-shadow: var(--focus-shadow-layer,) var(--box-shadow-geometry) transparent;
     grid-area: soloyo;
     text-align: center;
 }

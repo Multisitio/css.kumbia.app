@@ -31,7 +31,7 @@
 
 #important pre:after,
 #important pre:before {
-    box-shadow: var(--focus-shadow-layer,) 0 10px 10px #00000050;
+    box-shadow: var(--focus-shadow-layer,) var(--box-shadow-geometry) #00000050;
 }
 
 #important pre code {

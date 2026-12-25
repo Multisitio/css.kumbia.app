@@ -1,0 +1,19 @@
+<hgroup>
+	<?php $title = 'article element'; ?><h1>&lt;article&gt;</h1>
+	<p>Self-contained, syndicatable or reusable composition.</p>
+</hgroup>
+
+<h2>Use in KumbiaCSS</h2>
+<p>KumbiaCSS styles <code>&lt;article&gt;</code> directly, so the plain tag already gets the framework look.</p>
+<h2>Where and how</h2>
+<p>For a card, post or widget that makes sense on its own; structure it with header, section and footer siblings.</p>
+<h2>Example</h2>
+<?php _code::start(); ?>
+<article>
+	<header><h3>Title</h3></header>
+	<section><p>Body of the composition.</p></section>
+	<footer><small>Published today</small></footer>
+</article>
+<?php $example = _code::end('tag-article-example'); ?>
+<?=$example['result']?>
+<details><summary>View HTML</summary><section><?=$example['code']?></section></details>

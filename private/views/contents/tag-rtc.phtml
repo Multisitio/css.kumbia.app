@@ -1,0 +1,15 @@
+<hgroup>
+	<?php $title = 'rtc element'; ?><h1>&lt;rtc&gt;</h1>
+	<p>Obsolete element. Ruby text container.</p>
+</hgroup>
+
+<h2>Use in KumbiaCSS</h2>
+<p>Do not use it: <code>&lt;rtc&gt;</code> is entirely obsolete in the HTML Standard and KumbiaCSS does not style it. Use ruby with rt instead.</p>
+<h2>Where and how</h2>
+<p>It was: Ruby text container.</p>
+<h2>Example: use this instead</h2>
+<?php _code::start(); ?>
+<ruby>漢<rt>kan</rt></ruby>
+<?php $example = _code::end('tag-rtc-example'); ?>
+<?=$example['result']?>
+<details><summary>View HTML</summary><section><?=$example['code']?></section></details>

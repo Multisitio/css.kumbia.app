@@ -1,0 +1,15 @@
+<hgroup>
+	<?php $title = 'address element'; ?><h1>&lt;address&gt;</h1>
+	<p>Contact information for a page or article.</p>
+</hgroup>
+
+<h2>Use in KumbiaCSS</h2>
+<p>KumbiaCSS does not style <code>&lt;address&gt;</code>: use it for its semantics; it inherits the surrounding typography and rhythm.</p>
+<h2>Where and how</h2>
+<p>Inside body or article, for the contact details of that scope; not for arbitrary postal addresses in prose.</p>
+<h2>Example</h2>
+<?php _code::start(); ?>
+<address>Pradoluengo, Burgos<br>Spain</address>
+<?php $example = _code::end('tag-address-example'); ?>
+<?=$example['result']?>
+<details><summary>View HTML</summary><section><?=$example['code']?></section></details>

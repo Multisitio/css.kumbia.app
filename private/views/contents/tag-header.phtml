@@ -1,0 +1,18 @@
+<hgroup>
+	<?php $title = 'header element'; ?><h1>&lt;header&gt;</h1>
+	<p>Introductory or navigational aids for a page or section.</p>
+</hgroup>
+
+<h2>Use in KumbiaCSS</h2>
+<p>KumbiaCSS styles <code>&lt;header&gt;</code> directly, so the plain tag already gets the framework look.</p>
+<h2>Where and how</h2>
+<p>First of the header/section/footer siblings inside body, article, section or dialog; it establishes the bleed.</p>
+<h2>Example</h2>
+<?php _code::start(); ?>
+<article>
+	<header><h3>Title</h3></header>
+	<section><p>Body.</p></section>
+</article>
+<?php $example = _code::end('tag-header-example'); ?>
+<?=$example['result']?>
+<details><summary>View HTML</summary><section><?=$example['code']?></section></details>

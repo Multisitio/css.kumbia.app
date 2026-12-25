@@ -1,0 +1,15 @@
+<hgroup>
+	<?php $title = 'big element'; ?><h1>&lt;big&gt;</h1>
+	<p>Obsolete element. Bigger text.</p>
+</hgroup>
+
+<h2>Use in KumbiaCSS</h2>
+<p>Do not use it: <code>&lt;big&gt;</code> is entirely obsolete in the HTML Standard and KumbiaCSS does not style it. Use CSS font-size, or a heading/strong when it means importance instead.</p>
+<h2>Where and how</h2>
+<p>It was: Bigger text.</p>
+<h2>Example: use this instead</h2>
+<?php _code::start(); ?>
+<p><strong>Important</strong> text.</p>
+<?php $example = _code::end('tag-big-example'); ?>
+<?=$example['result']?>
+<details><summary>View HTML</summary><section><?=$example['code']?></section></details>

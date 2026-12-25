@@ -1,0 +1,15 @@
+<hgroup>
+	<?php $title = 'time element'; ?><h1>&lt;time&gt;</h1>
+	<p>Machine-readable equivalent of date- or time-related data.</p>
+</hgroup>
+
+<h2>Use in KumbiaCSS</h2>
+<p>KumbiaCSS styles <code>&lt;time&gt;</code> directly, so the plain tag already gets the framework look.</p>
+<h2>Where and how</h2>
+<p>In phrasing content with datetime holding the machine form of the visible date or time.</p>
+<h2>Example</h2>
+<?php _code::start(); ?>
+<p>Published <time datetime="2026-12-25">25 December 2026</time>.</p>
+<?php $example = _code::end('tag-time-example'); ?>
+<?=$example['result']?>
+<details><summary>View HTML</summary><section><?=$example['code']?></section></details>

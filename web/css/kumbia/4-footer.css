@@ -1,5 +1,5 @@
 /*:where(html) {
-    --footer-box-shadow: 0 -2px 2px 0 var(--color);
+    --footer-box-shadow: var(--box-shadow-geometry) var(--color);
 }
 
 body:has(> footer) {
@@ -47,8 +47,7 @@ footer:has(> div:first-child + div:last-child > :is(button, [role="button"])) > 
 	justify-content: end;
 }
 footer > div:first-child + div:last-child > :is(button, [role="button"]) {
-	margin-block: 0;
-}
+	margin-block: 0;margin-bottom:var(--box-shadow-margin);}
 
 /* A notes-only form footer has no actions column to reserve. */
 
@@ -60,9 +59,9 @@ form footer > div:first-child + div:last-child:empty {
 /* A first footer column containing secondary actions is a native button group. */
 footer:has(> div:nth-child(2) > :is(button, [role="button"])) > div:first-child:has(> :is(button, a[role="button"])) {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     column-gap: 0;
-    row-gap: var(--button-stack-gap, 8px);
+    overflow-x: auto;
 }
 
 /* A link paired with a form action counts as an element, not a group of notes. */

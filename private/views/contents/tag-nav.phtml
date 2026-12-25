@@ -1,0 +1,19 @@
+<hgroup>
+	<?php $title = 'nav element'; ?><h1>&lt;nav&gt;</h1>
+	<p>Section with navigational links.</p>
+</hgroup>
+
+<h2>Use in KumbiaCSS</h2>
+<p>KumbiaCSS styles <code>&lt;nav&gt;</code> directly, so the plain tag already gets the framework look.</p>
+<h2>Where and how</h2>
+<p>In flow content for major navigation blocks; the page top bar and foot bar are nav.</p>
+<h2>Example</h2>
+<?php _code::start(); ?>
+<nav>
+	<a href="/contents">Contents</a>
+	<a href="/contents/button">Button</a>
+</nav>
+<?php $example = _code::end('tag-nav-example'); ?>
+<?=$example['result']?>
+<details><summary>View HTML</summary><section><?=$example['code']?></section></details>
+<p><a href="/contents/navigation_bar">Related reference</a></p>

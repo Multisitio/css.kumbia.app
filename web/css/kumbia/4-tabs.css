@@ -21,15 +21,13 @@
     gap: 4px;
     min-height: var(--tab-min-height);
     padding-block: var(--tab-padding-block);
-    padding-inline: var(--tab-padding-inline);
-}
+    padding-inline: var(--tab-padding-inline);margin-bottom:var(--box-shadow-margin);}
 
 [name=tab]:checked+* {
     border-top: 2px solid var(--color);
     border-left: 1px solid var(--color);
     border-right: 1px solid var(--color);
-    box-shadow: var(--focus-shadow-layer,) 0 -1px 0 0 var(--color);
-}
+    box-shadow: var(--focus-shadow-layer,) var(--box-shadow-color);margin-bottom:var(--box-shadow-margin);}
 
 [name=tab]:not(:checked)+* {
     border-bottom: 1px solid var(--color);
@@ -39,7 +37,8 @@ div:has(>[for*="tab-"]) {
     display: flex;
     flex-wrap: nowrap;
     gap: 0;
-    overflow: auto;
+    min-inline-size: 0;
+    overflow-x: auto;
 }
 
 div:has([for*="tab-"])~div {
@@ -92,7 +91,6 @@ div:has([for="tab-8"]>input:checked)~div:nth-of-type(9) {
     gap: 0;
     min-inline-size: 0;
     overflow-x: auto;
-    scrollbar-width: none;
     padding: 8px 0 0;
 }
 [data-tabs] > header > label {
@@ -127,7 +125,7 @@ div:has([for="tab-8"]>input:checked)~div:nth-of-type(9) {
     border-block-end-color: transparent;
 }
 :is(label[for*="tab-"] > [name=tab], [data-tabs] > header > label > input[type=radio]):focus-visible + span {
-    box-shadow: var(--focus-shadow-geometry, inset 0 0 6px 2px) var(--complementary, Highlight);
+    box-shadow: var(--focus-shadow-geometry, inset var(--box-shadow-geometry)) var(--complementary, Highlight);
 }
 @media (forced-colors: active) {
     :is(label[for*="tab-"] > [name=tab], [data-tabs] > header > label > input[type=radio]):focus-visible + span {

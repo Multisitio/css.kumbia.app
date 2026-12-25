@@ -1,0 +1,15 @@
+<hgroup>
+	<?php $title = 'output element'; ?><h1>&lt;output&gt;</h1>
+	<p>Calculated output value.</p>
+</hgroup>
+
+<h2>Use in KumbiaCSS</h2>
+<p>KumbiaCSS does not style <code>&lt;output&gt;</code>: use it for its semantics; it inherits the surrounding typography and rhythm.</p>
+<h2>Where and how</h2>
+<p>In phrasing content inside a form, for the result of a calculation; it usually needs script to update.</p>
+<h2>Example</h2>
+<?php _code::start(); ?>
+<output name="total">42</output>
+<?php $example = _code::end('tag-output-example'); ?>
+<?=$example['result']?>
+<details><summary>View HTML</summary><section><?=$example['code']?></section></details>

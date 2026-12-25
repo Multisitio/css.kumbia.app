@@ -1,0 +1,15 @@
+<hgroup>
+	<?php $title = 'span element'; ?><h1>&lt;span&gt;</h1>
+	<p>Generic phrasing container.</p>
+</hgroup>
+
+<h2>Use in KumbiaCSS</h2>
+<p>KumbiaCSS styles <code>&lt;span&gt;</code> directly, so the plain tag already gets the framework look.</p>
+<h2>Where and how</h2>
+<p>Last resort in phrasing content, such as the text part of a label; prefer a semantic element when one fits.</p>
+<h2>Example</h2>
+<?php _code::start(); ?>
+<label><span>Name</span><input type="text" name="name"></label>
+<?php $example = _code::end('tag-span-example'); ?>
+<?=$example['result']?>
+<details><summary>View HTML</summary><section><?=$example['code']?></section></details>

@@ -1,0 +1,15 @@
+<hgroup>
+	<?php $title = 'center element'; ?><h1>&lt;center&gt;</h1>
+	<p>Obsolete element. Centered content.</p>
+</hgroup>
+
+<h2>Use in KumbiaCSS</h2>
+<p>Do not use it: <code>&lt;center&gt;</code> is entirely obsolete in the HTML Standard and KumbiaCSS does not style it. Use CSS text-align/margin on a semantic container instead.</p>
+<h2>Where and how</h2>
+<p>It was: Centered content.</p>
+<h2>Example: use this instead</h2>
+<?php _code::start(); ?>
+<section><p>Center with CSS when the design asks for it.</p></section>
+<?php $example = _code::end('tag-center-example'); ?>
+<?=$example['result']?>
+<details><summary>View HTML</summary><section><?=$example['code']?></section></details>

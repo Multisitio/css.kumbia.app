@@ -1,0 +1,19 @@
+<hgroup>
+	<?php $title = 'footer element'; ?><h1>&lt;footer&gt;</h1>
+	<p>Footer for a page or section.</p>
+</hgroup>
+
+<h2>Use in KumbiaCSS</h2>
+<p>KumbiaCSS styles <code>&lt;footer&gt;</code> directly, so the plain tag already gets the framework look.</p>
+<h2>Where and how</h2>
+<p>Last of the header/section/footer siblings inside body, article, section or dialog; it establishes the bleed.</p>
+<h2>Example</h2>
+<?php _code::start(); ?>
+<article>
+	<header><h3>Title</h3></header>
+	<section><p>Body.</p></section>
+	<footer><small>Footer notes.</small></footer>
+</article>
+<?php $example = _code::end('tag-footer-example'); ?>
+<?=$example['result']?>
+<details><summary>View HTML</summary><section><?=$example['code']?></section></details>

@@ -32,8 +32,7 @@ details:not(:where(aside details)) {
 	display: flow-root;
 	margin-block-start: 20px;
 	min-inline-size: 0;
-	padding: 0;
-}
+	padding: 0;margin-bottom:var(--box-shadow-margin);}
 
 
 details:not(:where(aside details)) > summary {
@@ -49,8 +48,7 @@ details:not(:where(aside details)) > summary {
 	max-inline-size: calc(100% - 2 * var(--group-padding-inline, 20px));
 	min-block-size: 40px;
 	overflow-wrap: anywhere;
-	padding: 8px 16px;
-}
+	padding: 8px 16px;margin-bottom:var(--box-shadow-margin);}
 
 details:not(:where(aside details))[open] > summary {
 	margin-block-end: 20px;

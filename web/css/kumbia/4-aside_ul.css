@@ -89,3 +89,6 @@ aside > details > a {padding-inline-start:40px;}
 aside:has(> details > a) > a::before, aside > details > a::before {content:"\2726" / "";flex:none;font-size:1.35em;}
 aside > details > summary::before {float:none;flex:none;font-size:1em;}
 aside:has(> details > a) > a::before, aside > details > :is(summary,a)::before {inline-size:1.75rem;line-height:1;text-align:center;}
+
+/* Keep the selected reference entry visible without JavaScript. */
+aside a[aria-current="page"] {scroll-initial-target:nearest;}

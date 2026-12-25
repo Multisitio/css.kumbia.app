@@ -1,0 +1,15 @@
+<hgroup>
+	<?php $title = 'marquee element'; ?><h1>&lt;marquee&gt;</h1>
+	<p>Obsolete element. Scrolling text.</p>
+</hgroup>
+
+<h2>Use in KumbiaCSS</h2>
+<p>Do not use it: <code>&lt;marquee&gt;</code> is entirely obsolete in the HTML Standard and KumbiaCSS does not style it. Use CSS animation, respecting reduced motion instead.</p>
+<h2>Where and how</h2>
+<p>It was: Scrolling text.</p>
+<h2>Example: use this instead</h2>
+<?php _code::start(); ?>
+<p>Static text; animate with CSS only when it helps.</p>
+<?php $example = _code::end('tag-marquee-example'); ?>
+<?=$example['result']?>
+<details><summary>View HTML</summary><section><?=$example['code']?></section></details>

@@ -1,0 +1,15 @@
+<hgroup>
+	<?php $title = 'basefont element'; ?><h1>&lt;basefont&gt;</h1>
+	<p>Obsolete element. Default font for the page.</p>
+</hgroup>
+
+<h2>Use in KumbiaCSS</h2>
+<p>Do not use it: <code>&lt;basefont&gt;</code> is entirely obsolete in the HTML Standard and KumbiaCSS does not style it. Use CSS on html/body instead.</p>
+<h2>Where and how</h2>
+<p>It was: Default font for the page.</p>
+<h2>Example: use this instead</h2>
+<?php _code::start(); ?>
+<p>Set the font in the stylesheet, not in the markup.</p>
+<?php $example = _code::end('tag-basefont-example'); ?>
+<?=$example['result']?>
+<details><summary>View HTML</summary><section><?=$example['code']?></section></details>

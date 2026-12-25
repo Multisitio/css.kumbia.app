@@ -1,0 +1,17 @@
+<hgroup>
+	<?php $title = 'menuitem element'; ?><h1>&lt;menuitem&gt;</h1>
+	<p>Obsolete element. Menu command item.</p>
+</hgroup>
+
+<h2>Use in KumbiaCSS</h2>
+<p>Do not use it: <code>&lt;menuitem&gt;</code> is entirely obsolete in the HTML Standard and KumbiaCSS does not style it. Use button inside menu/li, or a plain button instead.</p>
+<h2>Where and how</h2>
+<p>It was: Menu command item.</p>
+<h2>Example: use this instead</h2>
+<?php _code::start(); ?>
+<menu>
+	<li><button type="button">Save</button></li>
+</menu>
+<?php $example = _code::end('tag-menuitem-example'); ?>
+<?=$example['result']?>
+<details><summary>View HTML</summary><section><?=$example['code']?></section></details>

@@ -1,0 +1,15 @@
+<hgroup>
+	<?php $title = 'samp element'; ?><h1>&lt;samp&gt;</h1>
+	<p>Computer output.</p>
+</hgroup>
+
+<h2>Use in KumbiaCSS</h2>
+<p>KumbiaCSS styles <code>&lt;samp&gt;</code> directly, so the plain tag already gets the framework look.</p>
+<h2>Where and how</h2>
+<p>In phrasing content for sample output from a program.</p>
+<h2>Example</h2>
+<?php _code::start(); ?>
+<p>The program printed <samp>9/9</samp>.</p>
+<?php $example = _code::end('tag-samp-example'); ?>
+<?=$example['result']?>
+<details><summary>View HTML</summary><section><?=$example['code']?></section></details>

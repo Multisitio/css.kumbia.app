@@ -1,0 +1,15 @@
+<hgroup>
+	<?php $title = 'del element'; ?><h1>&lt;del&gt;</h1>
+	<p>A removal from the document.</p>
+</hgroup>
+
+<h2>Use in KumbiaCSS</h2>
+<p>KumbiaCSS styles <code>&lt;del&gt;</code> directly, so the plain tag already gets the framework look.</p>
+<h2>Where and how</h2>
+<p>In phrasing or flow content to show edited-out content; cite/datetime can record why and when.</p>
+<h2>Example</h2>
+<?php _code::start(); ?>
+<p>Price: <del>12 €</del> <ins>9 €</ins></p>
+<?php $example = _code::end('tag-del-example'); ?>
+<?=$example['result']?>
+<details><summary>View HTML</summary><section><?=$example['code']?></section></details>

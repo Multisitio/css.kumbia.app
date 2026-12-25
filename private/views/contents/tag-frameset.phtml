@@ -1,0 +1,15 @@
+<hgroup>
+	<?php $title = 'frameset element'; ?><h1>&lt;frameset&gt;</h1>
+	<p>Obsolete element. A set of frames.</p>
+</hgroup>
+
+<h2>Use in KumbiaCSS</h2>
+<p>Do not use it: <code>&lt;frameset&gt;</code> is entirely obsolete in the HTML Standard and KumbiaCSS does not style it. Use iframe or server-side includes instead.</p>
+<h2>Where and how</h2>
+<p>It was: A set of frames.</p>
+<h2>Example: use this instead</h2>
+<?php _code::start(); ?>
+<iframe src="/contents" title="Contents" width="300" height="200"></iframe>
+<?php $example = _code::end('tag-frameset-example'); ?>
+<?=$example['result']?>
+<details><summary>View HTML</summary><section><?=$example['code']?></section></details>

@@ -1,0 +1,19 @@
+<hgroup>
+	<?php $title = 'figure element'; ?><h1>&lt;figure&gt;</h1>
+	<p>Figure with optional caption.</p>
+</hgroup>
+
+<h2>Use in KumbiaCSS</h2>
+<p>KumbiaCSS styles <code>&lt;figure&gt;</code> directly, so the plain tag already gets the framework look.</p>
+<h2>Where and how</h2>
+<p>In flow content for self-contained media or code referred to from the text, with figcaption.</p>
+<h2>Example</h2>
+<?php _code::start(); ?>
+<figure>
+	<img src="/img/favicon.svg" alt="KumbiaCSS mark" width="64" height="64">
+	<figcaption>The framework mark.</figcaption>
+</figure>
+<?php $example = _code::end('tag-figure-example'); ?>
+<?=$example['result']?>
+<details><summary>View HTML</summary><section><?=$example['code']?></section></details>
+<p><a href="/contents/tag-figcaption">Related reference</a></p>

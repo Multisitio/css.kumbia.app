@@ -1,0 +1,15 @@
+<hgroup>
+	<?php $title = 'acronym element'; ?><h1>&lt;acronym&gt;</h1>
+	<p>Obsolete element. Acronym.</p>
+</hgroup>
+
+<h2>Use in KumbiaCSS</h2>
+<p>Do not use it: <code>&lt;acronym&gt;</code> is entirely obsolete in the HTML Standard and KumbiaCSS does not style it. Use abbr instead.</p>
+<h2>Where and how</h2>
+<p>It was: Acronym.</p>
+<h2>Example: use this instead</h2>
+<?php _code::start(); ?>
+<p>The <abbr title="HyperText Markup Language">HTML</abbr> standard.</p>
+<?php $example = _code::end('tag-acronym-example'); ?>
+<?=$example['result']?>
+<details><summary>View HTML</summary><section><?=$example['code']?></section></details>

@@ -1,6 +1,5 @@
 :where(html) {
-    --fieldset-box-shadow: var(--box-shadow-complementary);
-}
+    --fieldset-box-shadow: var(--box-shadow-complementary);margin-bottom:var(--box-shadow-margin);}
 fieldset {
     background-color: transparent;
     color: inherit;
@@ -13,7 +12,8 @@ fieldset {
     margin: 0;
     padding: 0;
     width: fit-content;
-}
+    min-inline-size: 0;
+    max-inline-size: 100%;margin-bottom:var(--box-shadow-margin);}
 
 
 legend { background: var(--surface); color: var(--on-surface);
