@@ -55,3 +55,37 @@ aside ul li span {
     text-overflow: ellipsis;
     white-space: nowrap;
 }
+
+/* Native accordion menus: details already groups its links. */
+aside:has(> details > a) {
+	background:var(--surface);
+	margin-inline:0;
+	padding-block:8px;
+	padding-inline:4px 0;
+}
+aside:has(> details > a):not([popover]) {border-radius:0;border-inline-start:1px solid var(--complementary);}
+@media (min-width:768px) {aside:has(> details > a){gap:0;}}
+aside:has(> details > a) > details {inline-size:100%;}
+aside:has(> details > a) > a, aside > details > :is(summary,a) {
+	align-items:center;
+	border:1px solid transparent;
+	border-radius:20px 0 0 20px;
+	cursor:pointer;
+	display:inline-flex;
+	gap:5px;
+	justify-content:start;
+	margin-block:0;
+	margin-inline:4px 0;
+	min-height:40px;
+	min-width:0;
+	overflow-wrap:break-word;
+	padding-block:0;
+	padding-inline:24px;
+	inline-size:calc(100% - 4px);
+	text-align:start;
+}
+aside:has(> details > a) > a:is(:hover,[aria-current="page"]), aside > details > :is(summary,a):is(:hover,[aria-current="page"]) {background:var(--bg);}
+aside > details > a {padding-inline-start:40px;}
+aside:has(> details > a) > a::before, aside > details > a::before {content:"\2726" / "";flex:none;font-size:1.35em;}
+aside > details > summary::before {float:none;flex:none;font-size:1em;}
+aside:has(> details > a) > a::before, aside > details > :is(summary,a)::before {inline-size:1.75rem;line-height:1;text-align:center;}

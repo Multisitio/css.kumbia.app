@@ -134,3 +134,22 @@ form div:has(button) {
 :is(button, a[role="button"]) > svg[aria-hidden="true"] {
 	pointer-events: none;
 }
+
+/* A row of adjacent actions joins independently of the parent tag. */
+:has(> :is(button,[role="button"]):not([hidden]) ~ :is(button,[role="button"]):not([hidden])):not(:has(> :not(button,[role="button"],[hidden]))) {
+	display:flex;
+	flex-flow:row nowrap;
+	align-items:center;
+	gap:0;
+	overflow-x:auto;
+	justify-content:safe end;
+	& > :is(button,[role="button"]):not([hidden]) {flex:0 0 auto;white-space:nowrap;margin-inline:0;}
+	& > :is(button,[role="button"]):not([hidden]):not(:nth-child(1 of :not([hidden]))) {border-start-start-radius:0;border-end-start-radius:0;border-inline-start-width:0;}
+	& > :is(button,[role="button"]):not([hidden]):not(:nth-last-child(1 of :not([hidden]))) {border-start-end-radius:0;border-end-end-radius:0;}
+}
+
+/* The current action remains visually selected. */
+:is(button,[role="button"])[aria-current="true"]:not([disabled]) {
+	background-color:var(--color);
+	color:var(--on-color);
+}

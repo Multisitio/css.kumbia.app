@@ -40,3 +40,12 @@
     white-space: pre-wrap;
 }
 #important details:not(:where(aside details)) pre > code {border-left: 0; padding: 0;}
+
+/* A standalone code sample preserves the source's indentation and line breaks. */
+:is(section, pre) > code {
+	display: block;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	tab-size: 4;
+	min-inline-size: 0;
+}
