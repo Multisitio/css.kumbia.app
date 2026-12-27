@@ -63,7 +63,7 @@ aside:has(> details > a) {
 	padding-block:8px;
 	padding-inline:4px 0;
 }
-aside:has(> details > a):not([popover]) {border-radius:0;border-inline-start:1px solid var(--complementary);}
+aside:has(> details > a):not([popover]) {border-radius:0;border:0;--aside-box-shadow:var(--box-shadow-surface);}
 @media (min-width:768px) {aside:has(> details > a){gap:0;}}
 aside:has(> details > a) > details {inline-size:100%;}
 aside:has(> details > a) > a, aside > details > :is(summary,a) {

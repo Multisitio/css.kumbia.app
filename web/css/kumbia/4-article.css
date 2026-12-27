@@ -1,12 +1,11 @@
 :where(html) {
-    --article-box-shadow: var(--box-shadow-geometry) transparent;
+    --article-box-shadow:var(--box-shadow-surface);
     --article-max-width: 640px;
 }
 article {
     background-color: var(--surface);
     color: var(--on-surface);
-    border-block: 0;
-    border-inline: 1px solid var(--complementary);
+    border:0;
     
     border-radius:0;
     box-shadow: var(--focus-shadow-layer,) var(--article-box-shadow);
@@ -18,7 +17,7 @@ article {
     max-inline-size: min(100%, var(--article-max-width));
     min-inline-size: 0;
     padding: 0;margin-bottom:var(--box-shadow-margin);}
-:is(article, dialog) article { background-color: transparent; color: inherit; border: 0; }
+:is(article, dialog) article { background-color: transparent; color: inherit; border: 0;box-shadow:none; }
 
 
 div:has(article) {
@@ -28,7 +27,7 @@ div:has(article) {
 @media (max-width: 575.98px) {
     article {
         border-radius: 0;
-        box-shadow: var(--focus-shadow-layer,) var(--box-shadow-geometry) transparent;
+        box-shadow:var(--focus-shadow-layer,) var(--article-box-shadow);
         margin-inline: 0;
     }
 

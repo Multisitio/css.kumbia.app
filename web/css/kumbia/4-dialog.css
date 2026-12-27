@@ -10,8 +10,8 @@
 /*
 [1] This prevents vertical scrolling of the background when you just want to scroll the modal vertically.
 */
-dialog:focus-visible {outline:none;}
-dialog {background-color:var(--dialog-bg-color);color:var(--on-surface);border:1px solid var(--complementary);box-shadow: var(--focus-shadow-layer,) var(--box-shadow-complementary);
+dialog:focus-visible {outline:none;box-shadow:var(--focus-shadow-layer,) var(--box-shadow-surface);}
+dialog {background-color:var(--dialog-bg-color);color:var(--on-surface);border:0;box-shadow:var(--focus-shadow-layer,) var(--box-shadow-surface);
     /* [1] */
     overscroll-behavior-y: contain;
     overflow-y: auto;
@@ -19,7 +19,7 @@ dialog {background-color:var(--dialog-bg-color);color:var(--on-surface);border:1
 
 :is([id*="dialog-"],[data-dialog="top"],[data-dialog="right"],[data-dialog="bottom"],[data-dialog="left"],[data-dialog="full"]) {
     background-color: var(--dialog-bg-color);
-    border: 1px solid var(--complementary); box-shadow: var(--focus-shadow-layer,) var(--box-shadow-complementary);
+    border:0;box-shadow:var(--focus-shadow-layer,) var(--box-shadow-surface);
     border-radius: var(--dialog-border-radius);
     color: var(--on-surface);
     display: none;
@@ -35,7 +35,6 @@ dialog {background-color:var(--dialog-bg-color);color:var(--on-surface);border:1
     z-index: 4;margin-bottom:var(--box-shadow-margin);}
 
 :is([id*="dialog-bottom"]:not(:where([data-dialog])),[data-dialog="bottom"]) {
-    border-width: 2px 1px 0 1px;
     border-bottom-left-radius: 0;
     border-bottom-right-radius: 0;
     inline-size: 100%;
@@ -46,7 +45,6 @@ dialog {background-color:var(--dialog-bg-color);color:var(--on-surface);border:1
 }
 
 :is([id*="dialog-left"]:not(:where([data-dialog])),[data-dialog="left"]) {
-    border-width: 1px 2px 1px 0;
     border-bottom-left-radius: 0;
     border-top-left-radius: 0;
     block-size: 100%;
@@ -56,11 +54,10 @@ dialog {background-color:var(--dialog-bg-color);color:var(--on-surface);border:1
     min-inline-size: auto;
     transform: translate(-100%);
 }
-dialog:is([id*="dialog-left"]:not(:where([data-dialog])),[data-dialog="left"]){box-shadow:4px 0 4px -4px var(--complementary);}
+dialog:is([id*="dialog-left"]:not(:where([data-dialog])),[data-dialog="left"]){box-shadow:var(--box-shadow-surface);}
 
 
 :is([id*="dialog-right"]:not(:where([data-dialog])),[data-dialog="right"]) {
-    border-width: 1px 0 1px 2px;
     border-bottom-right-radius: 0;
     border-top-right-radius: 0;
     block-size: 100%;
@@ -71,11 +68,10 @@ dialog:is([id*="dialog-left"]:not(:where([data-dialog])),[data-dialog="left"]){b
     text-align: var(--dialog-right-text-align);
     transform: translate(100%);
 }
-dialog:is([id*="dialog-right"]:not(:where([data-dialog])),[data-dialog="right"]){box-shadow:-4px 0 4px -4px var(--complementary);}
+dialog:is([id*="dialog-right"]:not(:where([data-dialog])),[data-dialog="right"]){box-shadow:var(--box-shadow-surface);}
 
 
 :is([id*="dialog-top"]:not(:where([data-dialog])),[data-dialog="top"]) {
-    border-width: 0 1px 2px 1px;
     border-top-left-radius: 0;
     border-top-right-radius: 0;
     inline-size: 100%;

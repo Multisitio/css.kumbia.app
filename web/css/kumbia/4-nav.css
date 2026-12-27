@@ -35,26 +35,18 @@
 body > nav {
 	background: var(--nav-bg);
 	color: var(--nav-color);
-	--nav-margin-block: 0;
-	border-block: 0;
-	border-inline: 1px solid var(--complementary);
+	--nav-margin-block: 0;border:0;--nav-box-shadow:var(--box-shadow-surface);
 }
 /* Outer page surfaces: only lateral borders between the top and bottom navigation. */
 body > nav:first-of-type:has(~ main) {
 	--nav-margin-block: var(--nav-margin-inline) 0;
-	border-block-start: 1px solid var(--complementary);
-	border-block-end: 0;
+
 }
 body > main ~ nav:last-of-type {
 	--nav-margin-block: 0 var(--nav-margin-inline);
-	border-block-start: 0;
-	border-block-end: 1px solid var(--complementary);
+
 }
-body > nav:not(:first-of-type):has(~ main),
-body > nav[data-breadcrumb] {
-	border-block: 0;
-	border-inline: 1px solid var(--complementary);
-}
+
 
 main>nav:not(:has(dialog)) {
 	margin-block: 0;
@@ -207,7 +199,7 @@ nav[data-pagination] > a[rel="next"] { grid-column: 3; }
 nav[data-breadcrumb] {
 	background: none;
 	border-radius: 0;
-	box-shadow: var(--focus-shadow, none);
+	box-shadow:var(--focus-shadow-layer,) var(--nav-box-shadow);
 	margin: 0;
 	padding: 0;
 	text-align: start;

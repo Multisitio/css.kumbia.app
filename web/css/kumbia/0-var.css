@@ -1,6 +1,6 @@
 :where(html) {
     --box-shadow-geometry:0 0 4px 0;--box-shadow-margin:2px;--box-shadow-color: var(--box-shadow-geometry) var(--color);
-    --box-shadow-complementary: var(--box-shadow-geometry) var(--complementary);
+    --box-shadow-complementary: var(--box-shadow-geometry) var(--complementary);--box-shadow-surface:0 0 20px 0 var(--complementary);
     --box-shadow-on-bg: var(--box-shadow-geometry) var(--on-bg);
     --screen-xxs: 360px;
     --screen-xs: 576px;

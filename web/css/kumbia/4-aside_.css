@@ -62,8 +62,7 @@ aside :is(a[href=""], a[href="#"]) {
 /* A popover aside is an opt-in drawer; ordinary sidebars keep their placement. */
 aside[popover] {
     background: var(--dialog-bg-color);
-    border: 1px solid var(--complementary);
-    box-shadow: var(--focus-shadow-layer,) var(--box-shadow-complementary);
+    border:0;box-shadow:var(--focus-shadow-layer,) var(--box-shadow-surface);
     color: var(--on-surface);
     inset: 0 auto auto 0;
     margin: 0;

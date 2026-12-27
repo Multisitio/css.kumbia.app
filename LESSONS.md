@@ -23,3 +23,5 @@
 - Content columns must not activate on mixed sections with direct form controls. Contrólate uses multiple div field groups alongside standalone labels; check those three modules and the unaffected body-measurements form before deploying a shared layout selector. Keep a content-only multi-column example in the comparison.
 
 - Full-height native left/right dialogs cast their shadow only towards the overlay; centered dialogs keep the existing shadow. Remove the dialog container outline without suppressing keyboard focus on controls. The canonical stylesheet should revalidate its cached response on reload; keep the same production URL. Verify both themes and 390/1270 wide before publishing.
+
+- Structural complementary borders use border: 0 and the shared 0 0 20px 0 surface glow. Audit legacy mobile and breadcrumb overrides too; nested articles remain shadowless, fieldset/controls and speech-bubble/drop affordances retain their own styling. Verify full-height drawers and both themes against the served CSS, not only source files.
