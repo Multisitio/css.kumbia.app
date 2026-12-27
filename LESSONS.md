@@ -21,3 +21,5 @@
 - A selector or token unused in the framework can be part of a consumer layout. MTGSearch names the soloyo grid area. Keep it, the published palette and layout tokens, and dialog :target compatibility. Recheck validation after removing duplicate selector arms.
 
 - Content columns must not activate on mixed sections with direct form controls. Contrólate uses multiple div field groups alongside standalone labels; check those three modules and the unaffected body-measurements form before deploying a shared layout selector. Keep a content-only multi-column example in the comparison.
+
+- Full-height native left/right dialogs cast their shadow only towards the overlay; centered dialogs keep the existing shadow. Remove the dialog container outline without suppressing keyboard focus on controls. The canonical stylesheet should revalidate its cached response on reload; keep the same production URL. Verify both themes and 390/1270 wide before publishing.
