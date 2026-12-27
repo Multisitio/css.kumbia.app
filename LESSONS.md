@@ -29,3 +29,5 @@
 - A plain open native dialog is a column container with the shared 20px gap between header, section and footer. Scope flex to open, non-hidden dialogs; do not make closed dialogs visible or add a consumer-only spacing override. Verify real header-to-footer geometry and Google sign-in in Contrólate.
 
 - Centered dialogs use full available width on mobile (max-width 575.98px). The 20px lateral minimum applies only from 576px; keep the interior padding, gap, focus and drawer conventions unchanged. Verify 575/576 and remove consumer-specific duplicate width constraints.
+
+- Full-width centered mobile dialogs also have zero border radius. Scope the radius token to the mobile centered dialog itself (max-width 575.98px), so a consumer using var(--dialog-border-radius) inherits it without a patch; desktop radius, drawers and other components remain unchanged. Test actual 390/575/576 widths before publishing.

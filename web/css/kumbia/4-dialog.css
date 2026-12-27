@@ -264,5 +264,5 @@ dialog > header > a[href="/"]:has(> img[data-theme="light"]):has(> img[data-them
 
 dialog:is([open]:where(:not([hidden])), :target):not(:is(:is([id*="dialog-bottom"], [id*="dialog-left"], [id*="dialog-right"], [id*="dialog-top"], [id*="dialog-full"]):not(:where([data-dialog])), [data-dialog="bottom"], [data-dialog="left"], [data-dialog="right"], [data-dialog="top"], [data-dialog="full"])) {
 	max-inline-size: var(--dialog-centered-max-inline-size);
-    @media (max-width: 575.98px) { inline-size: 100%; }
+    @media (max-width: 575.98px) { inline-size: 100%; --dialog-border-radius: 0px; border-radius: 0; }
 }
