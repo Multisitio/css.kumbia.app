@@ -17,6 +17,12 @@ dialog {background-color:var(--dialog-bg-color);color:var(--on-surface);border:0
     overflow-y: auto;
     padding: var(--dialog-padding, 0);margin-bottom:var(--box-shadow-margin);}
 
+dialog[open]:where(:not([hidden])) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--dialog-gap);
+}
+
 :is([id*="dialog-"],[data-dialog="top"],[data-dialog="right"],[data-dialog="bottom"],[data-dialog="left"],[data-dialog="full"]) {
     background-color: var(--dialog-bg-color);
     border:0;box-shadow:var(--focus-shadow-layer,) var(--box-shadow-surface);
