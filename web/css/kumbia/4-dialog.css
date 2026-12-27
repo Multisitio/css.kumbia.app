@@ -2,9 +2,14 @@
     --dialog-bg-color: var(--surface);
     --dialog-border-radius: 16px;
     --dialog-gap: 20px;
+    --dialog-centered-max-inline-size: min(calc(100% - 40px), var(--article-max-width, 640px));
     --dialog-footer-column-gap: 28px;
     --dialog-padding: 0;
     --dialog-right-text-align: initial;
+}
+
+@media (max-width: 575.98px) {
+    :where(html) { --dialog-centered-max-inline-size: 100%; }
 }
 
 /*
@@ -257,6 +262,7 @@ dialog > header > a[href="/"]:has(> img[data-theme="light"]):has(> img[data-them
     
 }
 
-dialog:has(> form):is(:modal, :target):not(:is(:is([id*="dialog-bottom"], [id*="dialog-left"], [id*="dialog-right"], [id*="dialog-top"], [id*="dialog-full"]):not(:where([data-dialog])), [data-dialog="bottom"], [data-dialog="left"], [data-dialog="right"], [data-dialog="top"], [data-dialog="full"])) {
-	max-inline-size: min(100%, var(--article-max-width, 640px));
+dialog:is([open]:where(:not([hidden])), :target):not(:is(:is([id*="dialog-bottom"], [id*="dialog-left"], [id*="dialog-right"], [id*="dialog-top"], [id*="dialog-full"]):not(:where([data-dialog])), [data-dialog="bottom"], [data-dialog="left"], [data-dialog="right"], [data-dialog="top"], [data-dialog="full"])) {
+	max-inline-size: var(--dialog-centered-max-inline-size);
+    @media (max-width: 575.98px) { inline-size: 100%; }
 }

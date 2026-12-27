@@ -27,3 +27,5 @@
 - Structural complementary borders use border: 0 and the shared 0 0 4px 0 surface glow. Audit legacy mobile and breadcrumb overrides too; nested articles remain shadowless, fieldset/controls and speech-bubble/drop affordances retain their own styling. Verify full-height drawers and both themes against the served CSS, not only source files.
 
 - A plain open native dialog is a column container with the shared 20px gap between header, section and footer. Scope flex to open, non-hidden dialogs; do not make closed dialogs visible or add a consumer-only spacing override. Verify real header-to-footer geometry and Google sign-in in Contrólate.
+
+- Centered dialogs use full available width on mobile (max-width 575.98px). The 20px lateral minimum applies only from 576px; keep the interior padding, gap, focus and drawer conventions unchanged. Verify 575/576 and remove consumer-specific duplicate width constraints.
